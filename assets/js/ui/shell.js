@@ -279,6 +279,7 @@
     $$('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
     renderNav();
     render();
+    renderInstall();
   }
 
   function start() {
@@ -308,6 +309,8 @@
     on($('#scrim'), 'click', closeDrawer);
 
     wireSearch();
+    if (root.EC.pwa) root.EC.pwa.register();
+    renderInstall();
     root.addEventListener('hashchange', render);
     if (!location.hash) location.hash = '#/dashboard';
     render();
@@ -375,8 +378,39 @@
     });
   }
 
+  /* ---------- install affordance ---------- */
+  function installHTML() {
+    var pwa = root.EC.pwa;
+    if (!pwa || pwa.installed()) return '';
+    if (pwa.canInstall()) {
+      return '<button class="install-btn" data-install="1">' + icon('download', 15) +
+        '<span>' + esc(app.lang === 'ar' ? 'ثبّت التطبيق' : 'Install app') + '</span></button>';
+    }
+    return '<div class="install-hint">' + esc(app.lang === 'ar' ? 'التثبيت: ' + pwa.instructions() : 'Install: ' + pwa.instructions()) + '</div>';
+  }
+  function renderInstall() {
+    var slot = $('#installSlot');
+    if (slot) {
+      slot.innerHTML = installHTML();
+      var b = $('[data-install]', slot);
+      if (b) on(b, 'click', function () {
+        root.EC.pwa.install().then(function (outcome) {
+          if (outcome === 'accepted') toast(app.lang === 'ar' ? 'تم التثبيت' : 'Installed', 'success');
+          renderInstall();
+        });
+      });
+    }
+    var slot2 = $('#installSlot2');
+    if (slot2) {
+      slot2.innerHTML = installHTML();
+      var b2 = $('[data-install]', slot2);
+      if (b2) on(b2, 'click', function () { root.EC.pwa.install().then(renderInstall); });
+    }
+  }
+  root.addEventListener('mizan:installable', renderInstall);
+
   var API = {
-    app: app, start: start, register: register, go: go, render: render,
+    app: app, start: start, renderInstall: renderInstall, installHTML: installHTML, register: register, go: go, render: render,
     esc: esc, $: $, $$: $$, on: on, t: t, loc: loc, icon: icon, math: math,
     num: num, unitLabel: unitLabel, toast: toast, modal: modal, confirmDialog: confirmDialog,
     copy: copy, statusBadge: statusBadge, kindBadge: kindBadge, discName: discName,

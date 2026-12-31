@@ -151,6 +151,8 @@
     clearHistory: { en: 'Clear history', ar: 'امسح السجل' },
     clearFavs: { en: 'Clear favourites', ar: 'امسح المفضلة' },
     resetAll: { en: 'Reset everything', ar: 'أعد ضبط كل شيء' },
+    appSection: { en: 'App', ar: 'التطبيق' },
+    appSub: { en: 'Install Mizan on your phone or desktop. It keeps working with no connection once installed.', ar: 'ثبّت ميزان على هاتفك أو سطح المكتب. يعمل بدون اتصال بعد التثبيت.' },
     dataNote: { en: 'This version stores your history and favourites in this browser only. Accounts, server sync and an admin console need a backend and are the next phase.', ar: 'هذه النسخة تحفظ سجلك ومفضلتك في هذا المتصفح فقط. الحسابات والمزامنة ولوحة الإدارة تحتاج خادماً وهي المرحلة التالية.' },
     confirmClear: { en: 'Delete all saved items? This cannot be undone.', ar: 'حذف كل العناصر المحفوظة؟ لا يمكن التراجع.' },
     yes: { en: 'Yes', ar: 'نعم' },

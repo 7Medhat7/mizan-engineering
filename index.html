@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#0B1120">
 <title>Mizan — Universal Engineering &amp; Scientific Calculator</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mizan">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
@@ -26,6 +32,7 @@
     <nav class="nav" id="nav"></nav>
     <div class="sidebar-foot">
       <div class="verification-note" data-i18n="sidebarNote">Every value carries a source and a verification status.</div>
+      <div id="installSlot" class="install-slot"></div>
     </div>
   </aside>
   <div class="main">
@@ -75,5 +82,6 @@
 <script src="assets/js/ui/views-data.js"></script>
 <script src="assets/js/ui/boot.js"></script>
 <script src="assets/js/ui/selftest.js"></script>
+<script src="assets/js/ui/pwa.js"></script>
 </body>
 </html>

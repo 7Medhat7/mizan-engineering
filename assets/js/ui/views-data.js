@@ -178,6 +178,10 @@
       '<select class="select" id="setCode">' + codes.map(function (c) {
         return '<option value="' + c.id + '"' + (STORE.get('defaultCode') === c.id ? ' selected' : '') + '>' + esc(c.id + ' — ' + c.body) + '</option>';
       }).join('') + '</select>' +
+      '<div class="section-title">' + esc(t('appSection')) + '</div>' +
+      '<p class="hint" style="margin-bottom:var(--s2)">' + esc(t('appSub')) + '</p>' +
+      '<div id="installSlot2" style="margin-bottom:var(--s3)"></div>' +
+      '<p class="hint" id="swStatus"></p>' +
       '<div class="section-title">' + esc(t('dataNote')) + '</div>' +
       '<p class="hint">' + esc(t('dataNote')) + '</p>' +
       '<div class="chips" style="margin-top:var(--s5)">' +
@@ -190,6 +194,14 @@
       $$('[data-not]').forEach(function (b) { on(b, 'click', function () { STORE.set('notation', b.getAttribute('data-not')); app.notation = b.getAttribute('data-not'); UI.render(); }); });
       $$('[data-prec]').forEach(function (b) { on(b, 'click', function () { var p = parseInt(b.getAttribute('data-prec'), 10); STORE.set('precision', p); app.precision = p; UI.render(); }); });
       on($('#setCode'), 'change', function () { STORE.set('defaultCode', this.value); UI.toast('Saved', 'success'); });
+      if (UI.renderInstall) UI.renderInstall();
+      var swEl = $('#swStatus');
+      if (swEl) {
+        var online = 'serviceWorker' in navigator && location.protocol !== 'file:';
+        swEl.textContent = online
+          ? (app.lang === 'ar' ? 'التطبيق مخزّن للعمل بدون إنترنت.' : 'Cached for offline use by the service worker.')
+          : (app.lang === 'ar' ? 'النسخة المحلية من الملف: لا يعمل التخزين بدون خادم.' : 'Opened from a local file: offline caching needs the hosted version.');
+      }
       on($('#setExport'), 'click', function () {
         var blob = new Blob([JSON.stringify(STORE.state, null, 2)], { type: 'application/json' });
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mizan-data.json'; a.click();

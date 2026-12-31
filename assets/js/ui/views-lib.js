@@ -227,15 +227,6 @@
           UI.toast(t('saveHistory'), 'success');
         });
       }
-      // values can arrive in the URL so a solved calculation is shareable
-      var prefilled = 0;
-      Object.keys(e.vars).forEach(function (k) {
-        var raw = params['v_' + k];
-        if (raw === undefined || k === target) return;
-        var inp = $('[data-var="' + k + '"]');
-        if (inp) { inp.value = raw; prefilled++; }
-      });
-      if (prefilled && prefilled === Object.keys(e.vars).length - 1) run();
       on(tEl, 'change', fields);
       on($('#sGo'), 'click', function () {
         try { run(); } catch (err) {
@@ -257,6 +248,20 @@
         }
       });
       fields();
+      // values can arrive in the URL so a solved calculation is shareable
+      var wanted = Object.keys(e.vars).filter(function (k) { return k !== target; });
+      var prefilled = 0;
+      wanted.forEach(function (k) {
+        var raw = params['v_' + k];
+        if (raw === undefined) return;
+        var inp = $('[data-var="' + k + '"]');
+        if (inp) { inp.value = raw; prefilled++; }
+      });
+      if (prefilled && prefilled === wanted.length) {
+        try { run(); } catch (err) {
+          $('#sResult').innerHTML = UI.warnBox('Solver error: ' + err.message, 'danger');
+        }
+      }
     };
     return html;
   }
