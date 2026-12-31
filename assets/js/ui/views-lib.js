@@ -416,7 +416,7 @@
       on($('#kPrint'), 'click', function () { root.print(); });
       on($('#kCsv'), 'click', function () {
         if (!lastResult) { UI.toast(t('calculate') + ' ' + t('required'), 'warn'); return; }
-        var rows = [['input', 'value']].concat(Object.keys(lastInputs).map(function (k) { return [k, lastInputs[k]]; }))
+        var rows = [[t('disclaimer')], [''], ['input', 'value']].concat(Object.keys(lastInputs).map(function (k) { return [k, lastInputs[k]]; }))
           .concat([[''], ['output', 'value']])
           .concat(Object.keys(lastResult.results).map(function (k) {
             var v = lastResult.results[k];

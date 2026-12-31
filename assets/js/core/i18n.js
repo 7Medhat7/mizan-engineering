@@ -113,6 +113,8 @@
     numericSolution: { en: 'Solved numerically', ar: 'حُلّت عددياً' },
     algebraicSolution: { en: 'Solved algebraically', ar: 'حُلّت جبرياً' },
     exportData: { en: 'Export data (JSON)', ar: 'تصدير البيانات (JSON)' },
+    disclaimer: { en: 'A reference and calculation aid: verify every result against the applicable code and have it checked by a qualified engineer. It does not replace engineering judgement.',
+                  ar: 'أداة مرجعية ومساعدة في الحساب: راجع كل نتيجة على الكود المعمول به ودع مهندسًا مؤهلًا يتحقق منها، فهي لا تغني عن الحكم الهندسي.' },
     status_exact: { en: 'Exact', ar: 'دقيقة' },
     status_standard: { en: 'Standard', ar: 'قياسية' },
     status_typical: { en: 'Typical', ar: 'نمطية' },

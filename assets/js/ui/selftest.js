@@ -114,8 +114,10 @@
       // the page end must clear the fixed bottom nav, and the page top the sticky topbar
       var navB = document.querySelector('.bottomnav');
       if (navB && getComputedStyle(navB).display !== 'none') {
+        var foot = document.getElementById('appFooter');
         var cards = document.querySelectorAll('#view > *');
-        var lastEl = cards[cards.length - 1];
+        // the last thing a reader sees: the disclaimer text itself when there is a footer
+        var lastEl = (foot && foot.lastElementChild) ? foot.lastElementChild : (foot || cards[cards.length - 1]);
         if (lastEl) {
           root.scrollTo(0, document.documentElement.scrollHeight);
           var lr = lastEl.getBoundingClientRect(), nr = navB.getBoundingClientRect();
@@ -130,6 +132,9 @@
         var hr = firstHead.getBoundingClientRect(), tr = tb.getBoundingClientRect();
         check('page top clears the topbar: ' + name, hr.top >= tr.bottom - 1, 'head ' + Math.round(hr.top) + ' vs topbar ' + Math.round(tr.bottom));
       }
+      // the disclaimer must be present and translated on every route
+      var footEl = document.getElementById('appFooter');
+      check('disclaimer present: ' + name, !!footEl && footEl.innerText.trim().length > 40 && /[\u0600-\u06FF]/.test(footEl.innerText) === (app.lang === 'ar'), footEl ? footEl.innerText.slice(0, 40) : 'missing');
       // no identifier may surface as a label: underscore slugs and dotted ids are leaks
       var leaked = [];
       (function walk(node) {

@@ -81,3 +81,18 @@ EN 1992-1-1, EN 206-1, EN 1993-1-1, EN 10080, ASTM A615, BS 8110, ECP 203,
 Terzaghi (1943), Das (Principles of Foundation Engineering), Chow
 (Open-Channel Hydraulics), Colebrook–White, Swamee & Jain (1976), and CODATA
 2018 for physical constants.
+
+## Disclaimer
+
+Mizan is a reference and calculation aid. Every result must be verified against the
+applicable design code and checked by a qualified engineer; the tool does not replace
+engineering judgement. The same line appears in the footer of every page, in the printed
+report and at the top of every exported CSV.
+
+## Third-party notices
+
+- **KaTeX** (vendor/katex) - typesetting of formulas. MIT licence, (c) 2013-2020 Khan
+  Academy and other contributors. The full notice ships as `vendor/katex/LICENSE` and is
+  carried into `android/app/src/main/assets/vendor/katex/LICENSE`.
+- No other third-party code or font files are bundled: the UI uses system fonts, and every
+  other asset (CSS, JS, data, icons) is original to this project.
