@@ -213,6 +213,7 @@
     UI.app.afterRender = function () {
       var vEl = $('#cVal'), fEl = $('#cFrom'), tEl = $('#cTo'), pEl = $('#cPrec');
       var last = null;
+      var allowCrossKind = false;
       function run(push) {
         var raw = vEl.value;
         var v = U.parseNumber(raw);
@@ -226,8 +227,16 @@
         var prec = parseInt(pEl.value, 10);
         var res;
         try {
-          res = app.registry.convert(v, fEl.value, tEl.value, app.lang);
+          res = app.registry.convert(v, fEl.value, tEl.value, app.lang, { allowCrossKind: allowCrossKind });
         } catch (e) {
+          if (e.code === 'KIND_MISMATCH') {
+            $('#cResult').innerHTML = '<div class="warn-box danger" style="margin-top:var(--s4)">' + UI.icon('alert', 16) + '<div>' +
+              esc(t('kindMismatch')) + ' ' + esc(e.message) + '</div></div>' +
+              '<button class="btn btn-sm btn-ghost" id="cCrossKind" style="margin-top:var(--s2)">' + esc(t('convertAnyway')) + '</button>';
+            $('#cEquiv').innerHTML = ''; $('#cSteps').innerHTML = '';
+            on($('#cCrossKind'), 'click', function () { allowCrossKind = true; run(false); });
+            return;
+          }
           $('#cResult').innerHTML = '<div class="warn-box danger" style="margin-top:var(--s4)">' + UI.icon('alert', 16) + '<div>' + esc(t('incompatible')) + ' ' + esc(e.message) + '</div></div>';
           $('#cEquiv').innerHTML = ''; $('#cSteps').innerHTML = '';
           return;
@@ -239,7 +248,8 @@
           '<div class="chips" style="margin-top:var(--s3)">' + (res.exact ? '<span class="badge badge-green">' + esc(t('exactConv')) + '</span>' : '<span class="badge badge-amber">' + esc(t('approxConv')) + '</span>') +
           '<span class="badge badge-grey">' + esc(U.dimLabelIn ? U.dimLabelIn(res.dim, app.lang) : res.dimLabel) + '</span>' +
           '<button class="btn btn-sm btn-ghost" id="cCopy">' + UI.icon('copy', 14) + esc(t('copy')) + '</button></div></div>' +
-          (res.affine ? '<div class="hint" style="margin-top:var(--s2)">' + esc(t('affineNote')) + '</div>' : '');
+          (res.affine ? '<div class="hint" style="margin-top:var(--s2)">' + esc(t('affineNote')) + '</div>' : '') +
+          (allowCrossKind ? '<div class="warn-box danger" style="margin-top:var(--s2)">' + esc(t('crossKindWarning')) + '</div>' : '');
         on($('#cCopy'), 'click', function () { UI.copy(U.fmt(res.value, prec) + ' ' + UI.unitLabel(tEl.value)); });
 
         $('#cSteps').innerHTML = res.steps.map(function (s, i) {

@@ -26,12 +26,12 @@ Ordered by "produces a wrong number" first, as instructed. Status is updated as 
 | # | Defect | Impact | Status |
 | --- | --- | --- | --- |
 | 1 | Bearing capacity labelled Terzaghi while computing Vesic factors (`Ngamma = 2(Nq+1)tan(phi)`); one method only, no shape or groundwater terms | Wrong method reported to the engineer | **Fixed** on `remediation`: four named methods (Terzaghi, Meyerhof, Vesic, Hansen) with their own factors, shape factors per method, effective unit weights for a water table, method named in the result and in the steps |
-| 2 | `rad` used for both radian and radiation absorbed dose | Wrong unit resolved from a shared key | Queued |
-| 3 | Negative and compound exponents (`m^-1`, `Wm^-2K^-1`, `kgm^-3`) | Parsing/display gaps | Partly present: `s^-1` renders; needs a full pass on parse, display and conversion |
+| 2 | `rad` used for both radian and radiation absorbed dose | Wrong unit resolved from a shared key | **Fixed**: every unit carries a quantity kind, the symbol table keeps both alternatives, resolution is by context (rad->deg 57.296, rad->Gy 0.01), `isAmbiguous()` exposes it |
+| 3 | Negative and compound exponents (`m^-1`, `Wm^-2K^-1`, `kgm^-3`) | Parsing/display gaps | **Fixed**: signed and fractional exponents plus implicit multiplication in the tokeniser and parser; `Wm^-2K^-1`, `kgm^-3`, `s^-1`, `m^0.5` all convert; unicode superscripts match ascii |
 | 4 | Absolute temperature vs temperature difference | Offsets can be applied to a difference | Queued |
 | 5 | Footing pressure with eccentric loading | Contact loss / tensile soil pressure not handled | Queued |
 | 6 | Excavation volume treats the frustum as similar-section | Volume error | Queued |
-| 7 | Quantity kind layer above dimensions (torque/energy, frequency/activity, pressure/stress, density/unit weight) | Dimensionally valid but semantically wrong conversions accepted | Queued |
+| 7 | Quantity kind layer above dimensions (torque/energy, frequency/activity, pressure/stress, density/unit weight) | Dimensionally valid but semantically wrong conversions accepted | **Fixed**: kind is a layer above dimension; cross-kind conversion is refused with its own message and error code, `compatible()` no longer offers the other quantity, and the converter has a visible one-conversion override that carries a warning |
 | 8 | CSV export unit mismatch, stale results after invalid input, Reopen restores an empty screen | Wrong exported numbers, misleading state | Queued |
 | 9 | Validation: per-field, bilingual, specific errors | Generic or missing errors | Queued |
 | 10 | WebView flags, one source of truth for Android assets, token-free deployment | Security / drift | Queued |

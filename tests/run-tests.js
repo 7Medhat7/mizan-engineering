@@ -267,6 +267,29 @@ near('square footing sc 1.611', d.sc, 1.6107, 0.001); near('square footing sg 0.
 ok('square footing differs from strip', Math.abs(d.qu - 900.075) > 5, d.qu);
 d = runCalc('bearing_capacity', { method: 'vesic', c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3, dw: 0.5 });
 ok('water table reduces capacity', d.qu < 900 && d.qu > 400, d.qu);
+/* Negative, fractional and implicit-product exponents, as the specification lists them. */
+[['m^-1', '1/m', 1], ['kg*m^-3', 'kg/m^3', 1], ['W*m^-2*K^-1', 'W/(m^2*K)', 1],
+ ['Wm^-2K^-1', 'W/(m^2*K)', 1], ['kgm^-3', 'kg/m^3', 1], ['s^-1', 'Hz', 1],
+ ['m^2/s', 'm^2/s', 1], ['m^0.5', 'm^0.5', 1]].forEach(function (c) {
+  let v = null;
+  try { v = R.convert(1, c[0], c[1]).value; } catch (e) { v = e.code || e.message; }
+  ok('exponent form converts: ' + c[0] + ' -> ' + c[1], v === c[2], v);
+});
+ok('unicode superscripts match ascii exponents', Math.abs(R.convert(1, 'm²', 'm^2').value - 1) < 1e-12);
+ok('kgf/cm2 still converts exactly', Math.abs(R.convert(1, 'kgf/cm^2', 'kPa').value - 98.0665) < 1e-6);
+/* Quantity kind sits above dimension: matching dimension vectors are not enough. */
+ok('rad resolves to the angle by context', R.convert(1, 'rad', 'deg').value.toFixed(3) === '57.296', R.convert(1, 'rad', 'deg').value);
+ok('rad in a dose context resolves to the absorbed dose', R.convert(1, 'rad', 'Gy').value.toFixed(5) === '0.01000', R.convert(1, 'rad', 'Gy').value);
+ok('ambiguous symbol is recorded', R.isAmbiguous('rad') === true);
+let kindErr = null;
+try { R.convert(1, 'kN*m', 'kJ'); } catch (e) { kindErr = e; }
+ok('torque to energy is refused', !!kindErr && kindErr.code === 'KIND_MISMATCH', kindErr && kindErr.code);
+let dimErr = null;
+try { R.convert(1, 'MPa', 'm'); } catch (e) { dimErr = e; }
+ok('dimension mismatch is reported before kind', !!dimErr && dimErr.code === 'DIM_MISMATCH', dimErr && dimErr.code);
+ok('the override converts when explicitly allowed', Math.abs(R.convert(1, 'kN*m', 'kJ', 'en', { allowCrossKind: true }).value - 1) < 1e-12);
+ok('pressure and stress stay one quantity', R.convert(1, 'MPa', 'kPa').value === 1000);
+ok('compatible() does not offer a different quantity', R.compatible('kN*m').filter((u) => u.kind === 'energy').length === 0);
 d = runCalc('three_phase', { V: 400, I: 50, pf: 0.85 });
 near('3ph P 29.44 kW', d.P, 29.4449, 0.01);
 d = runCalc('ohms_law', { V: 230, I: null, R: 23 });
