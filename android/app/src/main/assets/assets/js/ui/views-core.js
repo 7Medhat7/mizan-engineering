@@ -253,6 +253,7 @@
             try { val = app.registry.convert(v, fEl.value, u.id).value; } catch (e) { return ''; }
             return '<tr><td>' + esc(u.symbol + '  ') + '<span class="hint">' + esc(loc(u.name)) + '</span></td><td class="num mono">' + U.fmt(val, prec) + '</td></tr>';
           }).join('') + '</tbody></table></div>';
+        if (UI.labelTables) UI.labelTables($('#cEquiv'));
 
         if (push) {
           STORE.addHistory({
@@ -410,8 +411,8 @@
       crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('params'), route: '#/params' }, { label: t('derivedTitle') }]
     });
 
-    html += '<div class="grid split-wide">' +
-      '<section class="card">' +
+    html += '<div>' +
+      '<section class="card" style="margin-bottom:var(--s4)">' +
       '<div class="field" style="margin-bottom:var(--s3)"><label for="dGroup">' + esc(t('materialFamily')) + '</label>' +
       '<select class="select" id="dGroup">' + groups.map(function (x) {
         return '<option value="' + esc(x.id) + '"' + (x.id === g.id ? ' selected' : '') + '>' + esc(loc(x.name)) + '</option>';
@@ -484,12 +485,13 @@
                 '<td class="num mono">' + esc(U.fmt(b.value, app.precision)) + '</td><td>' + esc(UI.unitLabel(b.param.unit) || '—') + '</td>' +
                 '<td class="hint">' + esc(b.path.map(function (x) { return loc(x.label); }).join(' → ')) + '</td>' +
                 '<td>' + UI.kindBadge(b.kinds[b.kinds.length - 1]) + '</td>' +
-                '<td class="hint">' + esc((b.rel.refs || [])[0] || '—') + (r.conflict ? '<div class="hint" style="color:var(--amber)">' + esc(t('conflictingPaths')) + ': ' + r.alternatives.map(function (a) { return U.fmt(a.value, app.precision) + ' (' + loc(a.rel.label) + ')'; }).join('; ') + '</div>' : '') + '</td></tr>';
+                '<td class="hint"><bdi dir="ltr">' + esc((b.rel.refs || [])[0] || '—') + '</bdi>' + (r.conflict ? '<div class="hint" style="color:var(--amber)">' + esc(t('conflictingPaths')) + ': ' + r.alternatives.map(function (a) { return U.fmt(a.value, app.precision) + ' (' + loc(a.rel.label) + ')'; }).join('; ') + '</div>' : '') + '</td></tr>';
             }).join('') + '</tbody></table></div><p class="hint" style="margin-top:var(--s2)">' + esc(t('scrollTable')) + '</p>'
             : UI.emptyState('sliders', t('noDerived'), '')) +
           (res.blocked.length ? '<div class="section-title">' + esc(t('notDerived')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:12.5px;color:var(--text-2)">' +
             res.blocked.map(function (b) { return '<li>' + esc(loc(b.rel.label)) + ' — ' + esc(t('empiricalChainRefused')) + '</li>'; }).join('') + '</ul>' : '');
 
+        if (UI.labelTables) UI.labelTables(host);
         $$('#dResult a, #dResult [data-go]').forEach(function (el) {
           if (el.getAttribute('data-go')) on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); });
         });
