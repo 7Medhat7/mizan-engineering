@@ -86,7 +86,7 @@
       '<div class="legend" style="justify-content:center"><span><i style="background:#3B82F6"></i>' + esc(t('calculators')) + '</span></div></section>';
 
     var quick = '<section class="card"><div class="card-head"><div><h3>' + esc(t('quickTitle')) + '</h3><div class="sub">' + esc(t('quickSub')) + '</div></div></div>' +
-      '<div class="convert-grid" style="grid-template-columns:1fr 1fr;gap:var(--s2)">' +
+      '<div class="grid split-half" style="gap:var(--s2)">' +
       '<div class="field"><label for="qVal">' + esc(t('value')) + '</label><input class="input" id="qVal" value="25" inputmode="decimal"></div>' +
       '<div class="field"><label for="qFrom">' + esc(t('from')) + '</label><select class="select" id="qFrom">' + unitOptions('MPa') + '</select></div>' +
       '<div class="field"><label for="qTo">' + esc(t('to')) + '</label><select class="select" id="qTo">' + unitOptions('psi') + '</select></div>' +
@@ -193,7 +193,7 @@
       actions: '<button class="btn btn-sm" id="cSwap">' + UI.icon('swap', 15) + esc(t('swap')) + '</button>' +
         '<button class="btn btn-sm" id="cSave">' + UI.icon('plus', 15) + esc(t('saveHistory')) + '</button>'
     });
-    html += '<div class="grid" style="grid-template-columns:1.35fr 1fr;align-items:start">' +
+    html += '<div class="grid split-main">' +
       '<section class="card">' +
       '<div class="field" style="margin-bottom:var(--s3)"><label for="cVal">' + esc(t('value')) + '</label>' +
       '<input class="input" id="cVal" inputmode="decimal" value="' + esc(value) + '" aria-describedby="cErr"></div>' +
@@ -295,7 +295,7 @@
       crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('params') }]
     });
 
-    html += '<div class="grid" style="grid-template-columns:1fr 1.5fr;align-items:start">' +
+    html += '<div class="grid split-wide">' +
       '<section class="card">' +
       '<div class="field" style="margin-bottom:var(--s3)"><label for="pGroup">' + esc(t('category')) + '</label>' +
       '<select class="select" id="pGroup">' + groups.map(function (x) {

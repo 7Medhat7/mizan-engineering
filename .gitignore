@@ -1,3 +1,7 @@
 node_modules/
 package-lock.json
 *.log
+android/app/build/
+android/mizan-release.jks
+*.jks
+*.keystore

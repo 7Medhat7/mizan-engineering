@@ -489,12 +489,27 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
 }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; }
+  /* Off-canvas drawer. It is removed from layout entirely when closed rather
+     than parked outside the viewport with a transform: a translated fixed
+     element still widens the scrollable area on mobile Chrome, which is what
+     pushed the Arabic page sideways. */
   .sidebar {
     position: fixed; inset-block: 0; inset-inline-start: 0; width: 280px;
-    transform: translateX(-102%); transition: transform .22s var(--ease); height: 100dvh;
+    max-width: 86vw; height: 100dvh; display: none; z-index: 45;
   }
-  html[dir="rtl"] .sidebar { transform: translateX(102%); }
-  .sidebar.open { transform: none; }
+  .sidebar.open {
+    display: flex;
+    animation: drawer-in .18s var(--ease);
+  }
+  @keyframes drawer-in {
+    from { opacity: .4; transform: translateX(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  html[dir="rtl"] .sidebar.open { animation-name: drawer-in-rtl; }
+  @keyframes drawer-in-rtl {
+    from { opacity: .4; transform: translateX(8px); }
+    to { opacity: 1; transform: none; }
+  }
   .topbar .menu-btn { display: grid; }
   .content { padding: var(--s4); padding-bottom: 88px; }
   .topbar { padding-inline: var(--s4); gap: var(--s2); }
@@ -564,3 +579,40 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
 }
 .install-btn:hover { background: rgba(59,130,246,.22); color: #fff; }
 .install-hint { font-size: 11px; line-height: 1.5; color: #6B7C96; }
+
+/* ---------------------------------------------------------------------------
+   Overflow control. Grid and flex children default to min-width:auto, which
+   refuses to shrink below their content and pushes the whole document wider
+   than the viewport on a phone. Every split layout below collapses to one
+   column, and every grid child is allowed to shrink.
+   --------------------------------------------------------------------------- */
+.grid > *, .dash-grid > *, .dash-grid-3 > *, .kpi-row > * { min-width: 0; }
+.card, .kpi, .eq-card, .calc-card { min-width: 0; }
+.topbar, .searchbar, .searchbar input { min-width: 0; }
+.split-main { grid-template-columns: 1.35fr 1fr; align-items: start; }
+.split-wide { grid-template-columns: 1fr 1.5fr; align-items: start; }
+.split-even { grid-template-columns: 1fr 1.2fr; align-items: start; }
+.split-half { grid-template-columns: 1fr 1fr; }
+
+@media (max-width: 1024px) {
+  .split-main, .split-wide, .split-even, .split-half { grid-template-columns: 1fr; }
+}
+
+/* Tables scroll inside their own box; the page never does. */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.data { min-width: min(460px, 100%); }
+.kv dd, .kv dt, .list-row .title, .list-row .meta { min-width: 0; overflow-wrap: anywhere; }
+.formula-box { max-width: 100%; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+
+/* long unbroken values (scientific notation, unit strings) must wrap, not push */
+.result-value, .kpi-value, .mono, .badge, .chip { overflow-wrap: anywhere; }
+.result-value { line-height: 1.1; }
+@media (max-width: 480px) {
+  .result-value { font-size: var(--fs-xl); }
+  .chip { height: 36px; }
+  .nav-item { padding-block: 11px; }
+  .btn { height: 44px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .searchbar input { height: 40px; }
+}

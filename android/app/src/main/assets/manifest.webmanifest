@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Mizan — Universal Engineering Calculator",
+  "short_name": "Mizan",
+  "description": "Units with dimensional analysis, engineering parameter relationships, an equation library with a solver, and engineering calculators. English and Arabic.",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0B1120",
+  "theme_color": "#101B2D",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Unit converter", "url": "./index.html#/convert" },
+    { "name": "Calculators", "url": "./index.html#/calculators" },
+    { "name": "Equation library", "url": "./index.html#/equations" }
+  ]
+}

@@ -187,6 +187,75 @@ near('fcu 30 -> fc 24', P.apply(conc, 30, 'MPa', null, R).value, 24, 1e-9);
 near('fcu 30 MPa entered as 300 kgf/cm2 gives the same fc',
   P.apply(conc, 300, 'kgf/cm²', null, R).value, P.apply(conc, R.convert(300, 'kgf/cm²', 'MPa').value, 'MPa', null, R).value, 1e-9);
 
+/* ---------------- 4. calculators ---------------- */
+console.log('== calculators ==');
+require(path.join(ROOT, 'assets/js/core/calc.js'));
+const CALC = EC.calc.compute;
+const calcData = load('calculators.json');
+function runCalc(id, si) {
+  const out = CALC[id](si, R);
+  if (out.error) return { error: out.error.en };
+  const disp = {};
+  Object.keys(out.results).forEach((k) => {
+    const v = out.results[k];
+    if (v.v === undefined) { disp[k] = v.text ? v.text.en : ''; return; }
+    let f = 1;
+    if (v.u) { try { f = R.parseExpr(v.u).factor; } catch (e) { f = 1; } }
+    disp[k] = v.v / f;
+  });
+  return disp;
+}
+calcData.calculators.forEach((c) => {
+  ok('calculator has a compute function: ' + c.id, typeof CALC[c.id] === 'function');
+  ok('calculator has outputs: ' + c.id, c.outputs && Object.keys(c.outputs).length > 0);
+  ok('calculator has Arabic name: ' + c.id, /\|/.test(c.name));
+});
+let d;
+d = runCalc('beam_ss', { L: 6, w: 20000, P: 0, E: 200e9, I: 5.4e-3 });
+near('beam_ss reaction 60 kN', d.R, 60, 1e-6); near('beam_ss moment 90 kNm', d.Mmax, 90, 1e-6);
+near('beam_ss deflection 0.3125 mm', d.delta, 0.3125, 1e-9);
+d = runCalc('beam_point_offset', { L: 6, P: 100e3, a: 2 });
+near('eccentric load reaction R1 = Pb/L', d.R1, 66.6667, 1e-3);
+d = runCalc('section_rect', { b: 0.3, h: 0.6 });
+near('rect area 180000 mm2', d.A, 180000, 1e-6); near('rect I 5.4e9 mm4', d.I, 5.4e9, 1e-3);
+near('rect Z 18e6 mm3', d.Z, 18e6, 1e-3); near('rect r 173.2 mm', d.r, 173.205, 1e-2);
+d = runCalc('section_circle', { d: 0.4 });
+near('circle A', d.A, Math.PI * 0.04 / 1e-6, 1e-3);
+d = runCalc('rc_beam_flexure', { M: 150e3, b: 0.3, h: 0.55, cover: 0.05, fy: 420e6, fc: 30e6 });
+near('rc beam As 794 mm2', d.As, 793.65, 0.5);
+d = runCalc('concrete_mix', { V: 1, c: 1, s: 2, a: 4, wc: 0.5, dry: 1.54 });
+near('mix bags 6.336', d.bags, 6.336, 1e-3);
+near('mix water 158.4 L', d.water, 158.4, 0.1);
+near('mix sand 0.44 m3', d.sandVol, 0.44, 1e-9);
+d = runCalc('painting', { area: 200, coats: 2, coverage: 10, waste: 10 });
+near('paint 40 L', d.litres, 40, 1e-9);
+d = runCalc('rebar_quantity', { d: 0.016, len: 6, n: 20, waste: 5 });
+near('16 mm bar 1.578 kg/m', d.unitWeight, 1.578, 1e-3);
+near('rebar total 189.4 kg', d.total, 189.4, 0.1);
+d = runCalc('head_loss', { Q: 0.03, D: 0.2, L: 500, k: 0.000045, nu: 1.004e-6 });
+near('head loss 2.02 m', d.hf, 2.019, 0.01); ok('head loss friction factor physical', d.f > 0.01 && d.f < 0.04, d.f);
+d = runCalc('pump_power', { Q: 0.02, H: 30, eta: 0.7, rho: 1000 });
+near('pump 8.41 kW', d.P, 8.4057, 0.01);
+d = runCalc('pipe_flow', { D: 0.2, V: 1.5 });
+near('pipe Q 47.12 L/s', d.Q_ls, 47.1239, 0.01);
+d = runCalc('open_channel', { shape: 'rect', b: 2, y: 0.8, z: 1, n: 0.013, S: 0.001 });
+near('manning Q 2.267 m3/s', d.Q, 2.2667, 0.01);
+near('manning Froude subcritical', d.Fr, 0.5058, 0.001);
+d = runCalc('bearing_capacity', { c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3 });
+near('Terzaghi qu 900 kPa', d.qu, 900, 1);
+d = runCalc('three_phase', { V: 400, I: 50, pf: 0.85 });
+near('3ph P 29.44 kW', d.P, 29.4449, 0.01);
+d = runCalc('ohms_law', { V: 230, I: null, R: 23 });
+near('ohms I 10 A', d.I, 10, 1e-9); near('ohms P 2300 W', d.P, 2300, 1e-6);
+d = runCalc('quadratic', { a: 1, b: -3, c: 2 });
+near('quadratic root 2', d.x1, 2, 1e-9);
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 0, B: 2, L: 2, qall: 200e3 });
+near('footing pressure 200 kPa', d.qavg, 200, 1e-6);
+d = runCalc('earth_pressure', { phi: Math.PI / 6, gamma: 18000, H: 4, q: 10000 });
+near('Ka 0.3333', d.Ka, 0.33333, 1e-4);
+d = runCalc('excavation', { L: 10, W: 6, D: 2, slope: 0.5 });
+ok('excavation volume positive', d.V > 120, d.V);
+
 /* ---------------- summary ---------------- */
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) {

@@ -1,0 +1,53 @@
+{
+  "_schema": {
+    "version": 1,
+    "note": "Physical constants and engineering coefficients. 'status': exact = fixed by the SI definition or an exact conventional value; measured = CODATA 2018 recommended value with its standard uncertainty; typical = a representative engineering value with real scatter.",
+    "source_main": "CODATA 2018 recommended values; SI Brochure (9th edition, 2019) for the defining constants."
+  },
+  "constants": [
+    {"id": "c", "sym": "c", "name": "Speed of light in vacuum|سرعة الضوء في الفراغ", "v": 299792458, "u": "m/s", "status": "exact", "unc": "0", "group": "universal"},
+    {"id": "g0", "sym": "g₀", "name": "Standard gravitational acceleration|الجاذبية القياسية", "v": 9.80665, "u": "m/s^2", "status": "exact", "unc": "0", "group": "universal", "note": "Conventional standard value; local g varies by up to ±0.5%.|قيمة اصطلاحية؛ g المحلي يختلف حتى ±0.5%."},
+    {"id": "G", "sym": "G", "name": "Newtonian constant of gravitation|ثابت الجذب العام", "v": 6.6743e-11, "u": "m^3/(kg·s^2)", "status": "measured", "unc": "1.5e-15", "group": "universal"},
+    {"id": "h", "sym": "h", "name": "Planck constant|ثابت بلانك", "v": 6.62607015e-34, "u": "J·s", "status": "exact", "unc": "0", "group": "quantum"},
+    {"id": "hbar", "sym": "ℏ", "name": "Reduced Planck constant|ثابت بلانك المختزل", "v": 1.054571817e-34, "u": "J·s", "status": "exact", "unc": "0", "group": "quantum"},
+    {"id": "e_charge", "sym": "e", "name": "Elementary charge|الشحنة الأولية", "v": 1.602176634e-19, "u": "C", "status": "exact", "unc": "0", "group": "quantum"},
+    {"id": "kB", "sym": "k_B", "name": "Boltzmann constant|ثابت بولتزمان", "v": 1.380649e-23, "u": "J/K", "status": "exact", "unc": "0", "group": "thermodynamics"},
+    {"id": "NA", "sym": "N_A", "name": "Avogadro constant|ثابت أفوجادرو", "v": 6.02214076e23, "u": "1/mol", "status": "exact", "unc": "0", "group": "universal"},
+    {"id": "R", "sym": "R", "name": "Molar gas constant|ثابت الغازات العام", "v": 8.314462618, "u": "J/(mol·K)", "status": "exact", "unc": "0", "group": "thermodynamics"},
+    {"id": "sigma", "sym": "σ", "name": "Stefan–Boltzmann constant|ثابت شتيفان-بولتزمان", "v": 5.670374419e-8, "u": "W/(m^2·K^4)", "status": "measured", "unc": "0", "group": "thermodynamics"},
+    {"id": "eps0", "sym": "ε₀", "name": "Vacuum permittivity|سماحية الفراغ", "v": 8.8541878128e-12, "u": "F/m", "status": "measured", "unc": "1.3e-21", "group": "electromagnetism"},
+    {"id": "mu0", "sym": "μ₀", "name": "Vacuum permeability|نفاذية الفراغ", "v": 1.25663706212e-6, "u": "H/m", "status": "measured", "unc": "1.9e-16", "group": "electromagnetism"},
+    {"id": "me", "sym": "m_e", "name": "Electron rest mass|كتلة سكون الإلكترون", "v": 9.1093837015e-31, "u": "kg", "status": "measured", "unc": "2.8e-40", "group": "particle"},
+    {"id": "mp", "sym": "m_p", "name": "Proton rest mass|كتلة سكون البروتون", "v": 1.67262192369e-27, "u": "kg", "status": "measured", "unc": "5.1e-37", "group": "particle"},
+    {"id": "mn", "sym": "m_n", "name": "Neutron rest mass|كتلة سكون النيوترون", "v": 1.67492749804e-27, "u": "kg", "status": "measured", "unc": "9.5e-37", "group": "particle"},
+    {"id": "u_atomic", "sym": "u", "name": "Atomic mass constant|وحدة الكتلة الذرية", "v": 1.66053906660e-27, "u": "kg", "status": "measured", "unc": "5.0e-37", "group": "particle"},
+    {"id": "alpha", "sym": "α", "name": "Fine-structure constant|ثابت البنية الدقيقة", "v": 7.2973525693e-3, "u": "", "status": "measured", "unc": "1.1e-12", "group": "quantum"},
+    {"id": "F_faraday", "sym": "F", "name": "Faraday constant|ثابت فاراداي", "v": 96485.33212, "u": "C/mol", "status": "exact", "unc": "0", "group": "electromagnetism"},
+    {"id": "atm", "sym": "atm", "name": "Standard atmosphere|الضغط الجوي القياسي", "v": 101325, "u": "Pa", "status": "exact", "unc": "0", "group": "conventional"},
+    {"id": "T0", "sym": "T₀", "name": "Ice point temperature|درجة تجمد الماء", "v": 273.15, "u": "K", "status": "exact", "unc": "0", "group": "conventional"},
+    {"id": "Vm", "sym": "V_m", "name": "Molar volume of an ideal gas (273.15 K, 101.325 kPa)|الحجم المولي للغاز المثالي", "v": 0.02241396954, "u": "m^3/mol", "status": "measured", "unc": "0", "group": "conventional"},
+    {"id": "rho_water", "sym": "ρ_w", "name": "Density of water at 4 °C|كثافة الماء عند 4 °م", "v": 1000, "u": "kg/m^3", "status": "exact", "unc": "0", "group": "conventional"},
+    {"id": "rho_water20", "sym": "ρ_w20", "name": "Density of water at 20 °C|كثافة الماء عند 20 °م", "v": 998.2, "u": "kg/m^3", "status": "measured", "unc": "0.1", "group": "conventional"},
+    {"id": "rho_air", "sym": "ρ_air", "name": "Density of air (15 °C, sea level)|كثافة الهواء (15 °م، سطح البحر)", "v": 1.225, "u": "kg/m^3", "status": "typical", "unc": "0.02", "group": "conventional"},
+    {"id": "nu_water20", "sym": "ν_w", "name": "Kinematic viscosity of water at 20 °C|اللزوجة الحركية للماء عند 20 °م", "v": 1.004e-6, "u": "m^2/s", "status": "measured", "unc": "1e-9", "group": "conventional"}
+  ],
+  "coefficients": [
+    {"id": "E_steel", "sym": "E_s", "name": "Modulus of elasticity, structural steel|معامل مرونة الصلب الإنشائي", "v": 210, "u": "GPa", "status": "typical", "ref": "EN 1993-1-1 §3.2.6 (210 GPa).", "group": "steel"},
+    {"id": "E_rebar", "sym": "E_s", "name": "Modulus of elasticity, reinforcement|معامل مرونة حديد التسليح", "v": 200, "u": "GPa", "status": "standard", "ref": "EN 1992-1-1 §3.2.4; ACI 318 (29 000 ksi ≈ 200 GPa).", "group": "steel"},
+    {"id": "rho_steel", "sym": "ρ_s", "name": "Density of steel|كثافة الصلب", "v": 7850, "u": "kg/m^3", "status": "typical", "ref": "EN 1991-1-1 (7850 kg/m³).", "group": "steel"},
+    {"id": "alpha_steel", "sym": "α_s", "name": "Thermal expansion, steel|التمدد الحراري للصلب", "v": 12e-6, "u": "1/K", "status": "typical", "ref": "EN 1993-1-1 §3.2.6 (12×10⁻⁶/K).", "group": "steel"},
+    {"id": "nu_steel", "sym": "ν_s", "name": "Poisson's ratio, steel|معامل بواسون للصلب", "v": 0.3, "u": "", "status": "typical", "ref": "EN 1993-1-1 §3.2.6.", "group": "steel"},
+    {"id": "rho_concrete", "sym": "ρ_c", "name": "Density of normal-weight concrete|كثافة الخرسانة العادية", "v": 2400, "u": "kg/m^3", "status": "typical", "ref": "EN 1991-1-1 (2400 kg/m³ for normal-weight concrete).", "group": "concrete"},
+    {"id": "alpha_concrete", "sym": "α_c", "name": "Thermal expansion, concrete|التمدد الحراري للخرسانة", "v": 10e-6, "u": "1/K", "status": "typical", "ref": "EN 1992-1-1 §3.1.3(5) (10×10⁻⁶/K).", "group": "concrete"},
+    {"id": "nu_concrete", "sym": "ν_c", "name": "Poisson's ratio, concrete (uncracked)|معامل بواسون للخرسانة غير المتشققة", "v": 0.2, "u": "", "status": "typical", "ref": "EN 1992-1-1 §3.1.3(4) (0.2 for uncracked concrete).", "group": "concrete"},
+    {"id": "n_manning_concrete_pipe", "sym": "n", "name": "Manning n, concrete pipe|معامل مانينج لأنبوب خرساني", "v": 0.013, "u": "", "status": "typical", "ref": "Chow, Open-Channel Hydraulics, roughness tables.", "group": "hydraulics"},
+    {"id": "n_manning_clay_tile", "sym": "n", "name": "Manning n, clay tile|معامل مانينج للقرميد الفخاري", "v": 0.014, "u": "", "status": "typical", "ref": "Chow, Open-Channel Hydraulics.", "group": "hydraulics"},
+    {"id": "n_manning_earth", "sym": "n", "name": "Manning n, earth channel|معامل مانينج لقناة ترابية", "v": 0.025, "u": "", "status": "typical", "ref": "Chow, Open-Channel Hydraulics.", "group": "hydraulics"},
+    {"id": "n_manning_stream", "sym": "n", "name": "Manning n, natural stream|معامل مانينج لمجرى طبيعي", "v": 0.035, "u": "", "status": "typical", "ref": "Chow, Open-Channel Hydraulics.", "group": "hydraulics"},
+    {"id": "k_steel_pipe", "sym": "k", "name": "Absolute roughness, commercial steel|الخشونة المطلقة للصلب التجاري", "v": 0.045, "u": "mm", "status": "typical", "ref": "Moody (1944); Colebrook–White roughness tables.", "group": "hydraulics"},
+    {"id": "k_cast_iron", "sym": "k", "name": "Absolute roughness, cast iron|الخشونة المطلقة للحديد الزهر", "v": 0.26, "u": "mm", "status": "typical", "ref": "Colebrook–White roughness tables.", "group": "hydraulics"},
+    {"id": "k_concrete_pipe", "sym": "k", "name": "Absolute roughness, concrete pipe|الخشونة المطلقة لأنبوب خرساني", "v": 1.0, "u": "mm", "status": "typical", "ref": "Colebrook–White roughness tables (0.3–3 mm).", "group": "hydraulics"},
+    {"id": "k_pvc", "sym": "k", "name": "Absolute roughness, PVC|الخشونة المطلقة للـPVC", "v": 0.0015, "u": "mm", "status": "typical", "ref": "Colebrook–White roughness tables.", "group": "hydraulics"},
+    {"id": "rho_pvc", "sym": "ρ", "name": "Density of PVC|كثافة الـPVC", "v": 1380, "u": "kg/m^3", "status": "typical", "ref": "Manufacturer data, unfilled rigid PVC (1350–1450).", "group": "polymer"}
+  ]
+}
