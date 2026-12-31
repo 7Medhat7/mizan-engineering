@@ -1,126 +1,821 @@
 {
-  "_schema": {
-    "version": 1,
-    "note": "Material records. Every property carries a value, a unit, a source and a status: 'standard' (defined by a cited standard), 'typical' (a representative range, not a guaranteed value), 'range' (explicit min-max). Values are for preliminary engineering only and never replace project-specific testing or manufacturer data."
+ "_schema": {
+  "version": 1,
+  "note": "Material records. Every property carries a value, a unit, a source and a status: 'standard' (defined by a cited standard), 'typical' (a representative range, not a guaranteed value), 'range' (explicit min-max). Values are for preliminary engineering only and never replace project-specific testing or manufacturer data."
+ },
+ "materials": [
+  {
+   "id": "conc.C20_25",
+   "name": "Concrete C20/25|خرسانة C20/25",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 20,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 25,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 28,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 2.2,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 30,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    },
+    {
+     "k": "density",
+     "label": "Density (normal weight)|الكثافة (عادي الوزن)",
+     "v": 2400,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, 3.1(2): normal-weight concrete 2400 kg/m3"
+    }
+   ]
   },
-  "materials": [
-    {"id": "conc.C20_25", "name": "Concrete C20/25|خرسانة C20/25", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 20, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 25, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 28, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 2.2, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 30, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density (normal weight)|الكثافة (عادي الوزن)", "v": 2400, "u": "kg/m^3", "status": "typical"}]},
-    {"id": "conc.C25_30", "name": "Concrete C25/30|خرسانة C25/30", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 25, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 30, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 33, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 2.6, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 31, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density (normal weight)|الكثافة (عادي الوزن)", "v": 2400, "u": "kg/m^3", "status": "typical"}]},
-    {"id": "conc.C30_37", "name": "Concrete C30/37|خرسانة C30/37", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 30, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 37, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 38, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 2.9, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 33, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density (normal weight)|الكثافة (عادي الوزن)", "v": 2400, "u": "kg/m^3", "status": "typical"}]},
-    {"id": "conc.C35_45", "name": "Concrete C35/45|خرسانة C35/45", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 35, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 45, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 43, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 3.2, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 34, "u": "GPa", "status": "standard"}]},
-    {"id": "conc.C40_50", "name": "Concrete C40/50|خرسانة C40/50", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 40, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 50, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 48, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 3.5, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 35, "u": "GPa", "status": "standard"}]},
-    {"id": "conc.C50_60", "name": "Concrete C50/60|خرسانة C50/60", "group": "concrete", "standard": "EN 206-1",
-     "props": [
-       {"k": "fck", "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة", "v": 50, "u": "MPa", "status": "standard"},
-       {"k": "fck_cube", "label": "Characteristic cube strength|مقاومة المكعب المميزة", "v": 60, "u": "MPa", "status": "standard"},
-       {"k": "fcm", "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة", "v": 58, "u": "MPa", "status": "standard"},
-       {"k": "fctm", "label": "Mean tensile strength|متوسط مقاومة الشد", "v": 4.1, "u": "MPa", "status": "standard"},
-       {"k": "Ecm", "label": "Secant modulus|معامل المرونة القاطعي", "v": 37, "u": "GPa", "status": "standard"}]},
-    {"id": "steel.B500B", "name": "Reinforcing steel B500B|حديد تسليح B500B", "group": "steel", "standard": "EN 10080",
-     "props": [
-       {"k": "fy", "label": "Yield strength|إجهاد الخضوع", "v": 500, "u": "MPa", "status": "standard"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 550, "u": "MPa", "status": "standard", "note": "Minimum value: 550 MPa|قيمة حدّية دنيا: 550 ميجاباسكال"},
-       {"k": "Es", "label": "Modulus of elasticity|معامل المرونة", "v": 200, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density|الكثافة", "v": 7850, "u": "kg/m^3", "status": "standard"},
-       {"k": "alpha", "label": "Thermal expansion|معامل التمدد الحراري", "v": 12e-6, "u": "1/K", "status": "typical"}]},
-    {"id": "steel.A615_60", "name": "Reinforcing steel ASTM A615 Gr 60|حديد تسليح A615 درجة 60", "group": "steel", "standard": "ASTM A615",
-     "props": [
-       {"k": "fy", "label": "Yield strength|إجهاد الخضوع", "v": 420, "u": "MPa", "status": "standard"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 620, "u": "MPa", "status": "standard"},
-       {"k": "Es", "label": "Modulus of elasticity|معامل المرونة", "v": 200, "u": "GPa", "status": "standard"}]},
-    {"id": "steel.S275", "name": "Structural steel S275|صلب إنشائي S275", "group": "steel", "standard": "EN 10025-2",
-     "props": [
-       {"k": "fy", "label": "Yield strength (t ≤ 16 mm)|إجهاد الخضوع (سماكة ≤ 16 مم)", "v": 275, "u": "MPa", "status": "standard"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 430, "u": "MPa", "status": "standard"},
-       {"k": "E", "label": "Modulus of elasticity|معامل المرونة", "v": 210, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density|الكثافة", "v": 7850, "u": "kg/m^3", "status": "standard"}]},
-    {"id": "steel.S355", "name": "Structural steel S355|صلب إنشائي S355", "group": "steel", "standard": "EN 10025-2",
-     "props": [
-       {"k": "fy", "label": "Yield strength (t ≤ 16 mm)|إجهاد الخضوع (سماكة ≤ 16 مم)", "v": 355, "u": "MPa", "status": "standard"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 510, "u": "MPa", "status": "standard"},
-       {"k": "E", "label": "Modulus of elasticity|معامل المرونة", "v": 210, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Density|الكثافة", "v": 7850, "u": "kg/m^3", "status": "standard"}]},
-    {"id": "timber.C24", "name": "Structural timber C24|خشب إنشائي C24", "group": "timber", "standard": "EN 338",
-     "props": [
-       {"k": "fm_k", "label": "Characteristic bending strength|مقاومة الانحناء المميزة", "v": 24, "u": "MPa", "status": "standard"},
-       {"k": "ft_0_k", "label": "Characteristic tension strength|مقاومة الشد المميزة", "v": 14.5, "u": "MPa", "status": "standard"},
-       {"k": "fc_0_k", "label": "Characteristic compression strength|مقاومة الضغط المميزة", "v": 21, "u": "MPa", "status": "standard"},
-       {"k": "E0_mean", "label": "Mean modulus along the grain|متوسط المعامل في اتجاه الألياف", "v": 11, "u": "GPa", "status": "standard"},
-       {"k": "density", "label": "Characteristic density|الكثافة المميزة", "v": 350, "u": "kg/m^3", "status": "standard"}]},
-    {"id": "alu.6061_T6", "name": "Aluminium 6061-T6|ألومنيوم 6061-T6", "group": "metal", "standard": "ASTM B221 / EN 573",
-     "props": [
-       {"k": "fy", "label": "Yield strength|إجهاد الخضوع", "v": 276, "u": "MPa", "status": "typical"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 310, "u": "MPa", "status": "typical"},
-       {"k": "E", "label": "Modulus of elasticity|معامل المرونة", "v": 69, "u": "GPa", "status": "typical"},
-       {"k": "density", "label": "Density|الكثافة", "v": 2700, "u": "kg/m^3", "status": "typical"},
-       {"k": "alpha", "label": "Thermal expansion|معامل التمدد الحراري", "v": 23.6e-6, "u": "1/K", "status": "typical"}]},
-    {"id": "copper.C11000", "name": "Copper C11000 (ETP)|نحاس C11000", "group": "metal", "standard": "ASTM B152",
-     "props": [
-       {"k": "fy", "label": "Yield strength (annealed)|إجهاد الخضوع (ملدن)", "v": 70, "u": "MPa", "status": "typical"},
-       {"k": "fu", "label": "Ultimate tensile strength|مقاومة الشد القصوى", "v": 220, "u": "MPa", "status": "typical"},
-       {"k": "E", "label": "Modulus of elasticity|معامل المرونة", "v": 117, "u": "GPa", "status": "typical"},
-       {"k": "rho_e", "label": "Electrical resistivity|المقاومية الكهربائية", "v": 0.0172, "u": "Ω·mm^2/m", "status": "typical"},
-       {"k": "density", "label": "Density|الكثافة", "v": 8940, "u": "kg/m^3", "status": "typical"}]},
-    {"id": "glass.soda_lime", "name": "Soda-lime float glass|زجاج صودا-جير عائم", "group": "glass", "standard": "EN 572-1",
-     "props": [
-       {"k": "fb", "label": "Design bending strength (annealed)|مقاومة انحناء تصميمية (ملدن)", "v": 45, "u": "MPa", "status": "typical"},
-       {"k": "E", "label": "Modulus of elasticity|معامل المرونة", "v": 70, "u": "GPa", "status": "typical"},
-       {"k": "density", "label": "Density|الكثافة", "v": 2500, "u": "kg/m^3", "status": "typical"},
-       {"k": "alpha", "label": "Thermal expansion|معامل التمدد الحراري", "v": 9e-6, "u": "1/K", "status": "typical"}]},
-    {"id": "cement.CEM_I_42_5", "name": "Portland cement CEM I 42,5 N|أسمنت بورتلاندي CEM I 42,5 N", "group": "binder", "standard": "EN 197-1",
-     "props": [
-       {"k": "f2", "label": "Compressive strength at 2 days|مقاومة الضغط عند يومين", "v": 10, "u": "MPa", "status": "standard", "note": "Minimum 10 MPa|حد أدنى 10 ميجاباسكال"},
-       {"k": "f28", "label": "Compressive strength at 28 days|مقاومة الضغط عند 28 يوم", "v": 42.5, "u": "MPa", "status": "standard", "note": "Minimum 42.5, maximum 62.5 MPa|حد أدنى 42.5 وأقصى 62.5"},
-       {"k": "density", "label": "Particle density|كثافة الحبيبات", "v": 3100, "u": "kg/m^3", "status": "typical"}]},
-    {"id": "agg.normal", "name": "Normal-weight aggregate|ركام عادي الوزن", "group": "aggregate", "standard": "EN 12620",
-     "props": [
-       {"k": "ssd", "label": "Saturated surface-dry density|الكثافة مشبعة سطحياً", "v": 2600, "u": "kg/m^3", "status": "typical", "note": "Typical 2500–2700|النموذجي 2500–2700"},
-       {"k": "bulk", "label": "Bulk density (loose)|الكثافة الظاهرية (سائب)", "v": 1500, "u": "kg/m^3", "status": "typical", "note": "Typical 1400–1600|النموذجي 1400–1600"},
-       {"k": "voids", "label": "Void content|نسبة الفراغات", "v": 0.40, "u": "", "status": "typical"}]},
-    {"id": "soil.sand", "name": "Clean sand (typical)|رمل نظيف (نموذجي)", "group": "soil", "standard": "Typical ranges (Das, Principles of Geotechnical Engineering)",
-     "props": [
-       {"k": "gamma_d", "label": "Dry unit weight|الوزن الحجمي الجاف", "v": 17, "u": "kN/m^3", "status": "range", "note": "15–19 kN/m³|15–19 كيلونيوتن/م³"},
-       {"k": "phi", "label": "Friction angle|زاوية الاحتكاك", "v": 33, "u": "deg", "status": "range", "note": "28–36° depending on density|28–36° حسب الكثافة"},
-       {"k": "e", "label": "Void ratio|نسبة الفراغات", "v": 0.55, "u": "", "status": "range", "note": "0.4–0.8|0.4–0.8"},
-       {"k": "k", "label": "Permeability|النفاذية", "v": 1e-4, "u": "m/s", "status": "range", "note": "10⁻³–10⁻⁵ m/s|10⁻³–10⁻⁵ م/ث"}]},
-    {"id": "soil.clay_stiff", "name": "Stiff clay (typical)|طين متماسك (نموذجي)", "group": "soil", "standard": "Typical ranges (Das, Principles of Geotechnical Engineering)",
-     "props": [
-       {"k": "cu", "label": "Undrained shear strength|مقاومة القص غير المصرفة", "v": 100, "u": "kPa", "status": "range", "note": "50–200 kPa for stiff clay|50–200 كيلوباسكال للطين المتماسك"},
-       {"k": "gamma_sat", "label": "Saturated unit weight|الوزن الحجمي المشبع", "v": 19, "u": "kN/m^3", "status": "range", "note": "17–20 kN/m³|17–20 كيلونيوتن/م³"},
-       {"k": "Cc", "label": "Compression index|مؤشر الانضغاط", "v": 0.3, "u": "", "status": "range", "note": "0.2–0.5 for stiff clay|0.2–0.5 للطين المتماسك"},
-       {"k": "k", "label": "Permeability|النفاذية", "v": 1e-9, "u": "m/s", "status": "range", "note": "10⁻⁸–10⁻¹¹ m/s|10⁻⁸–10⁻¹¹ م/ث"}]}
-  ]
+  {
+   "id": "conc.C25_30",
+   "name": "Concrete C25/30|خرسانة C25/30",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 25,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 30,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 33,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 2.6,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 31,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    },
+    {
+     "k": "density",
+     "label": "Density (normal weight)|الكثافة (عادي الوزن)",
+     "v": 2400,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, 3.1(2): normal-weight concrete 2400 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "conc.C30_37",
+   "name": "Concrete C30/37|خرسانة C30/37",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 30,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 37,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 38,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 2.9,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 33,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    },
+    {
+     "k": "density",
+     "label": "Density (normal weight)|الكثافة (عادي الوزن)",
+     "v": 2400,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, 3.1(2): normal-weight concrete 2400 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "conc.C35_45",
+   "name": "Concrete C35/45|خرسانة C35/45",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 35,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 45,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 43,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 3.2,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 34,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    }
+   ]
+  },
+  {
+   "id": "conc.C40_50",
+   "name": "Concrete C40/50|خرسانة C40/50",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 40,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 50,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 48,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 3.5,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 35,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    }
+   ]
+  },
+  {
+   "id": "conc.C50_60",
+   "name": "Concrete C50/60|خرسانة C50/60",
+   "group": "concrete",
+   "standard": "EN 206-1",
+   "props": [
+    {
+     "k": "fck",
+     "label": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "v": 50,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (compressive strength classes for normal-weight concrete)"
+    },
+    {
+     "k": "fck_cube",
+     "label": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "v": 60,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 206-1:2013, Table 1 (cylinder and cube strength of each class)"
+    },
+    {
+     "k": "fcm",
+     "label": "Mean cylinder strength|متوسط مقاومة الأسطوانة",
+     "v": 58,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fcm = fck + 8 MPa"
+    },
+    {
+     "k": "fctm",
+     "label": "Mean tensile strength|متوسط مقاومة الشد",
+     "v": 4.1,
+     "u": "MPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: fctm = 0.30 fck^(2/3) for fck <= 50 MPa"
+    },
+    {
+     "k": "Ecm",
+     "label": "Secant modulus|معامل المرونة القاطعي",
+     "v": 37,
+     "u": "GPa",
+     "status": "code_dependent",
+     "ref": "EN 1992-1-1:2004, Table 3.1: Ecm = 22 (fcm/10)^0.3 GPa (table value; the formula rounds to the nearest listed value)"
+    }
+   ]
+  },
+  {
+   "id": "steel.B500B",
+   "name": "Reinforcing steel B500B|حديد تسليح B500B",
+   "group": "steel",
+   "standard": "EN 10080",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength|إجهاد الخضوع",
+     "v": 500,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005 / EN 1992-1-1:2004, 3.2.2: characteristic yield strength of the grade"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 550,
+     "u": "MPa",
+     "status": "standard",
+     "note": "Minimum value: 550 MPa|قيمة حدّية دنيا: 550 ميجاباسكال",
+     "ref": "EN 10080:2005, Table 2: characteristic tensile strength (1.05 to 1.10 times fy)"
+    },
+    {
+     "k": "Es",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 200,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 1992-1-1:2004, 3.2.4(4): modulus of elasticity of reinforcement, 200 GPa"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 7850,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, Table A.4: density of steel, 7850 kg/m3"
+    },
+    {
+     "k": "alpha",
+     "label": "Thermal expansion|معامل التمدد الحراري",
+     "v": 1.2e-05,
+     "u": "1/K",
+     "status": "standard",
+     "ref": "EN 1993-1-1:2005, 3.2.6: coefficient of linear thermal expansion, 12e-6 /K"
+    }
+   ]
+  },
+  {
+   "id": "steel.A615_60",
+   "name": "Reinforcing steel ASTM A615 Gr 60|حديد تسليح A615 درجة 60",
+   "group": "steel",
+   "standard": "ASTM A615",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength|إجهاد الخضوع",
+     "v": 420,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005 / EN 1992-1-1:2004, 3.2.2: characteristic yield strength of the grade"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 620,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005, Table 2: characteristic tensile strength (1.05 to 1.10 times fy)"
+    },
+    {
+     "k": "Es",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 200,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 1992-1-1:2004, 3.2.4(4): modulus of elasticity of reinforcement, 200 GPa"
+    }
+   ]
+  },
+  {
+   "id": "steel.S275",
+   "name": "Structural steel S275|صلب إنشائي S275",
+   "group": "steel",
+   "standard": "EN 10025-2",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength (t ≤ 16 mm)|إجهاد الخضوع (سماكة ≤ 16 مم)",
+     "v": 275,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005 / EN 1992-1-1:2004, 3.2.2: characteristic yield strength of the grade"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 430,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005, Table 2: characteristic tensile strength (1.05 to 1.10 times fy)"
+    },
+    {
+     "k": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 210,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 1993-1-1:2005, 3.2.6: modulus of elasticity, 210 GPa"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 7850,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, Table A.4: density of steel, 7850 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "steel.S355",
+   "name": "Structural steel S355|صلب إنشائي S355",
+   "group": "steel",
+   "standard": "EN 10025-2",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength (t ≤ 16 mm)|إجهاد الخضوع (سماكة ≤ 16 مم)",
+     "v": 355,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005 / EN 1992-1-1:2004, 3.2.2: characteristic yield strength of the grade"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 510,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 10080:2005, Table 2: characteristic tensile strength (1.05 to 1.10 times fy)"
+    },
+    {
+     "k": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 210,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 1993-1-1:2005, 3.2.6: modulus of elasticity, 210 GPa"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 7850,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 1991-1-1:2002, Table A.4: density of steel, 7850 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "timber.C24",
+   "name": "Structural timber C24|خشب إنشائي C24",
+   "group": "timber",
+   "standard": "EN 338",
+   "props": [
+    {
+     "k": "fm_k",
+     "label": "Characteristic bending strength|مقاومة الانحناء المميزة",
+     "v": 24,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 338:2016, Table 1: characteristic bending strength, class C24"
+    },
+    {
+     "k": "ft_0_k",
+     "label": "Characteristic tension strength|مقاومة الشد المميزة",
+     "v": 14.5,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 338:2016, Table 1: characteristic tension strength parallel to grain, class C24"
+    },
+    {
+     "k": "fc_0_k",
+     "label": "Characteristic compression strength|مقاومة الضغط المميزة",
+     "v": 21,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 338:2016, Table 1: characteristic compression strength parallel to grain, class C24"
+    },
+    {
+     "k": "E0_mean",
+     "label": "Mean modulus along the grain|متوسط المعامل في اتجاه الألياف",
+     "v": 11,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 338:2016, Table 1: mean modulus of elasticity parallel to grain, class C24"
+    },
+    {
+     "k": "density",
+     "label": "Characteristic density|الكثافة المميزة",
+     "v": 350,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 338:2016, Table 1: characteristic density, class C24"
+    }
+   ]
+  },
+  {
+   "id": "alu.6061_T6",
+   "name": "Aluminium 6061-T6|ألومنيوم 6061-T6",
+   "group": "metal",
+   "standard": "ASTM B221 / EN 573",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength|إجهاد الخضوع",
+     "v": 276,
+     "u": "MPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper: 0.2% proof stress"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 310,
+     "u": "MPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper: ultimate tensile strength"
+    },
+    {
+     "k": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 69,
+     "u": "GPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper (6061-T6: 68.9 GPa; C11000: 117 GPa)"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 2700,
+     "u": "kg/m^3",
+     "status": "typical",
+     "ref": "Alloy datasheet: density (6061: 2700 kg/m3; C11000: 8940 kg/m3)"
+    },
+    {
+     "k": "alpha",
+     "label": "Thermal expansion|معامل التمدد الحراري",
+     "v": 2.36e-05,
+     "u": "1/K",
+     "status": "typical",
+     "ref": "Alloy datasheet: coefficient of thermal expansion"
+    }
+   ]
+  },
+  {
+   "id": "copper.C11000",
+   "name": "Copper C11000 (ETP)|نحاس C11000",
+   "group": "metal",
+   "standard": "ASTM B152",
+   "props": [
+    {
+     "k": "fy",
+     "label": "Yield strength (annealed)|إجهاد الخضوع (ملدن)",
+     "v": 70,
+     "u": "MPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper: 0.2% proof stress"
+    },
+    {
+     "k": "fu",
+     "label": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "v": 220,
+     "u": "MPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper: ultimate tensile strength"
+    },
+    {
+     "k": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 117,
+     "u": "GPa",
+     "status": "typical",
+     "ref": "Alloy datasheet for the temper (6061-T6: 68.9 GPa; C11000: 117 GPa)"
+    },
+    {
+     "k": "rho_e",
+     "label": "Electrical resistivity|المقاومية الكهربائية",
+     "v": 0.0172,
+     "u": "Ω·mm^2/m",
+     "status": "typical",
+     "ref": "Alloy datasheet: electrical resistivity"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 8940,
+     "u": "kg/m^3",
+     "status": "typical",
+     "ref": "Alloy datasheet: density (6061: 2700 kg/m3; C11000: 8940 kg/m3)"
+    }
+   ]
+  },
+  {
+   "id": "glass.soda_lime",
+   "name": "Soda-lime float glass|زجاج صودا-جير عائم",
+   "group": "glass",
+   "standard": "EN 572-1",
+   "props": [
+    {
+     "k": "fb",
+     "label": "Design bending strength (annealed)|مقاومة انحناء تصميمية (ملدن)",
+     "v": 45,
+     "u": "MPa",
+     "status": "standard",
+     "ref": "EN 572-1:2012 / EN 1288: design bending strength of annealed soda-lime glass"
+    },
+    {
+     "k": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "v": 70,
+     "u": "GPa",
+     "status": "standard",
+     "ref": "EN 572-1:2012, soda-lime silicate glass: modulus of elasticity 70 GPa"
+    },
+    {
+     "k": "density",
+     "label": "Density|الكثافة",
+     "v": 2500,
+     "u": "kg/m^3",
+     "status": "standard",
+     "ref": "EN 572-1:2012: density of soda-lime silicate glass, 2500 kg/m3"
+    },
+    {
+     "k": "alpha",
+     "label": "Thermal expansion|معامل التمدد الحراري",
+     "v": 9e-06,
+     "u": "1/K",
+     "status": "standard",
+     "ref": "EN 572-1:2012: coefficient of linear thermal expansion, 9e-6 /K"
+    }
+   ]
+  },
+  {
+   "id": "cement.CEM_I_42_5",
+   "name": "Portland cement CEM I 42,5 N|أسمنت بورتلاندي CEM I 42,5 N",
+   "group": "binder",
+   "standard": "EN 197-1",
+   "props": [
+    {
+     "k": "f2",
+     "label": "Compressive strength at 2 days|مقاومة الضغط عند يومين",
+     "v": 10,
+     "u": "MPa",
+     "status": "standard",
+     "note": "Minimum 10 MPa|حد أدنى 10 ميجاباسكال",
+     "ref": "EN 197-1:2011, Table 1: compressive strength at 2 days for CEM I 42,5 (>= 20 MPa)"
+    },
+    {
+     "k": "f28",
+     "label": "Compressive strength at 28 days|مقاومة الضغط عند 28 يوم",
+     "v": 42.5,
+     "u": "MPa",
+     "status": "standard",
+     "note": "Minimum 42.5, maximum 62.5 MPa|حد أدنى 42.5 وأقصى 62.5",
+     "ref": "EN 197-1:2011, Table 1: compressive strength at 28 days for CEM I 42,5"
+    },
+    {
+     "k": "density",
+     "label": "Particle density|كثافة الحبيبات",
+     "v": 3100,
+     "u": "kg/m^3",
+     "status": "typical",
+     "ref": "Cement datasheet / EN 197-1: particle density of Portland cement, 3100 kg/m3"
+    }
+   ]
+  },
+  {
+   "id": "agg.normal",
+   "name": "Normal-weight aggregate|ركام عادي الوزن",
+   "group": "aggregate",
+   "standard": "EN 12620",
+   "props": [
+    {
+     "k": "ssd",
+     "label": "Saturated surface-dry density|الكثافة مشبعة سطحياً",
+     "v": 2600,
+     "u": "kg/m^3",
+     "status": "typical",
+     "note": "Typical 2500–2700|النموذجي 2500–2700",
+     "ref": "EN 12620:2002+A1:2008 / EN 1097-6: saturated surface-dry particle density"
+    },
+    {
+     "k": "bulk",
+     "label": "Bulk density (loose)|الكثافة الظاهرية (سائب)",
+     "v": 1500,
+     "u": "kg/m^3",
+     "status": "typical",
+     "note": "Typical 1400–1600|النموذجي 1400–1600",
+     "ref": "EN 1097-3:1998: loose bulk density of normal-weight aggregate"
+    },
+    {
+     "k": "voids",
+     "label": "Void content|نسبة الفراغات",
+     "v": 0.4,
+     "u": "",
+     "status": "typical",
+     "ref": "EN 1097-3:1998: voids content of loose normal-weight aggregate"
+    }
+   ]
+  },
+  {
+   "id": "soil.sand",
+   "name": "Clean sand (typical)|رمل نظيف (نموذجي)",
+   "group": "soil",
+   "standard": "Typical ranges (Das, Principles of Geotechnical Engineering)",
+   "props": [
+    {
+     "k": "gamma_d",
+     "label": "Dry unit weight|الوزن الحجمي الجاف",
+     "v": 17,
+     "u": "kN/m^3",
+     "status": "typical",
+     "note": "15–19 kN/m³|15–19 كيلونيوتن/م³",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "phi",
+     "label": "Friction angle|زاوية الاحتكاك",
+     "v": 33,
+     "u": "deg",
+     "status": "typical",
+     "note": "28–36° depending on density|28–36° حسب الكثافة",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "e",
+     "label": "Void ratio|نسبة الفراغات",
+     "v": 0.55,
+     "u": "",
+     "status": "typical",
+     "note": "0.4–0.8|0.4–0.8",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "k",
+     "label": "Permeability|النفاذية",
+     "v": 0.0001,
+     "u": "m/s",
+     "status": "typical",
+     "note": "10⁻³–10⁻⁵ m/s|10⁻³–10⁻⁵ م/ث",
+     "ref": "Chow, Open-Channel Hydraulics / Das, typical ranges - secondary source"
+    }
+   ]
+  },
+  {
+   "id": "soil.clay_stiff",
+   "name": "Stiff clay (typical)|طين متماسك (نموذجي)",
+   "group": "soil",
+   "standard": "Typical ranges (Das, Principles of Geotechnical Engineering)",
+   "props": [
+    {
+     "k": "cu",
+     "label": "Undrained shear strength|مقاومة القص غير المصرفة",
+     "v": 100,
+     "u": "kPa",
+     "status": "typical",
+     "note": "50–200 kPa for stiff clay|50–200 كيلوباسكال للطين المتماسك",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "gamma_sat",
+     "label": "Saturated unit weight|الوزن الحجمي المشبع",
+     "v": 19,
+     "u": "kN/m^3",
+     "status": "typical",
+     "note": "17–20 kN/m³|17–20 كيلونيوتن/م³",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "Cc",
+     "label": "Compression index|مؤشر الانضغاط",
+     "v": 0.3,
+     "u": "",
+     "status": "typical",
+     "note": "0.2–0.5 for stiff clay|0.2–0.5 للطين المتماسك",
+     "ref": "Das, Principles of Geotechnical Engineering, typical ranges - secondary source, not a code value"
+    },
+    {
+     "k": "k",
+     "label": "Permeability|النفاذية",
+     "v": 1e-09,
+     "u": "m/s",
+     "status": "typical",
+     "note": "10⁻⁸–10⁻¹¹ m/s|10⁻⁸–10⁻¹¹ م/ث",
+     "ref": "Chow, Open-Channel Hydraulics / Das, typical ranges - secondary source"
+    }
+   ]
+  }
+ ]
 }

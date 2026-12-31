@@ -149,8 +149,13 @@
             if (/[0-9]/.test(parts[1])) return true;
             return false;
           });
-          var dotted = t.match(/\b[a-z]+\.[a-z][a-z_.]+\b/g);
-          if (dotted) m = m.concat(dotted);
+          var dotted = (t.match(/\b[a-z]+\.[a-z][a-z_.]+\b/g) || []).filter(function (tok) {
+            // citations legitimately contain domains and file names
+            if (/\.(gov|org|com|net|edu|txt|pdf|html|json)\b/.test(tok)) return false;
+            if (/\//.test(tok)) return false;
+            return true;
+          });
+          if (dotted.length) m = m.concat(dotted);
           if (m.length) leaked = leaked.concat(m);
           return;
         }

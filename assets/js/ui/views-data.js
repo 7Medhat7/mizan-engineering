@@ -28,10 +28,11 @@
       return '<section class="card" style="margin-bottom:var(--s4)" id="m_' + m.id + '">' +
         '<div class="card-head"><div><h3>' + esc(loc(m.name)) + '</h3><div class="sub">' + esc(m.standard) + '</div></div><div class="spacer"></div>' +
         '<span class="badge badge-grey">' + esc(t('matGroup_' + m.group)) + '</span></div>' +
-        '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('sourceCol')) + '</th></tr></thead><tbody>' +
         m.props.map(function (p) {
           return '<tr><td>' + esc(loc(p.label)) + (p.note ? '<div class="hint">' + esc(loc(p.note)) + '</div>' : '') + '</td>' +
-            '<td class="num mono">' + esc(U.fmt(p.v, 6)) + '</td><td>' + esc(p.u) + '</td><td>' + statusBadgeProp(p.status) + '</td></tr>';
+            '<td class="num mono">' + esc(U.fmt(p.v, 6)) + '</td><td>' + esc(p.u ? UI.unitLabel(p.u) : t('dimensionless')) + '</td><td>' + statusBadgeProp(p.status) + '</td>' +
+            '<td class="hint" style="min-width:220px">' + esc(p.ref || t('noSource')) + '</td></tr>';
         }).join('') + '</tbody></table></div></section>';
     }).join('');
     app.afterRender = function () {
