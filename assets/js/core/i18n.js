@@ -133,6 +133,7 @@
     empiricalChainRefused: { en: 'would need an empirical relationship on top of an empirical one, so it is left out', ar: 'تحتاج علاقة تجريبية فوق أخرى تجريبية، لذا لم تُحسب' },
     noDerived: { en: 'Nothing follows from this parameter', ar: 'لا يتبع من هذا البارامتر شيء' },
     openDerived: { en: 'Derive the family', ar: 'اشتق العائلة' },
+    scrollTable: { en: 'Scroll the table sideways for the classification and the source clause.', ar: 'اسحب الجدول أفقيًا لرؤية التصنيف ونص المصدر.' },
     noSource: { en: 'No source recorded', ar: 'لا يوجد مصدر مسجل' },
     dimensionless: { en: 'dimensionless', ar: 'بلا أبعاد' },
     disclaimer: { en: 'A reference and calculation aid: verify every result against the applicable code and have it checked by a qualified engineer. It does not replace engineering judgement.',

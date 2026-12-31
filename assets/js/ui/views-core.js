@@ -477,7 +477,7 @@
         }).sort(function (a, b) { return kindRank(a.best.kinds[a.best.kinds.length - 1]) - kindRank(b.best.kinds[b.best.kinds.length - 1]) || a.best.depth - b.best.depth; });
 
         host.innerHTML = '<div class="card-head"><div><h3>' + esc(t('derivedTitle')) + '</h3><div class="sub">' + esc(loc(fromP.name)) + ' = ' + esc(U.fmt(v, app.precision)) + ' ' + esc(UI.unitLabel(fromP.unit) || '') + '</div></div></div>' +
-          (rows.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('parameter')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('relationship')) + '</th><th>' + esc(t('classification')) + '</th><th>' + esc(t('sourceCol')) + '</th></tr></thead><tbody>' +
+          (rows.length ? '<div class="table-wrap"><table class="data wide"><thead><tr><th>' + esc(t('parameter')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('relationship')) + '</th><th>' + esc(t('classification')) + '</th><th>' + esc(t('sourceCol')) + '</th></tr></thead><tbody>' +
             rows.map(function (r) {
               var b = r.best;
               return '<tr><td><div class="title">' + esc(loc(b.param.name)) + '</div><div class="hint mono">' + esc(b.param.symbol || b.id) + (b.depth > 1 ? ' · ' + esc(t('derivedFromDerived')) : '') + '</div></td>' +
@@ -485,7 +485,7 @@
                 '<td class="hint">' + esc(b.path.map(function (x) { return loc(x.label); }).join(' → ')) + '</td>' +
                 '<td>' + UI.kindBadge(b.kinds[b.kinds.length - 1]) + '</td>' +
                 '<td class="hint">' + esc((b.rel.refs || [])[0] || '—') + (r.conflict ? '<div class="hint" style="color:var(--amber)">' + esc(t('conflictingPaths')) + ': ' + r.alternatives.map(function (a) { return U.fmt(a.value, app.precision) + ' (' + loc(a.rel.label) + ')'; }).join('; ') + '</div>' : '') + '</td></tr>';
-            }).join('') + '</tbody></table></div>'
+            }).join('') + '</tbody></table></div><p class="hint" style="margin-top:var(--s2)">' + esc(t('scrollTable')) + '</p>'
             : UI.emptyState('sliders', t('noDerived'), '')) +
           (res.blocked.length ? '<div class="section-title">' + esc(t('notDerived')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:12.5px;color:var(--text-2)">' +
             res.blocked.map(function (b) { return '<li>' + esc(loc(b.rel.label)) + ' — ' + esc(t('empiricalChainRefused')) + '</li>'; }).join('') + '</ul>' : '');

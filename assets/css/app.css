@@ -331,6 +331,8 @@ html[data-theme="light"] .badge-cyan { color: #0E7490; }
 .mono { font-family: var(--font-mono); font-size: 12.5px; }
 
 /* ---------------- tables and lists ---------------- */
+.data.wide { min-width: 760px; }
+.data td.num { white-space: nowrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
 table.data { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 460px; }
 table.data th, table.data td { padding: 10px var(--s4); text-align: start; border-bottom: 1px solid var(--border-soft); }
