@@ -111,6 +111,50 @@
         });
         check('bottom nav labels are not truncated: ' + name, cut.length === 0, cut.join(', '));
       }
+      // the page end must clear the fixed bottom nav, and the page top the sticky topbar
+      var navB = document.querySelector('.bottomnav');
+      if (navB && getComputedStyle(navB).display !== 'none') {
+        var cards = document.querySelectorAll('#view > *');
+        var lastEl = cards[cards.length - 1];
+        if (lastEl) {
+          root.scrollTo(0, document.documentElement.scrollHeight);
+          var lr = lastEl.getBoundingClientRect(), nr = navB.getBoundingClientRect();
+          check('page end clears the bottom nav: ' + name, lr.bottom <= nr.top + 1, 'last bottom ' + Math.round(lr.bottom) + ' vs nav top ' + Math.round(nr.top));
+          root.scrollTo(0, 0);
+        }
+      }
+      var tb = document.querySelector('.topbar');
+      var firstHead = document.querySelector('#view h1, #view .page-head');
+      if (tb && firstHead) {
+        root.scrollTo(0, 0);
+        var hr = firstHead.getBoundingClientRect(), tr = tb.getBoundingClientRect();
+        check('page top clears the topbar: ' + name, hr.top >= tr.bottom - 1, 'head ' + Math.round(hr.top) + ' vs topbar ' + Math.round(tr.bottom));
+      }
+      // no identifier may surface as a label: underscore slugs and dotted ids are leaks
+      var leaked = [];
+      (function walk(node) {
+        if (node.nodeType === 3) {
+          var t = node.nodeValue || '';
+          // a slug has 2+ underscore segments, a word-like prefix, or digits after the underscore;
+          // a physical symbol such as f_ck or k_B does not
+          var m = (t.match(/\b[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+\b/g) || []).filter(function (tok) {
+            var parts = tok.split('_');
+            if (parts.length > 2) return true;
+            if (parts[0].length > 3) return true;
+            if (/[0-9]/.test(parts[1])) return true;
+            return false;
+          });
+          var dotted = t.match(/\b[a-z]+\.[a-z][a-z_.]+\b/g);
+          if (dotted) m = m.concat(dotted);
+          if (m.length) leaked = leaked.concat(m);
+          return;
+        }
+        if (node.nodeType !== 1 || node.tagName === 'SCRIPT' || node.tagName === 'STYLE') return;
+        var cs2 = getComputedStyle(node);
+        if (cs2.display === 'none' || cs2.visibility === 'hidden') return;
+        Array.prototype.forEach.call(node.childNodes, walk);
+      })(document.getElementById('view'));
+      check('no identifier leaks as a label: ' + name, leaked.length === 0, leaked.slice(0, 4).join(', '));
       // tap targets: nothing interactive smaller than 32px in either direction
       var small = [], matched = 0;
       Array.prototype.forEach.call(document.querySelectorAll('#view button, #view select, #view input, #view a.btn, .bottomnav button'), function (el) {

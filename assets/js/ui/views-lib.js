@@ -49,7 +49,7 @@
         '<div style="display:flex;gap:6px;align-items:center"><span class="badge badge-grey">' + esc(UI.discName(e.discipline)) + '</span>' + UI.statusBadge(e.status) + '</div>' +
         '<div class="name">' + esc(loc(e.name)) + '</div>' +
         '<div class="formula math">' + UI.math(texOf(e), false) + '</div>' +
-        '<div class="foot"><span class="hint">' + esc(Object.keys(e.vars).join(', ')) + '</span>' +
+        '<div class="foot"><span class="hint">' + esc(UI.symbols(Object.keys(e.vars))) + '</span>' +
         '<span style="margin-inline-start:auto" class="fav-btn" data-fav="' + e.id + '" title="' + esc(t('addFav')) + '">' +
         '<span style="color:' + (fav ? 'var(--amber)' : 'var(--text-3)') + '">' + UI.icon('star', 16) + '</span></span></div></article>';
     }).join('') : UI.emptyState('search', t('emptySearch'), t('emptySearchSub'))) + '</div>';

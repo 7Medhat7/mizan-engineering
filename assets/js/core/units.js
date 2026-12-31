@@ -324,14 +324,15 @@
       dimKey(a.dim) === 'Th^1';
   }
 
-  Registry.prototype.convert = function (value, fromExpr, toExpr) {
+  Registry.prototype.convert = function (value, fromExpr, toExpr, lang) {
     var v = typeof value === 'number' ? value : parseFloat(String(value).replace(/,/g, ''));
-    if (!isFinite(v)) throw new Error('Value is not a number');
+    if (!isFinite(v)) throw new Error(lang === 'ar' ? 'القيمة ليست رقمًا' : 'Value is not a number');
     var a = this.parseExpr(fromExpr);
     var b = this.parseExpr(toExpr);
     if (dimKey(a.dim) !== dimKey(b.dim)) {
-      var err = new Error(
-        'Incompatible dimensions: ' + dimLabel(a.dim) + ' cannot be converted to ' + dimLabel(b.dim));
+      var err = new Error(lang === 'ar'
+        ? 'أبعاد غير متوافقة: ' + dimLabelIn(a.dim, 'ar') + ' لا يمكن تحويلها إلى ' + dimLabelIn(b.dim, 'ar')
+        : 'Incompatible dimensions: ' + dimLabel(a.dim) + ' cannot be converted to ' + dimLabel(b.dim));
       err.code = 'DIM_MISMATCH';
       err.fromDim = dimKey(a.dim); err.toDim = dimKey(b.dim);
       throw err;
@@ -352,11 +353,12 @@
       dim: dimKey(a.dim),
       dimLabel: dimLabel(a.dim),
       exact: !!(a.isSingle && b.isSingle && a.single.exact && b.single.exact && !a.single.custom && !b.single.custom),
-      steps: this.explain(v, a, b, out, affine)
+      steps: this.explain(v, a, b, out, affine, lang)
     };
   };
 
-  Registry.prototype.explain = function (v, a, b, out, affine) {
+  Registry.prototype.explain = function (v, a, b, out, affine, lang) {
+    var AR = lang === 'ar';
     var steps = [];
     if (affine) {
       steps.push({
@@ -369,16 +371,16 @@
       });
     } else {
       steps.push({
-        label: 'Scale to SI base',
-        text: v + ' × ' + fmt(a.factor, 12) + ' = ' + fmt(v * a.factor, 12) + '  [' + dimLabel(a.dim) + ' in SI base units]'
+        label: AR ? 'التحويل إلى وحدات النظام الدولي' : 'Scale to SI base',
+        text: v + ' × ' + fmt(a.factor, 12) + ' = ' + fmt(v * a.factor, 12) + '  [' + dimLabelIn(a.dim, lang) + (AR ? ' بوحدات النظام الدولي الأساسية' : ' in SI base units') + ']'
       });
       steps.push({
-        label: 'Scale to target unit',
+        label: AR ? 'التحويل إلى الوحدة المطلوبة' : 'Scale to target unit',
         text: fmt(v * a.factor, 12) + ' / ' + fmt(b.factor, 12) + ' = ' + fmt(out, 12)
       });
     }
     steps.push({
-      label: 'Conversion factor',
+      label: AR ? 'معامل التحويل' : 'Conversion factor',
       text: '1 ' + a.expr + ' = ' + fmt(1 * a.factor / b.factor, 12) + ' ' + b.expr
     });
     return steps;

@@ -137,7 +137,7 @@
       var v = $('#qVal'), f = $('#qFrom'), to = $('#qTo');
       function upd() {
         try {
-          var r = app.registry.convert(U.parseNumber(v.value), f.value, to.value);
+          var r = app.registry.convert(U.parseNumber(v.value), f.value, to.value, app.lang);
           $('#qOut').innerHTML = UI.num(r.value) + ' <span class="u">' + esc(UI.unitLabel(to.value)) + '</span>';
           $('#qHint').textContent = '1 ' + UI.unitLabel(f.value) + ' = ' + U.fmt(r.factor, 8) + ' ' + UI.unitLabel(to.value);
         } catch (e) {
@@ -226,7 +226,7 @@
         var prec = parseInt(pEl.value, 10);
         var res;
         try {
-          res = app.registry.convert(v, fEl.value, tEl.value);
+          res = app.registry.convert(v, fEl.value, tEl.value, app.lang);
         } catch (e) {
           $('#cResult').innerHTML = '<div class="warn-box danger" style="margin-top:var(--s4)">' + UI.icon('alert', 16) + '<div>' + esc(t('incompatible')) + ' ' + esc(e.message) + '</div></div>';
           $('#cEquiv').innerHTML = ''; $('#cSteps').innerHTML = '';
@@ -326,7 +326,7 @@
         host.innerHTML = rels.map(function (r) {
           return '<button class="list-row" data-rel="' + r.id + '"' + (r.id === selected ? ' style="border-color:var(--accent)"' : '') + '>' +
             '<div class="grow"><div class="title truncate">' + esc(loc(r.label)) + '</div>' +
-            '<div class="meta truncate">' + esc(r.formula || r.code || '') + '</div></div>' + UI.kindBadge(r.kind) + '</button>';
+            '<div class="meta truncate">' + (r.formula ? '<span class="math">' + UI.math(UI.formulaTex(r.formula), false) + '</span>' : esc(r.code || '')) + '</div></div>' + UI.kindBadge(r.kind) + '</button>';
         }).join('');
         $$('[data-rel]', host).forEach(function (b) {
           on(b, 'click', function () { selected = b.getAttribute('data-rel'); relList(); showResult(); });
@@ -341,7 +341,7 @@
         if (!isFinite(v)) { host.innerHTML = UI.warnBox(t('invalidNumber'), 'danger'); return; }
         if (!rel) { host.innerHTML = '<div class="card-head"><h3>' + esc(t('relation')) + '</h3></div>' + UI.emptyState('sliders', t('noConversion'), ''); return; }
 
-        var out = P.apply(rel, v, uEl.value, null, app.registry);
+        var out = P.apply(rel, v, uEl.value, null, app.registry, app.lang);
         var head = '<div class="card-head"><div><h3>' + esc(loc(rel.label)) + '</h3><div class="sub">' + esc(rel.code || '') + '</div></div><div class="spacer"></div>' + UI.kindBadge(rel.kind) + '</div>';
 
         if (!out.ok) {
