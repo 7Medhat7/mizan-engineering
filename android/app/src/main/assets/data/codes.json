@@ -1,46 +1,280 @@
 {
-  "_schema": {
-    "version": 1,
-    "note": "Design code metadata only. These records describe what each code covers and which equations in this library are code-dependent. No clause text, table or figure from a copyrighted standard is reproduced here; consult the published standard for design work.",
-    "status_values": ["metadata_only"]
-  },
-  "codes": [
-    {"id": "ACI318", "name": "ACI 318, Building Code Requirements for Structural Concrete", "body": "American Concrete Institute", "region": "United States", "status": "metadata_only",
-     "scope": "Reinforced and prestressed concrete design, materials, detailing and strength requirements.|تصميم الخرسانة المسلحة والسابقة الإجهاد والمواد والتفاصيل ومتطلبات المقاومة.",
-     "topics": ["Modulus of elasticity", "Modulus of rupture", "Flexural strength", "Shear design", "Development length", "Seismic detailing"],
-     "equations": ["civil.concrete.ec_aci", "civil.concrete.fr_aci"]},
-    {"id": "EN1992", "name": "EN 1992-1-1 (Eurocode 2), Design of concrete structures", "body": "CEN", "region": "European Union / adopting countries", "status": "metadata_only",
-     "scope": "Concrete design rules including material properties, durability, flexure, shear, punching and detailing.|قواعد تصميم الخرسانة بما فيها خواص المواد والمتانة والانحناء والقص والاختراق والتفاصيل.",
-     "topics": ["Material properties", "Flexural design", "Shear", "Serviceability", "Detailing"],
-     "equations": ["civil.concrete.ec_ec2", "civil.concrete.fcm_ec2", "civil.concrete.fctm_ec2"]},
-    {"id": "EN206", "name": "EN 206-1, Concrete — Specification, performance, production and conformity", "body": "CEN", "region": "European Union", "status": "metadata_only",
-     "scope": "Concrete strength classes, exposure classes, conformity criteria.|درجات مقاومة الخرسانة وفئات التعرض ومعايير المطابقة.",
-     "topics": ["Strength classes", "Exposure classes", "Conformity"],
-     "equations": []},
-    {"id": "EN1993", "name": "EN 1993-1-1 (Eurocode 3), Design of steel structures", "body": "CEN", "region": "European Union", "status": "metadata_only",
-     "scope": "Steel member design, cross-section classification, buckling resistance.|تصميم العناصر الفولاذية وتصنيف المقاطع ومقاومة الانبعاج.",
-     "topics": ["Material properties", "Cross-section resistance", "Buckling"], "equations": ["civil.struct.euler_buckling"]},
-    {"id": "EN1997", "name": "EN 1997-1 (Eurocode 7), Geotechnical design", "body": "CEN", "region": "European Union", "status": "metadata_only",
-     "scope": "Geotechnical design with partial factors on actions, material properties and resistances.|التصميم الجيوتقني بمعاملات جزئية على الأحمال وخواص المواد والمقاومات.",
-     "topics": ["Bearing resistance", "Sliding", "Settlement", "Earth pressures"], "equations": []},
-    {"id": "BS8110", "name": "BS 8110, Structural use of concrete", "body": "British Standards Institution", "region": "United Kingdom (superseded by Eurocode 2)", "status": "metadata_only",
-     "scope": "Cube-based concrete design; widely used in Egypt and the Gulf alongside local codes.|تصميم خرسانة على أساس مقاومة المكعب؛ شائع في مصر والخليج مع الأكواد المحلية.",
-     "topics": ["Cube strength fcu", "Flexural design", "Shear"], "equations": []},
-    {"id": "ECP203", "name": "ECP 203, Egyptian Code for Design and Construction of Reinforced Concrete Structures", "body": "Housing and Building National Research Center, Egypt", "region": "Egypt", "status": "metadata_only",
-     "scope": "Reinforced concrete design in Egypt, using cube strength and Egyptian load combinations.|تصميم الخرسانة المسلحة في مصر باستخدام مقاومة المكعب ومجموعات الأحمال المصرية.",
-     "topics": ["Cube strength", "Load combinations", "Detailing"], "equations": []},
-    {"id": "AISC360", "name": "AISC 360, Specification for Structural Steel Buildings", "body": "American Institute of Steel Construction", "region": "United States", "status": "metadata_only",
-     "scope": "Steel member and connection design, including compression and flexural strength.|تصميم العناصر والوصلات الفولاذية بما فيها مقاومة الضغط والانحناء.",
-     "topics": ["Compression members", "Flexural members", "Connections"], "equations": []},
-    {"id": "ASCE7", "name": "ASCE 7, Minimum Design Loads and Associated Criteria for Buildings", "body": "American Society of Civil Engineers", "region": "United States", "status": "metadata_only",
-     "scope": "Gravity, wind, seismic and other loads.|الأحمال الميتة والحية والرياح والزلازل وغيرها.", "topics": ["Load combinations", "Wind", "Seismic"], "equations": []},
-    {"id": "ASTM_A615", "name": "ASTM A615, Deformed and Plain Carbon-Steel Bars for Concrete Reinforcement", "body": "ASTM International", "region": "United States", "status": "metadata_only",
-     "scope": "Reinforcing bar grades, mechanical requirements and testing.|درجات حديد التسليح والمتطلبات الميكانيكية والاختبارات.",
-     "topics": ["Grades 40/60/75", "Tensile requirements"], "equations": []},
-    {"id": "EN10080", "name": "EN 10080, Steel for the reinforcement of concrete — Weldable reinforcing steel", "body": "CEN", "region": "European Union", "status": "metadata_only",
-     "scope": "Reinforcing steel grades including B500B.|درجات حديد التسليح ومنها B500B.", "topics": ["Grade B500B", "Ductility classes"], "equations": []},
-    {"id": "ISO80000", "name": "ISO 80000, Quantities and units", "body": "ISO", "region": "International", "status": "metadata_only",
-     "scope": "Definitions of quantities, units and their symbols; the basis of the unit engine.|تعريفات الكميات والوحدات ورموزها؛ أساس محرك الوحدات.",
-     "topics": ["SI units", "Quantity symbols", "Dimensions"], "equations": []}
+ "_schema": {
+  "version": 1,
+  "note": "Design code metadata only. These records describe what each code covers and which equations in this library are code-dependent. No clause text, table or figure from a copyrighted standard is reproduced here; consult the published standard for design work.",
+  "status_values": [
+   "metadata_only"
   ]
+ },
+ "codes": [
+  {
+   "id": "ACI318",
+   "name": "ACI 318, Building Code Requirements for Structural Concrete",
+   "body": "American Concrete Institute",
+   "region": "United States",
+   "status": "metadata_only",
+   "scope": "Reinforced and prestressed concrete design, materials, detailing and strength requirements.|تصميم الخرسانة المسلحة والسابقة الإجهاد والمواد والتفاصيل ومتطلبات المقاومة.",
+   "topics": [
+    "Modulus of elasticity",
+    "Modulus of rupture",
+    "Flexural strength",
+    "Shear design",
+    "Development length",
+    "Seismic detailing"
+   ],
+   "equations": [
+    "civil.concrete.ec_aci",
+    "civil.concrete.fr_aci"
+   ],
+   "topics_ar": [
+    "معامل المرونة",
+    "معامل الكسر",
+    "مقاومة الانحناء",
+    "تصميم القص",
+    "طول التثبيت",
+    "التفاصيل الزلزالية"
+   ],
+   "region_ar": "الولايات المتحدة",
+   "label": "ACI 318"
+  },
+  {
+   "id": "EN1992",
+   "name": "EN 1992-1-1 (Eurocode 2), Design of concrete structures",
+   "body": "CEN",
+   "region": "European Union / adopting countries",
+   "status": "metadata_only",
+   "scope": "Concrete design rules including material properties, durability, flexure, shear, punching and detailing.|قواعد تصميم الخرسانة بما فيها خواص المواد والمتانة والانحناء والقص والاختراق والتفاصيل.",
+   "topics": [
+    "Material properties",
+    "Flexural design",
+    "Shear",
+    "Serviceability",
+    "Detailing"
+   ],
+   "equations": [
+    "civil.concrete.ec_ec2",
+    "civil.concrete.fcm_ec2",
+    "civil.concrete.fctm_ec2"
+   ],
+   "topics_ar": [
+    "خواص المواد",
+    "التصميم للانحناء",
+    "القص",
+    "صلاحية الاستخدام",
+    "التفاصيل الإنشائية"
+   ],
+   "region_ar": "الاتحاد الأوروبي والدول المتبعة",
+   "label": "EN 1992-1-1"
+  },
+  {
+   "id": "EN206",
+   "name": "EN 206-1, Concrete — Specification, performance, production and conformity",
+   "body": "CEN",
+   "region": "European Union",
+   "status": "metadata_only",
+   "scope": "Concrete strength classes, exposure classes, conformity criteria.|درجات مقاومة الخرسانة وفئات التعرض ومعايير المطابقة.",
+   "topics": [
+    "Strength classes",
+    "Exposure classes",
+    "Conformity"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "فئات المقاومة",
+    "فئات التعرض",
+    "المطابقة"
+   ],
+   "region_ar": "الاتحاد الأوروبي",
+   "label": "EN 206-1"
+  },
+  {
+   "id": "EN1993",
+   "name": "EN 1993-1-1 (Eurocode 3), Design of steel structures",
+   "body": "CEN",
+   "region": "European Union",
+   "status": "metadata_only",
+   "scope": "Steel member design, cross-section classification, buckling resistance.|تصميم العناصر الفولاذية وتصنيف المقاطع ومقاومة الانبعاج.",
+   "topics": [
+    "Material properties",
+    "Cross-section resistance",
+    "Buckling"
+   ],
+   "equations": [
+    "civil.struct.euler_buckling"
+   ],
+   "topics_ar": [
+    "خواص المواد",
+    "مقاومة المقطع",
+    "الانبعاج"
+   ],
+   "region_ar": "الاتحاد الأوروبي",
+   "label": "EN 1993-1-1"
+  },
+  {
+   "id": "EN1997",
+   "name": "EN 1997-1 (Eurocode 7), Geotechnical design",
+   "body": "CEN",
+   "region": "European Union",
+   "status": "metadata_only",
+   "scope": "Geotechnical design with partial factors on actions, material properties and resistances.|التصميم الجيوتقني بمعاملات جزئية على الأحمال وخواص المواد والمقاومات.",
+   "topics": [
+    "Bearing resistance",
+    "Sliding",
+    "Settlement",
+    "Earth pressures"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "مقاومة التحمل",
+    "الانزلاق",
+    "الهبوط",
+    "ضغوط التربة"
+   ],
+   "region_ar": "الاتحاد الأوروبي",
+   "label": "EN 1997-1"
+  },
+  {
+   "id": "BS8110",
+   "name": "BS 8110, Structural use of concrete",
+   "body": "British Standards Institution",
+   "region": "United Kingdom (superseded by Eurocode 2)",
+   "status": "metadata_only",
+   "scope": "Cube-based concrete design; widely used in Egypt and the Gulf alongside local codes.|تصميم خرسانة على أساس مقاومة المكعب؛ شائع في مصر والخليج مع الأكواد المحلية.",
+   "topics": [
+    "Cube strength fcu",
+    "Flexural design",
+    "Shear"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "مقاومة المكعب fcu",
+    "التصميم للانحناء",
+    "القص"
+   ],
+   "region_ar": "المملكة المتحدة (استُبدل باليوروكود 2)",
+   "label": "BS 8110"
+  },
+  {
+   "id": "ECP203",
+   "name": "ECP 203, Egyptian Code for Design and Construction of Reinforced Concrete Structures",
+   "body": "Housing and Building National Research Center, Egypt",
+   "region": "Egypt",
+   "status": "metadata_only",
+   "scope": "Reinforced concrete design in Egypt, using cube strength and Egyptian load combinations.|تصميم الخرسانة المسلحة في مصر باستخدام مقاومة المكعب ومجموعات الأحمال المصرية.",
+   "topics": [
+    "Cube strength",
+    "Load combinations",
+    "Detailing"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "مقاومة المكعب",
+    "تركيبات الأحمال",
+    "التفاصيل الإنشائية"
+   ],
+   "region_ar": "مصر",
+   "label": "ECP 203"
+  },
+  {
+   "id": "AISC360",
+   "name": "AISC 360, Specification for Structural Steel Buildings",
+   "body": "American Institute of Steel Construction",
+   "region": "United States",
+   "status": "metadata_only",
+   "scope": "Steel member and connection design, including compression and flexural strength.|تصميم العناصر والوصلات الفولاذية بما فيها مقاومة الضغط والانحناء.",
+   "topics": [
+    "Compression members",
+    "Flexural members",
+    "Connections"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "عناصر الضغط",
+    "عناصر الانحناء",
+    "الوصلات"
+   ],
+   "region_ar": "الولايات المتحدة",
+   "label": "AISC 360"
+  },
+  {
+   "id": "ASCE7",
+   "name": "ASCE 7, Minimum Design Loads and Associated Criteria for Buildings",
+   "body": "American Society of Civil Engineers",
+   "region": "United States",
+   "status": "metadata_only",
+   "scope": "Gravity, wind, seismic and other loads.|الأحمال الميتة والحية والرياح والزلازل وغيرها.",
+   "topics": [
+    "Load combinations",
+    "Wind",
+    "Seismic"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "تركيبات الأحمال",
+    "الرياح",
+    "الزلازل"
+   ],
+   "region_ar": "الولايات المتحدة",
+   "label": "ASCE 7"
+  },
+  {
+   "id": "ASTM_A615",
+   "name": "ASTM A615, Deformed and Plain Carbon-Steel Bars for Concrete Reinforcement",
+   "body": "ASTM International",
+   "region": "United States",
+   "status": "metadata_only",
+   "scope": "Reinforcing bar grades, mechanical requirements and testing.|درجات حديد التسليح والمتطلبات الميكانيكية والاختبارات.",
+   "topics": [
+    "Grades 40/60/75",
+    "Tensile requirements"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "درجات 40/60/75",
+    "متطلبات الشد"
+   ],
+   "region_ar": "الولايات المتحدة",
+   "label": "ASTM A615"
+  },
+  {
+   "id": "EN10080",
+   "name": "EN 10080, Steel for the reinforcement of concrete — Weldable reinforcing steel",
+   "body": "CEN",
+   "region": "European Union",
+   "status": "metadata_only",
+   "scope": "Reinforcing steel grades including B500B.|درجات حديد التسليح ومنها B500B.",
+   "topics": [
+    "Grade B500B",
+    "Ductility classes"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "درجة B500B",
+    "فئات المطيلية"
+   ],
+   "region_ar": "الاتحاد الأوروبي",
+   "label": "EN 10080"
+  },
+  {
+   "id": "ISO80000",
+   "name": "ISO 80000, Quantities and units",
+   "body": "ISO",
+   "region": "International",
+   "status": "metadata_only",
+   "scope": "Definitions of quantities, units and their symbols; the basis of the unit engine.|تعريفات الكميات والوحدات ورموزها؛ أساس محرك الوحدات.",
+   "topics": [
+    "SI units",
+    "Quantity symbols",
+    "Dimensions"
+   ],
+   "equations": [],
+   "topics_ar": [
+    "وحدات النظام الدولي",
+    "رموز الكميات",
+    "الأبعاد"
+   ],
+   "region_ar": "دولي",
+   "label": "ISO 80000"
+  }
+ ]
 }

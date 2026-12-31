@@ -1,330 +1,1529 @@
 {
-  "_schema": {"version": 1, "note": "Calculator catalogue. 'fields' drive the form, 'outputs' are the result keys the compute function returns. Calculations run in SI base units unless the entry says unitMode:'declared'."},
-  "categories": [
-    {"id": "structural", "name": "Structural|إنشائي", "icon": "frame"},
-    {"id": "concrete", "name": "Concrete and reinforcement|الخرسانة والتسليح", "icon": "rebar"},
-    {"id": "construction", "name": "Quantities and cost|الكميات والتكلفة", "icon": "bricks"},
-    {"id": "geotech", "name": "Geotechnical|جيوتقني", "icon": "layers"},
-    {"id": "hydraulics", "name": "Hydraulics|هيدروليكا", "icon": "wave"},
-    {"id": "mechanical", "name": "Mechanical|ميكانيكا", "icon": "gear"},
-    {"id": "electrical", "name": "Electrical|كهرباء", "icon": "bolt"},
-    {"id": "math", "name": "Mathematics|رياضيات", "icon": "sigma"}
-  ],
-  "calculators": [
-    {"id": "beam_ss", "cat": "structural", "name": "Simply supported beam|كمرة بسيطة الإسناد",
-     "desc": "Reactions, maximum moment, shear and deflection for a uniform load plus an optional central point load.|ردود الأفعال وأقصى عزم وقص وترخيم تحت حمل منتظم وحمل مركّز اختياري في الوسط.",
-     "fields": [
-       {"id": "L", "label": "Span|البحر", "unit": "m", "default": 6},
-       {"id": "w", "label": "Uniform load|الحمل المنتظم", "unit": "kN/m", "default": 20},
-       {"id": "P", "label": "Central point load|حمل مركّز في الوسط", "unit": "kN", "default": 0},
-       {"id": "E", "label": "Modulus of elasticity|معامل المرونة", "unit": "GPa", "default": 200},
-       {"id": "I", "label": "Second moment of area|عزم القصور الذاتي", "unit": "mm^4", "default": 5400000000}],
-     "outputs": {"R": "Reaction at each support|رد الفعل عند كل إسناد", "Mmax": "Maximum bending moment|أقصى عزم انحناء",
-                 "Vmax": "Maximum shear force|أقصى قوة قص", "delta": "Maximum deflection|أقصى ترخيم",
-                 "ratio": "Deflection / span|الترخيم إلى البحر"}},
-    {"id": "beam_cantilever", "cat": "structural", "name": "Cantilever beam|كمرة كابولية",
-     "desc": "Fixing moment, shear and tip deflection for a uniform load plus an end point load.|عزم التثبيت والقص وترخيم الطرف تحت حمل منتظم وحمل طرفي.",
-     "fields": [
-       {"id": "L", "label": "Length|الطول", "unit": "m", "default": 3},
-       {"id": "w", "label": "Uniform load|الحمل المنتظم", "unit": "kN/m", "default": 10},
-       {"id": "P", "label": "End point load|حمل طرفي", "unit": "kN", "default": 0},
-       {"id": "E", "label": "Modulus of elasticity|معامل المرونة", "unit": "GPa", "default": 200},
-       {"id": "I", "label": "Second moment of area|عزم القصور الذاتي", "unit": "mm^4", "default": 5400000000}],
-     "outputs": {"Mfix": "Moment at the fixed end|العزم عند التثبيت", "Vfix": "Shear at the fixed end|القص عند التثبيت",
-                 "delta": "Tip deflection|ترخيم الطرف", "ratio": "Deflection / length|الترخيم إلى الطول"}},
-    {"id": "beam_point_offset", "cat": "structural", "name": "Point load away from midspan|حمل مركّز بعيداً عن الوسط",
-     "desc": "Reactions, maximum moment and position for a simply supported beam with an eccentric point load.|ردود الأفعال وأقصى عزم وموضعه لكمرة بسيطة بحمل مركّز لا مركزي.",
-     "fields": [
-       {"id": "L", "label": "Span|البحر", "unit": "m", "default": 6},
-       {"id": "P", "label": "Point load|الحمل المركّز", "unit": "kN", "default": 100},
-       {"id": "a", "label": "Distance from left support|المسافة من الإسناد الأيسر", "unit": "m", "default": 2}],
-     "outputs": {"R1": "Left reaction|رد الفعل الأيسر", "R2": "Right reaction|رد الفعل الأيمن",
-                 "Mmax": "Maximum moment|أقصى عزم", "x": "Position of maximum moment|موضع أقصى عزم", "b": "Distance from right support|المسافة من الإسناد الأيمن"}},
-    {"id": "section_rect", "cat": "structural", "name": "Section properties: rectangle|خصائص مقطع: مستطيل",
-     "desc": "Area, second moment of area, section modulus, radius of gyration and perimeter.|المساحة وعزم القصور ومعامل المقطع ونصف قطر الدوران والمحيط.",
-     "fields": [{"id": "b", "label": "Width|العرض", "unit": "mm", "default": 300}, {"id": "h", "label": "Depth|العمق", "unit": "mm", "default": 600}],
-     "outputs": {"A": "Area|المساحة", "I": "Second moment of area|عزم القصور الذاتي", "Z": "Section modulus|معامل المقطع", "r": "Radius of gyration|نصف قطر الدوران", "perimeter": "Perimeter|المحيط"}},
-    {"id": "section_circle", "cat": "structural", "name": "Section properties: circle|خصائص مقطع: دائرة",
-     "desc": "Area, second moment of area, polar moment, section modulus and radius of gyration.|المساحة وعزم القصور القطبي ومعامل المقطع ونصف قطر الدوران.",
-     "fields": [{"id": "d", "label": "Diameter|القطر", "unit": "mm", "default": 400}],
-     "outputs": {"A": "Area|المساحة", "I": "Second moment of area|عزم القصور الذاتي", "J": "Polar second moment|عزم القصور القطبي", "Z": "Section modulus|معامل المقطع", "r": "Radius of gyration|نصف قطر الدوران"}},
-    {"id": "section_hollow_rect", "cat": "structural", "name": "Section properties: hollow rectangle|خصائص مقطع: مستطيل مجوف",
-     "desc": "Box section properties about the major axis.|خصائص مقطع صندوقي حول المحور الرئيسي.",
-     "fields": [
-       {"id": "b", "label": "Outer width|العرض الخارجي", "unit": "mm", "default": 400},
-       {"id": "h", "label": "Outer depth|العمق الخارجي", "unit": "mm", "default": 600},
-       {"id": "bi", "label": "Inner width|العرض الداخلي", "unit": "mm", "default": 320},
-       {"id": "hi", "label": "Inner depth|العمق الداخلي", "unit": "mm", "default": 520}],
-     "outputs": {"A": "Area|المساحة", "I": "Second moment of area|عزم القصور الذاتي", "Z": "Section modulus|معامل المقطع", "r": "Radius of gyration|نصف قطر الدوران"}},
-    {"id": "section_ishape", "cat": "structural", "name": "Section properties: I-section|خصائص مقطع: I",
-     "desc": "Symmetric I-section properties about the major axis.|خصائص مقطع I متماثل حول المحور الرئيسي.",
-     "fields": [
-       {"id": "bf", "label": "Flange width|عرض الشفة", "unit": "mm", "default": 200},
-       {"id": "tf", "label": "Flange thickness|سماكة الشفة", "unit": "mm", "default": 15},
-       {"id": "hw", "label": "Web height (clear)|ارتفاع الشبكة (صافي)", "unit": "mm", "default": 400},
-       {"id": "tw", "label": "Web thickness|سماكة الشبكة", "unit": "mm", "default": 10}],
-     "outputs": {"A": "Area|المساحة", "I": "Second moment of area|عزم القصور الذاتي", "Z": "Section modulus|معامل المقطع", "r": "Radius of gyration|نصف قطر الدوران", "h": "Overall depth|العمق الكلي"}},
-    {"id": "section_tshape", "cat": "structural", "name": "Section properties: T-section|خصائص مقطع: T",
-     "desc": "Centroid position and properties of a T-section.|موضع المركز وخصائص مقطع T.",
-     "fields": [
-       {"id": "bf", "label": "Flange width|عرض الشفة", "unit": "mm", "default": 300},
-       {"id": "tf", "label": "Flange thickness|سماكة الشفة", "unit": "mm", "default": 100},
-       {"id": "hw", "label": "Web height (clear)|ارتفاع الشبكة (صافي)", "unit": "mm", "default": 400},
-       {"id": "tw", "label": "Web thickness|سماكة الشبكة", "unit": "mm", "default": 150}],
-     "outputs": {"A": "Area|المساحة", "y": "Centroid from the bottom|المركز من الأسفل", "I": "Second moment about the centroid|عزم القصور حول المركز", "Zbottom": "Section modulus, bottom fibre|معامل المقطع للألياف السفلى", "Ztop": "Section modulus, top fibre|معامل المقطع للألياف العليا"}},
-    {"id": "bending_stress", "cat": "structural", "name": "Bending stress check|تحقق إجهاد الانحناء",
-     "desc": "Bending stress from moment and section modulus, with a utilisation against an allowable stress.|إجهاد الانحناء من العزم ومعامل المقطع مع نسبة استخدام مقابل إجهاد مسموح.",
-     "fields": [
-       {"id": "M", "label": "Bending moment|عزم الانحناء", "unit": "kN·m", "default": 90},
-       {"id": "Z", "label": "Section modulus|معامل المقطع", "unit": "mm^3", "default": 18000000},
-       {"id": "fallow", "label": "Allowable stress|الإجهاد المسموح", "unit": "MPa", "default": 165}],
-     "outputs": {"sigma": "Bending stress|إجهاد الانحناء", "util": "Utilisation|نسبة الاستخدام"}},
-    {"id": "shear_stress_rect", "cat": "structural", "name": "Shear stress, rectangular section|إجهاد القص لمقطع مستطيل",
-     "desc": "Maximum and average shear stress in a rectangular section.|أقصى ومتوسط إجهاد القص في مقطع مستطيل.",
-     "fields": [
-       {"id": "V", "label": "Shear force|قوة القص", "unit": "kN", "default": 60},
-       {"id": "b", "label": "Width|العرض", "unit": "mm", "default": 300},
-       {"id": "h", "label": "Depth|العمق", "unit": "mm", "default": 600}],
-     "outputs": {"tau_max": "Maximum shear stress|أقصى إجهاد قص", "tau_avg": "Average shear stress|متوسط إجهاد القص"}},
-    {"id": "euler_buckling", "cat": "structural", "name": "Column buckling (Euler)|انبعاج العمود (أويلر)",
-     "desc": "Elastic critical load and slenderness for a compression member.|الحمل الحرج المرن والنحافة لعنصر مضغوط.",
-     "fields": [
-       {"id": "E", "label": "Modulus of elasticity|معامل المرونة", "unit": "GPa", "default": 200},
-       {"id": "I", "label": "Second moment of area|عزم القصور الذاتي", "unit": "mm^4", "default": 20000000},
-       {"id": "A", "label": "Area|المساحة", "unit": "mm^2", "default": 2500},
-       {"id": "K", "label": "Effective length factor|معامل الطول الفعّال", "unit": "", "default": 1},
-       {"id": "L", "label": "Unsupported length|الطول غير المسنود", "unit": "m", "default": 4}],
-     "outputs": {"Pcr": "Critical buckling load|حمل الانبعاج الحرج", "r": "Radius of gyration|نصف قطر الدوران", "lambda": "Slenderness ratio|نسبة النحافة"}},
-    {"id": "rc_beam_flexure", "cat": "concrete", "name": "RC beam: required flexural steel|كمرة خرسانية: حديد الانحناء المطلوب",
-     "desc": "Required tension steel for a singly reinforced rectangular section using a 0.9d lever arm, with a minimum-steel check.|حديد الشد المطلوب لمقطع مستطيل مفرد التسليح بذراع عزم 0.9d مع تحقق الحد الأدنى.",
-     "fields": [
-       {"id": "M", "label": "Design moment|عزم التصميم", "unit": "kN·m", "default": 150},
-       {"id": "b", "label": "Width|العرض", "unit": "mm", "default": 300},
-       {"id": "h", "label": "Overall depth|العمق الكلي", "unit": "mm", "default": 550},
-       {"id": "cover", "label": "Cover to the bar centre|الغطاء حتى مركز السيخ", "unit": "mm", "default": 50},
-       {"id": "fy", "label": "Yield strength|إجهاد الخضوع", "unit": "MPa", "default": 420},
-       {"id": "fc", "label": "Concrete strength f'c|مقاومة الخرسانة f'c", "unit": "MPa", "default": 30}],
-     "outputs": {"d": "Effective depth|العمق الفعّال", "As": "Required steel area|مساحة الحديد المطلوبة",
-                 "Asmin": "Minimum steel area|الحد الأدنى للحديد", "rho": "Reinforcement ratio|نسبة التسليح", "governing": "Governing area|المساحة الحاكمة"}},
-    {"id": "rc_column_axial", "cat": "concrete", "name": "RC column: nominal axial capacity|عمود خرساني: مقاومة محورية اسمية",
-     "desc": "Nominal concentric axial capacity of a tied column, ACI form with 0.85 stress-block and 0.80 cap.|المقاومة المحورية الاسمية لعمود مربوط بصيغة ACI مع بلوك 0.85 ومعامل 0.80.",
-     "fields": [
-       {"id": "b", "label": "Width|العرض", "unit": "mm", "default": 400},
-       {"id": "h", "label": "Depth|العمق", "unit": "mm", "default": 400},
-       {"id": "As", "label": "Total reinforcement|التسليح الكلي", "unit": "mm^2", "default": 2400},
-       {"id": "fc", "label": "Concrete strength f'c|مقاومة الخرسانة", "unit": "MPa", "default": 30},
-       {"id": "fy", "label": "Yield strength|إجهاد الخضوع", "unit": "MPa", "default": 420}],
-     "outputs": {"Ag": "Gross area|المساحة الإجمالية", "Pn": "Nominal axial capacity|المقاومة المحورية الاسمية", "Pnmax": "Capped nominal capacity|المقاومة الاسمية المحدودة", "rho": "Reinforcement ratio|نسبة التسليح"}},
-    {"id": "footing_pressure", "cat": "concrete", "name": "Isolated footing: bearing pressure|أساس منفرد: ضغط التلامس",
-     "desc": "Service bearing pressure under a rectangular footing, with and without biaxial moment.|ضغط التلامس تحت أساس مستطيل مع وبدون عزم في الاتجاهين.",
-     "fields": [
-       {"id": "P", "label": "Service axial load|الحمل الخدمي المحوري", "unit": "kN", "default": 800},
-       {"id": "Mx", "label": "Moment about x|العزم حول x", "unit": "kN·m", "default": 0},
-       {"id": "My", "label": "Moment about y|العزم حول y", "unit": "kN·m", "default": 0},
-       {"id": "B", "label": "Footing width|عرض الأساس", "unit": "m", "default": 2},
-       {"id": "L", "label": "Footing length|طول الأساس", "unit": "m", "default": 2},
-       {"id": "qall", "label": "Allowable bearing pressure|ضغط التحمل المسموح", "unit": "kPa", "default": 200}],
-     "outputs": {"A": "Footing area|مساحة الأساس", "qavg": "Average pressure|متوسط الضغط", "qmax": "Maximum pressure|أقصى ضغط", "qmin": "Minimum pressure|أدنى ضغط", "util": "Utilisation against allowable|نسبة الاستخدام"}},
-    {"id": "concrete_volume", "cat": "construction", "name": "Concrete volume|حجم الخرسانة",
-     "desc": "Volume of a slab or rectangular element with a wastage allowance.|حجم بلاطة أو عنصر مستطيل مع نسبة هالك.",
-     "fields": [
-       {"id": "L", "label": "Length|الطول", "unit": "m", "default": 5},
-       {"id": "W", "label": "Width|العرض", "unit": "m", "default": 4},
-       {"id": "T", "label": "Thickness|السماكة", "unit": "m", "default": 0.2},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 5}],
-     "outputs": {"V": "Net volume|الحجم الصافي", "Vw": "Volume with wastage|الحجم مع الهالك", "area": "Plan area|مساحة المسقط"}},
-    {"id": "concrete_mix", "cat": "construction", "name": "Concrete mix quantities|كميات مكونات الخلطة",
-     "desc": "Cement, sand, aggregate and water for a nominal mix by volume, using a dry-volume factor.|الأسمنت والرمل والركام والماء لخلطة اسمية بالحجم باستخدام معامل الحجم الجاف.",
-     "fields": [
-       {"id": "V", "label": "Wet volume of concrete|الحجم الرطب للخرسانة", "unit": "m^3", "default": 1},
-       {"id": "c", "label": "Cement parts|أجزاء الأسمنت", "unit": "", "default": 1},
-       {"id": "s", "label": "Sand parts|أجزاء الرمل", "unit": "", "default": 2},
-       {"id": "a", "label": "Aggregate parts|أجزاء الركام", "unit": "", "default": 4},
-       {"id": "wc", "label": "Water/cement ratio|نسبة الماء للأسمنت", "unit": "", "default": 0.5},
-       {"id": "dry", "label": "Dry volume factor|معامل الحجم الجاف", "unit": "", "default": 1.54}],
-     "outputs": {"dryVolume": "Dry volume|الحجم الجاف", "cementVol": "Cement volume|حجم الأسمنت", "cementMass": "Cement mass|كتلة الأسمنت",
-                 "bags": "Cement bags (50 kg)|شكاير الأسمنت (50 كجم)", "sandVol": "Sand volume|حجم الرمل", "aggVol": "Aggregate volume|حجم الركام", "water": "Water|الماء"}},
-    {"id": "rebar_quantity", "cat": "construction", "name": "Reinforcement quantity|كمية حديد التسليح",
-     "desc": "Total weight of a bar group from diameter, length and count, using 7850 kg/m³.|الوزن الكلي لمجموعة أسياخ من القطر والطول والعدد بكثافة 7850 كجم/م³.",
-     "fields": [
-       {"id": "d", "label": "Bar diameter|قطر السيخ", "unit": "mm", "default": 16},
-       {"id": "len", "label": "Length of one bar|طول السيخ الواحد", "unit": "m", "default": 6},
-       {"id": "n", "label": "Number of bars|عدد الأسياخ", "unit": "", "default": 20},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 5}],
-     "outputs": {"unitWeight": "Weight per metre|الوزن لكل متر", "total": "Total weight|الوزن الكلي", "totalWaste": "With wastage|مع الهالك", "totalLength": "Total length|الطول الكلي"}},
-    {"id": "excavation", "cat": "construction", "name": "Excavation volume|حجم الحفر",
-     "desc": "Volume of a rectangular pit with sloped sides (prismoidal).|حجم حفرة مستطيلة بجوانب مائلة (قانون المنشور).",
-     "fields": [
-       {"id": "L", "label": "Bottom length|طول القاع", "unit": "m", "default": 10},
-       {"id": "W", "label": "Bottom width|عرض القاع", "unit": "m", "default": 6},
-       {"id": "D", "label": "Depth|العمق", "unit": "m", "default": 2},
-       {"id": "slope", "label": "Side slope (H:V)|ميل الجوانب (أفقي:رأسي)", "unit": "", "default": 0.5}],
-     "outputs": {"V": "Excavation volume|حجم الحفر", "topL": "Top length|طول القمة", "topW": "Top width|عرض القمة", "A_top": "Top area|مساحة القمة"}},
-    {"id": "masonry", "cat": "construction", "name": "Masonry: blocks and mortar|مباني: بلوكات ومونة",
-     "desc": "Block count and mortar volume for a wall, allowing for joints and wastage.|عدد البلوكات وحجم المونة لحائط مع حساب اللحامات والهالك.",
-     "fields": [
-       {"id": "L", "label": "Wall length|طول الحائط", "unit": "m", "default": 10},
-       {"id": "H", "label": "Wall height|ارتفاع الحائط", "unit": "m", "default": 3},
-       {"id": "t", "label": "Wall thickness|سماكة الحائط", "unit": "m", "default": 0.2},
-       {"id": "bl", "label": "Block length|طول البلوكة", "unit": "mm", "default": 400},
-       {"id": "bh", "label": "Block height|ارتفاع البلوكة", "unit": "mm", "default": 200},
-       {"id": "joint", "label": "Mortar joint|سماكة اللحام", "unit": "mm", "default": 10},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 5}],
-     "outputs": {"area": "Wall area|مساحة الحائط", "blocks": "Number of blocks|عدد البلوكات", "blocksWaste": "With wastage|مع الهالك", "mortar": "Mortar volume|حجم المونة"}},
-    {"id": "plastering", "cat": "construction", "name": "Plastering: cement and sand|محارة: أسمنت ورمل",
-     "desc": "Cement and sand for a plaster coat by volume ratio.|الأسمنت والرمل لطبقة محارة بنسبة حجمية.",
-     "fields": [
-       {"id": "area", "label": "Area|المساحة", "unit": "m^2", "default": 100},
-       {"id": "t", "label": "Thickness|السماكة", "unit": "mm", "default": 15},
-       {"id": "c", "label": "Cement parts|أجزاء الأسمنت", "unit": "", "default": 1},
-       {"id": "s", "label": "Sand parts|أجزاء الرمل", "unit": "", "default": 4},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 20}],
-     "outputs": {"wet": "Wet mortar volume|حجم المونة الرطب", "dry": "Dry volume|الحجم الجاف", "cementVol": "Cement volume|حجم الأسمنت",
-                 "cementMass": "Cement mass|كتلة الأسمنت", "bags": "Cement bags (50 kg)|شكاير الأسمنت", "sandVol": "Sand volume|حجم الرمل"}},
-    {"id": "painting", "cat": "construction", "name": "Painting: litres required|دهانات: اللترات المطلوبة",
-     "desc": "Litres of paint from area, coats and coverage.|اللترات المطلوبة من المساحة وعدد الأوجه والتغطية.",
-     "fields": [
-       {"id": "area", "label": "Area|المساحة", "unit": "m^2", "default": 200},
-       {"id": "coats", "label": "Number of coats|عدد الأوجه", "unit": "", "default": 2},
-       {"id": "coverage", "label": "Coverage per litre|التغطية لكل لتر", "unit": "m^2/L", "default": 10},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 10}],
-     "outputs": {"litres": "Paint required|الدهان المطلوب", "litresWaste": "With wastage|مع الهالك"}},
-    {"id": "flooring", "cat": "construction", "name": "Flooring: tile count|أرضيات: عدد البلاطات",
-     "desc": "Tile count from area and tile size.|عدد البلاطات من المساحة ومقاس البلاطة.",
-     "fields": [
-       {"id": "area", "label": "Area|المساحة", "unit": "m^2", "default": 50},
-       {"id": "tl", "label": "Tile length|طول البلاطة", "unit": "mm", "default": 600},
-       {"id": "tw", "label": "Tile width|عرض البلاطة", "unit": "mm", "default": 600},
-       {"id": "waste", "label": "Wastage|الهالك", "unit": "%", "default": 10}],
-     "outputs": {"tiles": "Tiles required|عدد البلاطات", "tilesWaste": "With wastage|مع الهالك", "tileArea": "Area per tile|مساحة البلاطة"}},
-    {"id": "cost", "cat": "construction", "name": "Cost from quantity and rate|التكلفة من الكمية والسعر",
-     "desc": "Line cost from quantity, unit rate and markup.|تكلفة البند من الكمية وسعر الوحدة ونسبة الإضافة.",
-     "fields": [
-       {"id": "qty", "label": "Quantity|الكمية", "unit": "", "default": 120},
-       {"id": "rate", "label": "Unit rate|سعر الوحدة", "unit": "", "default": 850},
-       {"id": "markup", "label": "Overhead and profit|مصاريف وإرباح", "unit": "%", "default": 15}],
-     "outputs": {"direct": "Direct cost|التكلفة المباشرة", "total": "Total cost|التكلفة الكلية", "markupValue": "Overhead and profit value|قيمة المصاريف والإرباح"}},
-    {"id": "bearing_capacity", "cat": "geotech", "name": "Bearing capacity (Terzaghi)|قدرة التحمل (تيرزاجي)",
-     "desc": "Ultimate and allowable bearing capacity of a strip footing with Terzaghi factors.|قدرة التحمل القصوى والمسموحة لأساس شريطي بمعاملات تيرزاجي.",
-     "fields": [
-       {"id": "c", "label": "Cohesion|التماسك", "unit": "kPa", "default": 0},
-       {"id": "phi", "label": "Friction angle|زاوية الاحتكاك", "unit": "deg", "default": 30},
-       {"id": "gamma", "label": "Unit weight|الوزن النوعي", "unit": "kN/m^3", "default": 18},
-       {"id": "D", "label": "Embedment depth|عمق التأسيس", "unit": "m", "default": 1.5},
-       {"id": "B", "label": "Footing width|عرض الأساس", "unit": "m", "default": 2},
-       {"id": "FS", "label": "Factor of safety|معامل الأمان", "unit": "", "default": 3}],
-     "outputs": {"Nc": "Nc|Nc", "Nq": "Nq|Nq", "Ngamma": "Nγ|Nγ", "qu": "Ultimate capacity|القدرة القصوى", "qa": "Allowable capacity|القدرة المسموحة"}},
-    {"id": "settlement_elastic", "cat": "geotech", "name": "Elastic settlement|الهبوط المرن",
-     "desc": "Immediate settlement of a flexible footing on an elastic half-space.|الهبوط الفوري لأساس مرن على نصف فراغ مرن.",
-     "fields": [
-       {"id": "q", "label": "Bearing pressure|ضغط التلامس", "unit": "kPa", "default": 150},
-       {"id": "B", "label": "Footing width|عرض الأساس", "unit": "m", "default": 2},
-       {"id": "nu", "label": "Poisson's ratio|معامل بواسون", "unit": "", "default": 0.3},
-       {"id": "If", "label": "Influence factor|معامل التأثير", "unit": "", "default": 1.12},
-       {"id": "Es", "label": "Soil modulus|معامل مرونة التربة", "unit": "MPa", "default": 30}],
-     "outputs": {"s": "Immediate settlement|الهبوط الفوري"}},
-    {"id": "earth_pressure", "cat": "geotech", "name": "Earth pressure on a wall|ضغط التربة على حائط",
-     "desc": "Rankine active and passive pressures, resultant and overturning moment, with surcharge.|ضغوط رانكين الفعّالة والمقاومة والمحصلة وعزم الانقلاب مع حمل إضافي.",
-     "fields": [
-       {"id": "phi", "label": "Friction angle|زاوية الاحتكاك", "unit": "deg", "default": 30},
-       {"id": "gamma", "label": "Unit weight|الوزن النوعي", "unit": "kN/m^3", "default": 18},
-       {"id": "H", "label": "Retained height|الارتفاع المحتجز", "unit": "m", "default": 4},
-       {"id": "q", "label": "Surcharge|الحمل الإضافي", "unit": "kPa", "default": 10}],
-     "outputs": {"Ka": "Active coefficient|المعامل الفعّال", "Kp": "Passive coefficient|المعامل المقاوم", "Pa": "Active thrust|الدفع الفعّال", "y": "Height of the resultant above the base|ارتفاع المحصلة من القاعدة", "Mo": "Overturning moment|عزم الانقلاب"}},
-    {"id": "consolidation", "cat": "geotech", "name": "Consolidation settlement|هبوط التصلد",
-     "desc": "One-dimensional consolidation settlement of a normally consolidated layer.|هبوط التصلد أحادي البعد لطبقة مطبعة طبيعياً.",
-     "fields": [
-       {"id": "Cc", "label": "Compression index|مؤشر الانضغاط", "unit": "", "default": 0.3},
-       {"id": "e0", "label": "Initial void ratio|نسبة الفراغات الابتدائية", "unit": "", "default": 0.9},
-       {"id": "H", "label": "Layer thickness|سماكة الطبقة", "unit": "m", "default": 4},
-       {"id": "p0", "label": "Initial effective stress|الإجهاد الفعّال الابتدائي", "unit": "kPa", "default": 100},
-       {"id": "dp", "label": "Stress increase|الزيادة في الإجهاد", "unit": "kPa", "default": 50}],
-     "outputs": {"s": "Settlement|الهبوط"}},
-    {"id": "pipe_flow", "cat": "hydraulics", "name": "Pipe flow: velocity and discharge|سريان الأنبوب: السرعة والتصريف",
-     "desc": "Discharge from diameter and velocity, or velocity from discharge.|التصريف من القطر والسرعة أو السرعة من التصريف.",
-     "fields": [
-       {"id": "D", "label": "Internal diameter|القطر الداخلي", "unit": "mm", "default": 200},
-       {"id": "V", "label": "Velocity|السرعة", "unit": "m/s", "default": 1.5}],
-     "outputs": {"A": "Flow area|مساحة التدفق", "Q": "Discharge|التصريف", "Q_ls": "Discharge in L/s|التصريف باللتر/ثانية"}},
-    {"id": "head_loss", "cat": "hydraulics", "name": "Pipe head loss (Darcy–Weisbach)|فقد الاحتكاك في الأنبوب",
-     "desc": "Reynolds number, Colebrook friction factor and friction head loss.|رقم رينولدز ومعامل كولبروك وفقد الاحتكاك.",
-     "fields": [
-       {"id": "Q", "label": "Discharge|التصريف", "unit": "L/s", "default": 30},
-       {"id": "D", "label": "Internal diameter|القطر الداخلي", "unit": "mm", "default": 200},
-       {"id": "L", "label": "Pipe length|طول الأنبوب", "unit": "m", "default": 500},
-       {"id": "k", "label": "Absolute roughness|الخشونة المطلقة", "unit": "mm", "default": 0.045},
-       {"id": "nu", "label": "Kinematic viscosity|اللزوجة الحركية", "unit": "m^2/s", "default": 1.004e-6}],
-     "outputs": {"V": "Velocity|السرعة", "Re": "Reynolds number|رقم رينولدز", "f": "Friction factor|معامل الاحتكاك", "hf": "Friction head loss|فقد الاحتكاك", "gradient": "Hydraulic gradient|الميل الهيدروليكي"}},
-    {"id": "pump_power", "cat": "hydraulics", "name": "Pump power|قدرة المضخة",
-     "desc": "Shaft power from discharge, head and efficiency.|قدرة العمود من التصريف والرفع والكفاءة.",
-     "fields": [
-       {"id": "Q", "label": "Discharge|التصريف", "unit": "L/s", "default": 20},
-       {"id": "H", "label": "Total head|الرفع الكلي", "unit": "m", "default": 30},
-       {"id": "eta", "label": "Efficiency|الكفاءة", "unit": "", "default": 0.7},
-       {"id": "rho", "label": "Fluid density|كثافة المائع", "unit": "kg/m^3", "default": 1000}],
-     "outputs": {"P": "Shaft power|قدرة العمود", "Phyd": "Hydraulic power|القدرة الهيدروليكية"}},
-    {"id": "open_channel", "cat": "hydraulics", "name": "Open channel (Manning)|قناة مفتوحة (مانينج)",
-     "desc": "Normal depth flow in a rectangular or trapezoidal channel.|السريان في قناة مستطيلة أو شبه منحرفة عند العمق الطبيعي.",
-     "fields": [
-       {"id": "shape", "label": "Section shape|شكل المقطع", "type": "select", "default": "rect",
-        "options": [{"v": "rect", "label": "Rectangular|مستطيل"}, {"v": "trap", "label": "Trapezoidal|شبه منحرف"}]},
-       {"id": "b", "label": "Bottom width|عرض القاع", "unit": "m", "default": 2},
-       {"id": "y", "label": "Flow depth|عمق السريان", "unit": "m", "default": 0.8},
-       {"id": "z", "label": "Side slope (H:V, trapezoidal only)|ميل الجوانب (أفقي:رأسي، لشبه المنحرف)", "unit": "", "default": 1},
-       {"id": "n", "label": "Manning coefficient|معامل مانينج", "unit": "", "default": 0.013},
-       {"id": "S", "label": "Bed slope|ميل القاع", "unit": "", "default": 0.001}],
-     "outputs": {"A": "Flow area|مساحة التدفق", "P": "Wetted perimeter|المحيط المبلل", "R": "Hydraulic radius|نصف القطر الهيدروليكي",
-                 "V": "Velocity|السرعة", "Q": "Discharge|التصريف", "Fr": "Froude number|رقم فرود", "regime": "Flow regime|نظام السريان"}},
-    {"id": "orifice", "cat": "hydraulics", "name": "Orifice discharge|تصريف الفتحة",
-     "desc": "Discharge through a sharp-edged orifice.|التصريف من فتحة حادة الحواف.",
-     "fields": [
-       {"id": "d", "label": "Orifice diameter|قطر الفتحة", "unit": "mm", "default": 100},
-       {"id": "H", "label": "Head above the centre|العمق فوق المركز", "unit": "m", "default": 2},
-       {"id": "Cd", "label": "Discharge coefficient|معامل التصريف", "unit": "", "default": 0.62}],
-     "outputs": {"A": "Orifice area|مساحة الفتحة", "Q": "Discharge|التصريف", "V": "Ideal velocity|السرعة المثالية"}},
-    {"id": "torque_power", "cat": "mechanical", "name": "Torque and power|العزم والقدرة",
-     "desc": "Shaft power from torque and speed, or torque from power.|قدرة العمود من العزم والسرعة أو العزم من القدرة.",
-     "fields": [
-       {"id": "N", "label": "Speed|السرعة", "unit": "rpm", "default": 1450},
-       {"id": "T", "label": "Torque|العزم", "unit": "N·m", "default": 100}],
-     "outputs": {"P": "Power|القدرة", "omega": "Angular velocity|السرعة الزاوية"}},
-    {"id": "heat_conduction", "cat": "mechanical", "name": "Conduction through a wall|التوصيل خلال حائط",
-     "desc": "Steady heat flow and thermal resistance of a plane layer.|التدفق الحراري المستقر والمقاومة الحرارية لطبقة مستوية.",
-     "fields": [
-       {"id": "k", "label": "Thermal conductivity|التوصيل الحراري", "unit": "W/(m·K)", "default": 0.6},
-       {"id": "A", "label": "Area|المساحة", "unit": "m^2", "default": 10},
-       {"id": "dT", "label": "Temperature difference|فرق درجة الحرارة", "unit": "K", "default": 20},
-       {"id": "L", "label": "Thickness|السماكة", "unit": "m", "default": 0.2}],
-     "outputs": {"q": "Heat flow|التدفق الحراري", "R": "Thermal resistance|المقاومة الحرارية", "flux": "Heat flux|كثافة التدفق"}},
-    {"id": "ohms_law", "cat": "electrical", "name": "Ohm's law and power|قانون أوم والقدرة",
-     "desc": "The missing quantity from any two of voltage, current and resistance, plus power.|الكمية الناقصة من أي اثنتين من الجهد والتيار والمقاومة مع القدرة.",
-     "fields": [
-       {"id": "V", "label": "Voltage (leave blank to solve)|الجهد (اتركه فارغاً للحل)", "unit": "V", "default": 230},
-       {"id": "I", "label": "Current|التيار", "unit": "A", "default": ""},
-       {"id": "R", "label": "Resistance|المقاومة", "unit": "Ω", "default": 23}],
-     "outputs": {"V": "Voltage|الجهد", "I": "Current|التيار", "R": "Resistance|المقاومة", "P": "Power|القدرة"}},
-    {"id": "voltage_drop", "cat": "electrical", "name": "Cable voltage drop|هبوط الجهد في الكابل",
-     "desc": "Two-wire voltage drop and percentage drop for a copper or aluminium run.|هبوط الجهد في سلكين ونسبته لمسار نحاس أو ألومنيوم.",
-     "fields": [
-       {"id": "I", "label": "Current|التيار", "unit": "A", "default": 32},
-       {"id": "L", "label": "One-way length|الطول في اتجاه واحد", "unit": "m", "default": 40},
-       {"id": "A", "label": "Conductor area|مساحة الموصل", "unit": "mm^2", "default": 6},
-       {"id": "rho", "label": "Resistivity|المقاومية", "unit": "Ω·mm^2/m", "default": 0.0172},
-       {"id": "V", "label": "Supply voltage|جهد التغذية", "unit": "V", "default": 230}],
-     "outputs": {"R": "Loop resistance|مقاومة المسار", "Vd": "Voltage drop|هبوط الجهد", "pct": "Percentage drop|النسبة المئوية", "verdict": "Assessment|التقييم"}},
-    {"id": "three_phase", "cat": "electrical", "name": "Three-phase power|القدرة ثلاثية الطور",
-     "desc": "Active, reactive and apparent power for a balanced load.|القدرة الفعالة والتفاعلية والظاهرية لحمل متوازن.",
-     "fields": [
-       {"id": "V", "label": "Line voltage|جهد الخط", "unit": "V", "default": 400},
-       {"id": "I", "label": "Line current|تيار الخط", "unit": "A", "default": 50},
-       {"id": "pf", "label": "Power factor|معامل القدرة", "unit": "", "default": 0.85}],
-     "outputs": {"S": "Apparent power|القدرة الظاهرية", "P": "Active power|القدرة الفعالة", "Q": "Reactive power|القدرة التفاعلية"}},
-    {"id": "quadratic", "cat": "math", "name": "Quadratic equation|المعادلة التربيعية",
-     "desc": "Real roots of ax² + bx + c = 0 with the discriminant.|الجذور الحقيقية للمعادلة ax² + bx + c = 0 مع المميز.",
-     "fields": [
-       {"id": "a", "label": "a", "unit": "", "default": 1},
-       {"id": "b", "label": "b", "unit": "", "default": -3},
-       {"id": "c", "label": "c", "unit": "", "default": 2}],
-     "outputs": {"D": "Discriminant|المميز", "x1": "First root|الجذر الأول", "x2": "Second root|الجذر الثاني", "nature": "Nature of the roots|طبيعة الجذور"}}
-  ]
+ "_schema": {
+  "version": 1,
+  "note": "Calculator catalogue. 'fields' drive the form, 'outputs' are the result keys the compute function returns. Calculations run in SI base units unless the entry says unitMode:'declared'."
+ },
+ "categories": [
+  {
+   "id": "structural",
+   "name": "Structural|إنشائي",
+   "icon": "frame"
+  },
+  {
+   "id": "concrete",
+   "name": "Concrete and reinforcement|الخرسانة والتسليح",
+   "icon": "rebar"
+  },
+  {
+   "id": "construction",
+   "name": "Quantities and cost|الكميات والتكلفة",
+   "icon": "bricks"
+  },
+  {
+   "id": "geotech",
+   "name": "Geotechnical|جيوتقني",
+   "icon": "layers"
+  },
+  {
+   "id": "hydraulics",
+   "name": "Hydraulics|هيدروليكا",
+   "icon": "wave"
+  },
+  {
+   "id": "mechanical",
+   "name": "Mechanical|ميكانيكا",
+   "icon": "gear"
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical|كهرباء",
+   "icon": "bolt"
+  },
+  {
+   "id": "math",
+   "name": "Mathematics|رياضيات",
+   "icon": "sigma"
+  }
+ ],
+ "calculators": [
+  {
+   "id": "beam_ss",
+   "cat": "structural",
+   "name": "Simply supported beam|كمرة بسيطة الإسناد",
+   "desc": "Reactions, maximum moment, shear and deflection for a uniform load plus an optional central point load.|ردود الأفعال وأقصى عزم وقص وترخيم تحت حمل منتظم وحمل مركّز اختياري في الوسط.",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Span|البحر",
+     "unit": "m",
+     "default": 6
+    },
+    {
+     "id": "w",
+     "label": "Uniform load|الحمل المنتظم",
+     "unit": "kN/m",
+     "default": 20
+    },
+    {
+     "id": "P",
+     "label": "Central point load|حمل مركّز في الوسط",
+     "unit": "kN",
+     "default": 0
+    },
+    {
+     "id": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "unit": "GPa",
+     "default": 200
+    },
+    {
+     "id": "I",
+     "label": "Second moment of area|عزم القصور الذاتي",
+     "unit": "mm^4",
+     "default": 5400000000
+    }
+   ],
+   "outputs": {
+    "R": "Reaction at each support|رد الفعل عند كل إسناد",
+    "Mmax": "Maximum bending moment|أقصى عزم انحناء",
+    "Vmax": "Maximum shear force|أقصى قوة قص",
+    "delta": "Maximum deflection|أقصى ترخيم",
+    "ratio": "Deflection / span|الترخيم إلى البحر"
+   }
+  },
+  {
+   "id": "beam_cantilever",
+   "cat": "structural",
+   "name": "Cantilever beam|كمرة كابولية",
+   "desc": "Fixing moment, shear and tip deflection for a uniform load plus an end point load.|عزم التثبيت والقص وترخيم الطرف تحت حمل منتظم وحمل طرفي.",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Length|الطول",
+     "unit": "m",
+     "default": 3
+    },
+    {
+     "id": "w",
+     "label": "Uniform load|الحمل المنتظم",
+     "unit": "kN/m",
+     "default": 10
+    },
+    {
+     "id": "P",
+     "label": "End point load|حمل طرفي",
+     "unit": "kN",
+     "default": 0
+    },
+    {
+     "id": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "unit": "GPa",
+     "default": 200
+    },
+    {
+     "id": "I",
+     "label": "Second moment of area|عزم القصور الذاتي",
+     "unit": "mm^4",
+     "default": 5400000000
+    }
+   ],
+   "outputs": {
+    "Mfix": "Moment at the fixed end|العزم عند التثبيت",
+    "Vfix": "Shear at the fixed end|القص عند التثبيت",
+    "delta": "Tip deflection|ترخيم الطرف",
+    "ratio": "Deflection / length|الترخيم إلى الطول"
+   }
+  },
+  {
+   "id": "beam_point_offset",
+   "cat": "structural",
+   "name": "Point load away from midspan|حمل مركّز بعيداً عن الوسط",
+   "desc": "Reactions, maximum moment and position for a simply supported beam with an eccentric point load.|ردود الأفعال وأقصى عزم وموضعه لكمرة بسيطة بحمل مركّز لا مركزي.",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Span|البحر",
+     "unit": "m",
+     "default": 6
+    },
+    {
+     "id": "P",
+     "label": "Point load|الحمل المركّز",
+     "unit": "kN",
+     "default": 100
+    },
+    {
+     "id": "a",
+     "label": "Distance from left support|المسافة من الإسناد الأيسر",
+     "unit": "m",
+     "default": 2
+    }
+   ],
+   "outputs": {
+    "R1": "Left reaction|رد الفعل الأيسر",
+    "R2": "Right reaction|رد الفعل الأيمن",
+    "Mmax": "Maximum moment|أقصى عزم",
+    "x": "Position of maximum moment|موضع أقصى عزم",
+    "b": "Distance from right support|المسافة من الإسناد الأيمن"
+   }
+  },
+  {
+   "id": "section_rect",
+   "cat": "structural",
+   "name": "Section properties: rectangle|خصائص مقطع: مستطيل",
+   "desc": "Area, second moment of area, section modulus, radius of gyration and perimeter.|المساحة وعزم القصور ومعامل المقطع ونصف قطر الدوران والمحيط.",
+   "fields": [
+    {
+     "id": "b",
+     "label": "Width|العرض",
+     "unit": "mm",
+     "default": 300
+    },
+    {
+     "id": "h",
+     "label": "Depth|العمق",
+     "unit": "mm",
+     "default": 600
+    }
+   ],
+   "outputs": {
+    "A": "Area|المساحة",
+    "I": "Second moment of area|عزم القصور الذاتي",
+    "Z": "Section modulus|معامل المقطع",
+    "r": "Radius of gyration|نصف قطر الدوران",
+    "perimeter": "Perimeter|المحيط"
+   }
+  },
+  {
+   "id": "section_circle",
+   "cat": "structural",
+   "name": "Section properties: circle|خصائص مقطع: دائرة",
+   "desc": "Area, second moment of area, polar moment, section modulus and radius of gyration.|المساحة وعزم القصور القطبي ومعامل المقطع ونصف قطر الدوران.",
+   "fields": [
+    {
+     "id": "d",
+     "label": "Diameter|القطر",
+     "unit": "mm",
+     "default": 400
+    }
+   ],
+   "outputs": {
+    "A": "Area|المساحة",
+    "I": "Second moment of area|عزم القصور الذاتي",
+    "J": "Polar second moment|عزم القصور القطبي",
+    "Z": "Section modulus|معامل المقطع",
+    "r": "Radius of gyration|نصف قطر الدوران"
+   }
+  },
+  {
+   "id": "section_hollow_rect",
+   "cat": "structural",
+   "name": "Section properties: hollow rectangle|خصائص مقطع: مستطيل مجوف",
+   "desc": "Box section properties about the major axis.|خصائص مقطع صندوقي حول المحور الرئيسي.",
+   "fields": [
+    {
+     "id": "b",
+     "label": "Outer width|العرض الخارجي",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "h",
+     "label": "Outer depth|العمق الخارجي",
+     "unit": "mm",
+     "default": 600
+    },
+    {
+     "id": "bi",
+     "label": "Inner width|العرض الداخلي",
+     "unit": "mm",
+     "default": 320
+    },
+    {
+     "id": "hi",
+     "label": "Inner depth|العمق الداخلي",
+     "unit": "mm",
+     "default": 520
+    }
+   ],
+   "outputs": {
+    "A": "Area|المساحة",
+    "I": "Second moment of area|عزم القصور الذاتي",
+    "Z": "Section modulus|معامل المقطع",
+    "r": "Radius of gyration|نصف قطر الدوران"
+   }
+  },
+  {
+   "id": "section_ishape",
+   "cat": "structural",
+   "name": "Section properties: I-section|خصائص مقطع: I",
+   "desc": "Symmetric I-section properties about the major axis.|خصائص مقطع I متماثل حول المحور الرئيسي.",
+   "fields": [
+    {
+     "id": "bf",
+     "label": "Flange width|عرض الشفة",
+     "unit": "mm",
+     "default": 200
+    },
+    {
+     "id": "tf",
+     "label": "Flange thickness|سماكة الشفة",
+     "unit": "mm",
+     "default": 15
+    },
+    {
+     "id": "hw",
+     "label": "Web height (clear)|ارتفاع الشبكة (صافي)",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "tw",
+     "label": "Web thickness|سماكة الشبكة",
+     "unit": "mm",
+     "default": 10
+    }
+   ],
+   "outputs": {
+    "A": "Area|المساحة",
+    "I": "Second moment of area|عزم القصور الذاتي",
+    "Z": "Section modulus|معامل المقطع",
+    "r": "Radius of gyration|نصف قطر الدوران",
+    "h": "Overall depth|العمق الكلي"
+   }
+  },
+  {
+   "id": "section_tshape",
+   "cat": "structural",
+   "name": "Section properties: T-section|خصائص مقطع: T",
+   "desc": "Centroid position and properties of a T-section.|موضع المركز وخصائص مقطع T.",
+   "fields": [
+    {
+     "id": "bf",
+     "label": "Flange width|عرض الشفة",
+     "unit": "mm",
+     "default": 300
+    },
+    {
+     "id": "tf",
+     "label": "Flange thickness|سماكة الشفة",
+     "unit": "mm",
+     "default": 100
+    },
+    {
+     "id": "hw",
+     "label": "Web height (clear)|ارتفاع الشبكة (صافي)",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "tw",
+     "label": "Web thickness|سماكة الشبكة",
+     "unit": "mm",
+     "default": 150
+    }
+   ],
+   "outputs": {
+    "A": "Area|المساحة",
+    "y": "Centroid from the bottom|المركز من الأسفل",
+    "I": "Second moment about the centroid|عزم القصور حول المركز",
+    "Zbottom": "Section modulus, bottom fibre|معامل المقطع للألياف السفلى",
+    "Ztop": "Section modulus, top fibre|معامل المقطع للألياف العليا"
+   }
+  },
+  {
+   "id": "bending_stress",
+   "cat": "structural",
+   "name": "Bending stress check|تحقق إجهاد الانحناء",
+   "desc": "Bending stress from moment and section modulus, with a utilisation against an allowable stress.|إجهاد الانحناء من العزم ومعامل المقطع مع نسبة استخدام مقابل إجهاد مسموح.",
+   "fields": [
+    {
+     "id": "M",
+     "label": "Bending moment|عزم الانحناء",
+     "unit": "kN·m",
+     "default": 90
+    },
+    {
+     "id": "Z",
+     "label": "Section modulus|معامل المقطع",
+     "unit": "mm^3",
+     "default": 18000000
+    },
+    {
+     "id": "fallow",
+     "label": "Allowable stress|الإجهاد المسموح",
+     "unit": "MPa",
+     "default": 165
+    }
+   ],
+   "outputs": {
+    "sigma": "Bending stress|إجهاد الانحناء",
+    "util": "Utilisation|نسبة الاستخدام"
+   }
+  },
+  {
+   "id": "shear_stress_rect",
+   "cat": "structural",
+   "name": "Shear stress, rectangular section|إجهاد القص لمقطع مستطيل",
+   "desc": "Maximum and average shear stress in a rectangular section.|أقصى ومتوسط إجهاد القص في مقطع مستطيل.",
+   "fields": [
+    {
+     "id": "V",
+     "label": "Shear force|قوة القص",
+     "unit": "kN",
+     "default": 60
+    },
+    {
+     "id": "b",
+     "label": "Width|العرض",
+     "unit": "mm",
+     "default": 300
+    },
+    {
+     "id": "h",
+     "label": "Depth|العمق",
+     "unit": "mm",
+     "default": 600
+    }
+   ],
+   "outputs": {
+    "tau_max": "Maximum shear stress|أقصى إجهاد قص",
+    "tau_avg": "Average shear stress|متوسط إجهاد القص"
+   }
+  },
+  {
+   "id": "euler_buckling",
+   "cat": "structural",
+   "name": "Column buckling (Euler)|انبعاج العمود (أويلر)",
+   "desc": "Elastic critical load and slenderness for a compression member.|الحمل الحرج المرن والنحافة لعنصر مضغوط.",
+   "fields": [
+    {
+     "id": "E",
+     "label": "Modulus of elasticity|معامل المرونة",
+     "unit": "GPa",
+     "default": 200
+    },
+    {
+     "id": "I",
+     "label": "Second moment of area|عزم القصور الذاتي",
+     "unit": "mm^4",
+     "default": 20000000
+    },
+    {
+     "id": "A",
+     "label": "Area|المساحة",
+     "unit": "mm^2",
+     "default": 2500
+    },
+    {
+     "id": "K",
+     "label": "Effective length factor|معامل الطول الفعّال",
+     "unit": "",
+     "default": 1
+    },
+    {
+     "id": "L",
+     "label": "Unsupported length|الطول غير المسنود",
+     "unit": "m",
+     "default": 4
+    }
+   ],
+   "outputs": {
+    "Pcr": "Critical buckling load|حمل الانبعاج الحرج",
+    "r": "Radius of gyration|نصف قطر الدوران",
+    "lambda": "Slenderness ratio|نسبة النحافة"
+   }
+  },
+  {
+   "id": "rc_beam_flexure",
+   "cat": "concrete",
+   "name": "RC beam: required flexural steel|كمرة خرسانية: حديد الانحناء المطلوب",
+   "desc": "Required tension steel for a singly reinforced rectangular section using a 0.9d lever arm, with a minimum-steel check.|حديد الشد المطلوب لمقطع مستطيل مفرد التسليح بذراع عزم 0.9d مع تحقق الحد الأدنى.",
+   "fields": [
+    {
+     "id": "M",
+     "label": "Design moment|عزم التصميم",
+     "unit": "kN·m",
+     "default": 150
+    },
+    {
+     "id": "b",
+     "label": "Width|العرض",
+     "unit": "mm",
+     "default": 300
+    },
+    {
+     "id": "h",
+     "label": "Overall depth|العمق الكلي",
+     "unit": "mm",
+     "default": 550
+    },
+    {
+     "id": "cover",
+     "label": "Cover to the bar centre|الغطاء حتى مركز السيخ",
+     "unit": "mm",
+     "default": 50
+    },
+    {
+     "id": "fy",
+     "label": "Yield strength|إجهاد الخضوع",
+     "unit": "MPa",
+     "default": 420
+    },
+    {
+     "id": "fc",
+     "label": "Concrete strength f'c|مقاومة الخرسانة f'c",
+     "unit": "MPa",
+     "default": 30
+    }
+   ],
+   "outputs": {
+    "d": "Effective depth|العمق الفعّال",
+    "As": "Required steel area|مساحة الحديد المطلوبة",
+    "Asmin": "Minimum steel area|الحد الأدنى للحديد",
+    "rho": "Reinforcement ratio|نسبة التسليح",
+    "governing": "Governing area|المساحة الحاكمة"
+   }
+  },
+  {
+   "id": "rc_column_axial",
+   "cat": "concrete",
+   "name": "RC column: nominal axial capacity|عمود خرساني: مقاومة محورية اسمية",
+   "desc": "Nominal concentric axial capacity of a tied column, ACI form with 0.85 stress-block and 0.80 cap.|المقاومة المحورية الاسمية لعمود مربوط بصيغة ACI مع بلوك 0.85 ومعامل 0.80.",
+   "fields": [
+    {
+     "id": "b",
+     "label": "Width|العرض",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "h",
+     "label": "Depth|العمق",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "As",
+     "label": "Total reinforcement|التسليح الكلي",
+     "unit": "mm^2",
+     "default": 2400
+    },
+    {
+     "id": "fc",
+     "label": "Concrete strength f'c|مقاومة الخرسانة",
+     "unit": "MPa",
+     "default": 30
+    },
+    {
+     "id": "fy",
+     "label": "Yield strength|إجهاد الخضوع",
+     "unit": "MPa",
+     "default": 420
+    }
+   ],
+   "outputs": {
+    "Ag": "Gross area|المساحة الإجمالية",
+    "Pn": "Nominal axial capacity|المقاومة المحورية الاسمية",
+    "Pnmax": "Capped nominal capacity|المقاومة الاسمية المحدودة",
+    "rho": "Reinforcement ratio|نسبة التسليح"
+   }
+  },
+  {
+   "id": "footing_pressure",
+   "cat": "concrete",
+   "name": "Isolated footing: bearing pressure|أساس منفرد: ضغط التلامس",
+   "desc": "Service bearing pressure under a rectangular footing, with and without biaxial moment.|ضغط التلامس تحت أساس مستطيل مع وبدون عزم في الاتجاهين.",
+   "fields": [
+    {
+     "id": "P",
+     "label": "Service axial load|الحمل الخدمي المحوري",
+     "unit": "kN",
+     "default": 800
+    },
+    {
+     "id": "Mx",
+     "label": "Moment about x|العزم حول x",
+     "unit": "kN·m",
+     "default": 0
+    },
+    {
+     "id": "My",
+     "label": "Moment about y|العزم حول y",
+     "unit": "kN·m",
+     "default": 0
+    },
+    {
+     "id": "B",
+     "label": "Footing width|عرض الأساس",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "L",
+     "label": "Footing length|طول الأساس",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "qall",
+     "label": "Allowable bearing pressure|ضغط التحمل المسموح",
+     "unit": "kPa",
+     "default": 200
+    }
+   ],
+   "outputs": {
+    "A": "Footing area|مساحة الأساس",
+    "qavg": "Average pressure|متوسط الضغط",
+    "qmax": "Maximum pressure|أقصى ضغط",
+    "qmin": "Minimum pressure|أدنى ضغط",
+    "util": "Utilisation against allowable|نسبة الاستخدام"
+   }
+  },
+  {
+   "id": "concrete_volume",
+   "cat": "construction",
+   "name": "Concrete volume|حجم الخرسانة",
+   "desc": "Volume of a slab or rectangular element with a wastage allowance.|حجم بلاطة أو عنصر مستطيل مع نسبة هالك.",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Length|الطول",
+     "unit": "m",
+     "default": 5
+    },
+    {
+     "id": "W",
+     "label": "Width|العرض",
+     "unit": "m",
+     "default": 4
+    },
+    {
+     "id": "T",
+     "label": "Thickness|السماكة",
+     "unit": "m",
+     "default": 0.2
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 5
+    }
+   ],
+   "outputs": {
+    "V": "Net volume|الحجم الصافي",
+    "Vw": "Volume with wastage|الحجم مع الهالك",
+    "area": "Plan area|مساحة المسقط"
+   }
+  },
+  {
+   "id": "concrete_mix",
+   "cat": "construction",
+   "name": "Concrete mix quantities|كميات مكونات الخلطة",
+   "desc": "Cement, sand, aggregate and water for a nominal mix by volume, using a dry-volume factor.|الأسمنت والرمل والركام والماء لخلطة اسمية بالحجم باستخدام معامل الحجم الجاف.",
+   "fields": [
+    {
+     "id": "V",
+     "label": "Wet volume of concrete|الحجم الرطب للخرسانة",
+     "unit": "m^3",
+     "default": 1
+    },
+    {
+     "id": "c",
+     "label": "Cement parts|أجزاء الأسمنت",
+     "unit": "",
+     "default": 1
+    },
+    {
+     "id": "s",
+     "label": "Sand parts|أجزاء الرمل",
+     "unit": "",
+     "default": 2
+    },
+    {
+     "id": "a",
+     "label": "Aggregate parts|أجزاء الركام",
+     "unit": "",
+     "default": 4
+    },
+    {
+     "id": "wc",
+     "label": "Water/cement ratio|نسبة الماء للأسمنت",
+     "unit": "",
+     "default": 0.5
+    },
+    {
+     "id": "dry",
+     "label": "Dry volume factor|معامل الحجم الجاف",
+     "unit": "",
+     "default": 1.54
+    }
+   ],
+   "outputs": {
+    "dryVolume": "Dry volume|الحجم الجاف",
+    "cementVol": "Cement volume|حجم الأسمنت",
+    "cementMass": "Cement mass|كتلة الأسمنت",
+    "bags": "Cement bags (50 kg)|شكاير الأسمنت (50 كجم)",
+    "sandVol": "Sand volume|حجم الرمل",
+    "aggVol": "Aggregate volume|حجم الركام",
+    "water": "Water|الماء"
+   }
+  },
+  {
+   "id": "rebar_quantity",
+   "cat": "construction",
+   "name": "Reinforcement quantity|كمية حديد التسليح",
+   "desc": "Total weight of a bar group from diameter, length and count, using 7850 kg/m³.|الوزن الكلي لمجموعة أسياخ من القطر والطول والعدد بكثافة 7850 كجم/م³.",
+   "fields": [
+    {
+     "id": "d",
+     "label": "Bar diameter|قطر السيخ",
+     "unit": "mm",
+     "default": 16
+    },
+    {
+     "id": "len",
+     "label": "Length of one bar|طول السيخ الواحد",
+     "unit": "m",
+     "default": 6
+    },
+    {
+     "id": "n",
+     "label": "Number of bars|عدد الأسياخ",
+     "unit": "",
+     "default": 20
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 5
+    }
+   ],
+   "outputs": {
+    "unitWeight": "Weight per metre|الوزن لكل متر",
+    "total": "Total weight|الوزن الكلي",
+    "totalWaste": "With wastage|مع الهالك",
+    "totalLength": "Total length|الطول الكلي"
+   }
+  },
+  {
+   "id": "excavation",
+   "cat": "construction",
+   "name": "Excavation volume|حجم الحفر",
+   "desc": "Volume of a rectangular pit with sloped sides (prismoidal).|حجم حفرة مستطيلة بجوانب مائلة (قانون المنشور).",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Bottom length|طول القاع",
+     "unit": "m",
+     "default": 10
+    },
+    {
+     "id": "W",
+     "label": "Bottom width|عرض القاع",
+     "unit": "m",
+     "default": 6
+    },
+    {
+     "id": "D",
+     "label": "Depth|العمق",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "slope",
+     "label": "Side slope (H:V)|ميل الجوانب (أفقي:رأسي)",
+     "unit": "",
+     "default": 0.5
+    }
+   ],
+   "outputs": {
+    "V": "Excavation volume|حجم الحفر",
+    "topL": "Top length|طول القمة",
+    "topW": "Top width|عرض القمة",
+    "A_top": "Top area|مساحة القمة"
+   }
+  },
+  {
+   "id": "masonry",
+   "cat": "construction",
+   "name": "Masonry: blocks and mortar|مباني: بلوكات ومونة",
+   "desc": "Block count and mortar volume for a wall, allowing for joints and wastage.|عدد البلوكات وحجم المونة لحائط مع حساب اللحامات والهالك.",
+   "fields": [
+    {
+     "id": "L",
+     "label": "Wall length|طول الحائط",
+     "unit": "m",
+     "default": 10
+    },
+    {
+     "id": "H",
+     "label": "Wall height|ارتفاع الحائط",
+     "unit": "m",
+     "default": 3
+    },
+    {
+     "id": "t",
+     "label": "Wall thickness|سماكة الحائط",
+     "unit": "m",
+     "default": 0.2
+    },
+    {
+     "id": "bl",
+     "label": "Block length|طول البلوكة",
+     "unit": "mm",
+     "default": 400
+    },
+    {
+     "id": "bh",
+     "label": "Block height|ارتفاع البلوكة",
+     "unit": "mm",
+     "default": 200
+    },
+    {
+     "id": "joint",
+     "label": "Mortar joint|سماكة اللحام",
+     "unit": "mm",
+     "default": 10
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 5
+    }
+   ],
+   "outputs": {
+    "area": "Wall area|مساحة الحائط",
+    "blocks": "Number of blocks|عدد البلوكات",
+    "blocksWaste": "With wastage|مع الهالك",
+    "mortar": "Mortar volume|حجم المونة"
+   }
+  },
+  {
+   "id": "plastering",
+   "cat": "construction",
+   "name": "Plastering: cement and sand|محارة: أسمنت ورمل",
+   "desc": "Cement and sand for a plaster coat by volume ratio.|الأسمنت والرمل لطبقة محارة بنسبة حجمية.",
+   "fields": [
+    {
+     "id": "area",
+     "label": "Area|المساحة",
+     "unit": "m^2",
+     "default": 100
+    },
+    {
+     "id": "t",
+     "label": "Thickness|السماكة",
+     "unit": "mm",
+     "default": 15
+    },
+    {
+     "id": "c",
+     "label": "Cement parts|أجزاء الأسمنت",
+     "unit": "",
+     "default": 1
+    },
+    {
+     "id": "s",
+     "label": "Sand parts|أجزاء الرمل",
+     "unit": "",
+     "default": 4
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 20
+    }
+   ],
+   "outputs": {
+    "wet": "Wet mortar volume|حجم المونة الرطب",
+    "dry": "Dry volume|الحجم الجاف",
+    "cementVol": "Cement volume|حجم الأسمنت",
+    "cementMass": "Cement mass|كتلة الأسمنت",
+    "bags": "Cement bags (50 kg)|شكاير الأسمنت",
+    "sandVol": "Sand volume|حجم الرمل"
+   }
+  },
+  {
+   "id": "painting",
+   "cat": "construction",
+   "name": "Painting: litres required|دهانات: اللترات المطلوبة",
+   "desc": "Litres of paint from area, coats and coverage.|اللترات المطلوبة من المساحة وعدد الأوجه والتغطية.",
+   "fields": [
+    {
+     "id": "area",
+     "label": "Area|المساحة",
+     "unit": "m^2",
+     "default": 200
+    },
+    {
+     "id": "coats",
+     "label": "Number of coats|عدد الأوجه",
+     "unit": "",
+     "default": 2
+    },
+    {
+     "id": "coverage",
+     "label": "Coverage per litre|التغطية لكل لتر",
+     "unit": "m^2/L",
+     "default": 10
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 10
+    }
+   ],
+   "outputs": {
+    "litres": "Paint required|الدهان المطلوب",
+    "litresWaste": "With wastage|مع الهالك"
+   }
+  },
+  {
+   "id": "flooring",
+   "cat": "construction",
+   "name": "Flooring: tile count|أرضيات: عدد البلاطات",
+   "desc": "Tile count from area and tile size.|عدد البلاطات من المساحة ومقاس البلاطة.",
+   "fields": [
+    {
+     "id": "area",
+     "label": "Area|المساحة",
+     "unit": "m^2",
+     "default": 50
+    },
+    {
+     "id": "tl",
+     "label": "Tile length|طول البلاطة",
+     "unit": "mm",
+     "default": 600
+    },
+    {
+     "id": "tw",
+     "label": "Tile width|عرض البلاطة",
+     "unit": "mm",
+     "default": 600
+    },
+    {
+     "id": "waste",
+     "label": "Wastage|الهالك",
+     "unit": "%",
+     "default": 10
+    }
+   ],
+   "outputs": {
+    "tiles": "Tiles required|عدد البلاطات",
+    "tilesWaste": "With wastage|مع الهالك",
+    "tileArea": "Area per tile|مساحة البلاطة"
+   }
+  },
+  {
+   "id": "cost",
+   "cat": "construction",
+   "name": "Cost from quantity and rate|التكلفة من الكمية والسعر",
+   "desc": "Line cost from quantity, unit rate and markup.|تكلفة البند من الكمية وسعر الوحدة ونسبة الإضافة.",
+   "fields": [
+    {
+     "id": "qty",
+     "label": "Quantity|الكمية",
+     "unit": "",
+     "default": 120
+    },
+    {
+     "id": "rate",
+     "label": "Unit rate|سعر الوحدة",
+     "unit": "",
+     "default": 850
+    },
+    {
+     "id": "markup",
+     "label": "Overhead and profit|مصاريف وإرباح",
+     "unit": "%",
+     "default": 15
+    }
+   ],
+   "outputs": {
+    "direct": "Direct cost|التكلفة المباشرة",
+    "total": "Total cost|التكلفة الكلية",
+    "markupValue": "Overhead and profit value|قيمة المصاريف والإرباح"
+   }
+  },
+  {
+   "id": "bearing_capacity",
+   "cat": "geotech",
+   "name": "Bearing capacity (Terzaghi)|قدرة التحمل (تيرزاجي)",
+   "desc": "Ultimate and allowable bearing capacity of a strip footing with Terzaghi factors.|قدرة التحمل القصوى والمسموحة لأساس شريطي بمعاملات تيرزاجي.",
+   "fields": [
+    {
+     "id": "c",
+     "label": "Cohesion|التماسك",
+     "unit": "kPa",
+     "default": 0
+    },
+    {
+     "id": "phi",
+     "label": "Friction angle|زاوية الاحتكاك",
+     "unit": "deg",
+     "default": 30
+    },
+    {
+     "id": "gamma",
+     "label": "Unit weight|الوزن النوعي",
+     "unit": "kN/m^3",
+     "default": 18
+    },
+    {
+     "id": "D",
+     "label": "Embedment depth|عمق التأسيس",
+     "unit": "m",
+     "default": 1.5
+    },
+    {
+     "id": "B",
+     "label": "Footing width|عرض الأساس",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "FS",
+     "label": "Factor of safety|معامل الأمان",
+     "unit": "",
+     "default": 3
+    }
+   ],
+   "outputs": {
+    "Nc": "Nc|Nc",
+    "Nq": "Nq|Nq",
+    "Ngamma": "Nγ|Nγ",
+    "qu": "Ultimate capacity|القدرة القصوى",
+    "qa": "Allowable capacity|القدرة المسموحة"
+   }
+  },
+  {
+   "id": "settlement_elastic",
+   "cat": "geotech",
+   "name": "Elastic settlement|الهبوط المرن",
+   "desc": "Immediate settlement of a flexible footing on an elastic half-space.|الهبوط الفوري لأساس مرن على نصف فراغ مرن.",
+   "fields": [
+    {
+     "id": "q",
+     "label": "Bearing pressure|ضغط التلامس",
+     "unit": "kPa",
+     "default": 150
+    },
+    {
+     "id": "B",
+     "label": "Footing width|عرض الأساس",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "nu",
+     "label": "Poisson's ratio|معامل بواسون",
+     "unit": "",
+     "default": 0.3
+    },
+    {
+     "id": "If",
+     "label": "Influence factor|معامل التأثير",
+     "unit": "",
+     "default": 1.12
+    },
+    {
+     "id": "Es",
+     "label": "Soil modulus|معامل مرونة التربة",
+     "unit": "MPa",
+     "default": 30
+    }
+   ],
+   "outputs": {
+    "s": "Immediate settlement|الهبوط الفوري"
+   }
+  },
+  {
+   "id": "earth_pressure",
+   "cat": "geotech",
+   "name": "Earth pressure on a wall|ضغط التربة على حائط",
+   "desc": "Rankine active and passive pressures, resultant and overturning moment, with surcharge.|ضغوط رانكين الفعّالة والمقاومة والمحصلة وعزم الانقلاب مع حمل إضافي.",
+   "fields": [
+    {
+     "id": "phi",
+     "label": "Friction angle|زاوية الاحتكاك",
+     "unit": "deg",
+     "default": 30
+    },
+    {
+     "id": "gamma",
+     "label": "Unit weight|الوزن النوعي",
+     "unit": "kN/m^3",
+     "default": 18
+    },
+    {
+     "id": "H",
+     "label": "Retained height|الارتفاع المحتجز",
+     "unit": "m",
+     "default": 4
+    },
+    {
+     "id": "q",
+     "label": "Surcharge|الحمل الإضافي",
+     "unit": "kPa",
+     "default": 10
+    }
+   ],
+   "outputs": {
+    "Ka": "Active coefficient|المعامل الفعّال",
+    "Kp": "Passive coefficient|المعامل المقاوم",
+    "Pa": "Active thrust|الدفع الفعّال",
+    "y": "Height of the resultant above the base|ارتفاع المحصلة من القاعدة",
+    "Mo": "Overturning moment|عزم الانقلاب"
+   }
+  },
+  {
+   "id": "consolidation",
+   "cat": "geotech",
+   "name": "Consolidation settlement|هبوط التصلد",
+   "desc": "One-dimensional consolidation settlement of a normally consolidated layer.|هبوط التصلد أحادي البعد لطبقة مطبعة طبيعياً.",
+   "fields": [
+    {
+     "id": "Cc",
+     "label": "Compression index|مؤشر الانضغاط",
+     "unit": "",
+     "default": 0.3
+    },
+    {
+     "id": "e0",
+     "label": "Initial void ratio|نسبة الفراغات الابتدائية",
+     "unit": "",
+     "default": 0.9
+    },
+    {
+     "id": "H",
+     "label": "Layer thickness|سماكة الطبقة",
+     "unit": "m",
+     "default": 4
+    },
+    {
+     "id": "p0",
+     "label": "Initial effective stress|الإجهاد الفعّال الابتدائي",
+     "unit": "kPa",
+     "default": 100
+    },
+    {
+     "id": "dp",
+     "label": "Stress increase|الزيادة في الإجهاد",
+     "unit": "kPa",
+     "default": 50
+    }
+   ],
+   "outputs": {
+    "s": "Settlement|الهبوط"
+   }
+  },
+  {
+   "id": "pipe_flow",
+   "cat": "hydraulics",
+   "name": "Pipe flow: velocity and discharge|سريان الأنبوب: السرعة والتصريف",
+   "desc": "Discharge from diameter and velocity, or velocity from discharge.|التصريف من القطر والسرعة أو السرعة من التصريف.",
+   "fields": [
+    {
+     "id": "D",
+     "label": "Internal diameter|القطر الداخلي",
+     "unit": "mm",
+     "default": 200
+    },
+    {
+     "id": "V",
+     "label": "Velocity|السرعة",
+     "unit": "m/s",
+     "default": 1.5
+    }
+   ],
+   "outputs": {
+    "A": "Flow area|مساحة التدفق",
+    "Q": "Discharge|التصريف",
+    "Q_ls": "Discharge in L/s|التصريف باللتر/ثانية"
+   }
+  },
+  {
+   "id": "head_loss",
+   "cat": "hydraulics",
+   "name": "Pipe head loss (Darcy–Weisbach)|فقد الاحتكاك في الأنبوب",
+   "desc": "Reynolds number, Colebrook friction factor and friction head loss.|رقم رينولدز ومعامل كولبروك وفقد الاحتكاك.",
+   "fields": [
+    {
+     "id": "Q",
+     "label": "Discharge|التصريف",
+     "unit": "L/s",
+     "default": 30
+    },
+    {
+     "id": "D",
+     "label": "Internal diameter|القطر الداخلي",
+     "unit": "mm",
+     "default": 200
+    },
+    {
+     "id": "L",
+     "label": "Pipe length|طول الأنبوب",
+     "unit": "m",
+     "default": 500
+    },
+    {
+     "id": "k",
+     "label": "Absolute roughness|الخشونة المطلقة",
+     "unit": "mm",
+     "default": 0.045
+    },
+    {
+     "id": "nu",
+     "label": "Kinematic viscosity|اللزوجة الحركية",
+     "unit": "m^2/s",
+     "default": 1.004e-06
+    }
+   ],
+   "outputs": {
+    "V": "Velocity|السرعة",
+    "Re": "Reynolds number|رقم رينولدز",
+    "f": "Friction factor|معامل الاحتكاك",
+    "hf": "Friction head loss|فقد الاحتكاك",
+    "gradient": "Hydraulic gradient|الميل الهيدروليكي"
+   }
+  },
+  {
+   "id": "pump_power",
+   "cat": "hydraulics",
+   "name": "Pump power|قدرة المضخة",
+   "desc": "Shaft power from discharge, head and efficiency.|قدرة العمود من التصريف والرفع والكفاءة.",
+   "fields": [
+    {
+     "id": "Q",
+     "label": "Discharge|التصريف",
+     "unit": "L/s",
+     "default": 20
+    },
+    {
+     "id": "H",
+     "label": "Total head|الرفع الكلي",
+     "unit": "m",
+     "default": 30
+    },
+    {
+     "id": "eta",
+     "label": "Efficiency|الكفاءة",
+     "unit": "",
+     "default": 0.7
+    },
+    {
+     "id": "rho",
+     "label": "Fluid density|كثافة المائع",
+     "unit": "kg/m^3",
+     "default": 1000
+    }
+   ],
+   "outputs": {
+    "P": "Shaft power|قدرة العمود",
+    "Phyd": "Hydraulic power|القدرة الهيدروليكية"
+   }
+  },
+  {
+   "id": "open_channel",
+   "cat": "hydraulics",
+   "name": "Open channel (Manning)|قناة مفتوحة (مانينج)",
+   "desc": "Normal depth flow in a rectangular or trapezoidal channel.|السريان في قناة مستطيلة أو شبه منحرفة عند العمق الطبيعي.",
+   "fields": [
+    {
+     "id": "shape",
+     "label": "Section shape|شكل المقطع",
+     "type": "select",
+     "default": "rect",
+     "options": [
+      {
+       "v": "rect",
+       "label": "Rectangular|مستطيل"
+      },
+      {
+       "v": "trap",
+       "label": "Trapezoidal|شبه منحرف"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Bottom width|عرض القاع",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "y",
+     "label": "Flow depth|عمق السريان",
+     "unit": "m",
+     "default": 0.8
+    },
+    {
+     "id": "z",
+     "label": "Side slope (H:V, trapezoidal only)|ميل الجوانب (أفقي:رأسي، لشبه المنحرف)",
+     "unit": "",
+     "default": 1
+    },
+    {
+     "id": "n",
+     "label": "Manning coefficient|معامل مانينج",
+     "unit": "",
+     "default": 0.013
+    },
+    {
+     "id": "S",
+     "label": "Bed slope|ميل القاع",
+     "unit": "",
+     "default": 0.001
+    }
+   ],
+   "outputs": {
+    "A": "Flow area|مساحة التدفق",
+    "P": "Wetted perimeter|المحيط المبلل",
+    "R": "Hydraulic radius|نصف القطر الهيدروليكي",
+    "V": "Velocity|السرعة",
+    "Q": "Discharge|التصريف",
+    "Fr": "Froude number|رقم فرود",
+    "regime": "Flow regime|نظام السريان"
+   }
+  },
+  {
+   "id": "orifice",
+   "cat": "hydraulics",
+   "name": "Orifice discharge|تصريف الفتحة",
+   "desc": "Discharge through a sharp-edged orifice.|التصريف من فتحة حادة الحواف.",
+   "fields": [
+    {
+     "id": "d",
+     "label": "Orifice diameter|قطر الفتحة",
+     "unit": "mm",
+     "default": 100
+    },
+    {
+     "id": "H",
+     "label": "Head above the centre|العمق فوق المركز",
+     "unit": "m",
+     "default": 2
+    },
+    {
+     "id": "Cd",
+     "label": "Discharge coefficient|معامل التصريف",
+     "unit": "",
+     "default": 0.62
+    }
+   ],
+   "outputs": {
+    "A": "Orifice area|مساحة الفتحة",
+    "Q": "Discharge|التصريف",
+    "V": "Ideal velocity|السرعة المثالية"
+   }
+  },
+  {
+   "id": "torque_power",
+   "cat": "mechanical",
+   "name": "Torque and power|العزم والقدرة",
+   "desc": "Shaft power from torque and speed, or torque from power.|قدرة العمود من العزم والسرعة أو العزم من القدرة.",
+   "fields": [
+    {
+     "id": "N",
+     "label": "Speed|السرعة",
+     "unit": "rpm",
+     "default": 1450
+    },
+    {
+     "id": "T",
+     "label": "Torque|العزم",
+     "unit": "N·m",
+     "default": 100
+    }
+   ],
+   "outputs": {
+    "P": "Power|القدرة",
+    "omega": "Angular velocity|السرعة الزاوية"
+   }
+  },
+  {
+   "id": "heat_conduction",
+   "cat": "mechanical",
+   "name": "Conduction through a wall|التوصيل خلال حائط",
+   "desc": "Steady heat flow and thermal resistance of a plane layer.|التدفق الحراري المستقر والمقاومة الحرارية لطبقة مستوية.",
+   "fields": [
+    {
+     "id": "k",
+     "label": "Thermal conductivity|التوصيل الحراري",
+     "unit": "W/(m·K)",
+     "default": 0.6
+    },
+    {
+     "id": "A",
+     "label": "Area|المساحة",
+     "unit": "m^2",
+     "default": 10
+    },
+    {
+     "id": "dT",
+     "label": "Temperature difference|فرق درجة الحرارة",
+     "unit": "K",
+     "default": 20
+    },
+    {
+     "id": "L",
+     "label": "Thickness|السماكة",
+     "unit": "m",
+     "default": 0.2
+    }
+   ],
+   "outputs": {
+    "q": "Heat flow|التدفق الحراري",
+    "R": "Thermal resistance|المقاومة الحرارية",
+    "flux": "Heat flux|كثافة التدفق"
+   }
+  },
+  {
+   "id": "ohms_law",
+   "cat": "electrical",
+   "name": "Ohm's law and power|قانون أوم والقدرة",
+   "desc": "The missing quantity from any two of voltage, current and resistance, plus power.|الكمية الناقصة من أي اثنتين من الجهد والتيار والمقاومة مع القدرة.",
+   "fields": [
+    {
+     "id": "V",
+     "label": "Voltage (leave blank to solve)|الجهد (اتركه فارغاً للحل)",
+     "unit": "V",
+     "default": 230
+    },
+    {
+     "id": "I",
+     "label": "Current|التيار",
+     "unit": "A",
+     "default": ""
+    },
+    {
+     "id": "R",
+     "label": "Resistance|المقاومة",
+     "unit": "Ω",
+     "default": 23
+    }
+   ],
+   "outputs": {
+    "V": "Voltage|الجهد",
+    "I": "Current|التيار",
+    "R": "Resistance|المقاومة",
+    "P": "Power|القدرة"
+   }
+  },
+  {
+   "id": "voltage_drop",
+   "cat": "electrical",
+   "name": "Cable voltage drop|هبوط الجهد في الكابل",
+   "desc": "Two-wire voltage drop and percentage drop for a copper or aluminium run.|هبوط الجهد في سلكين ونسبته لمسار نحاس أو ألومنيوم.",
+   "fields": [
+    {
+     "id": "I",
+     "label": "Current|التيار",
+     "unit": "A",
+     "default": 32
+    },
+    {
+     "id": "L",
+     "label": "One-way length|الطول في اتجاه واحد",
+     "unit": "m",
+     "default": 40
+    },
+    {
+     "id": "A",
+     "label": "Conductor area|مساحة الموصل",
+     "unit": "mm^2",
+     "default": 6
+    },
+    {
+     "id": "rho",
+     "label": "Resistivity|المقاومية",
+     "unit": "Ω·mm^2/m",
+     "default": 0.0172
+    },
+    {
+     "id": "V",
+     "label": "Supply voltage|جهد التغذية",
+     "unit": "V",
+     "default": 230
+    }
+   ],
+   "outputs": {
+    "R": "Loop resistance|مقاومة المسار",
+    "Vd": "Voltage drop|هبوط الجهد",
+    "pct": "Percentage drop|النسبة المئوية",
+    "verdict": "Assessment|التقييم"
+   }
+  },
+  {
+   "id": "three_phase",
+   "cat": "electrical",
+   "name": "Three-phase power|القدرة ثلاثية الطور",
+   "desc": "Active, reactive and apparent power for a balanced load.|القدرة الفعالة والتفاعلية والظاهرية لحمل متوازن.",
+   "fields": [
+    {
+     "id": "V",
+     "label": "Line voltage|جهد الخط",
+     "unit": "V",
+     "default": 400
+    },
+    {
+     "id": "I",
+     "label": "Line current|تيار الخط",
+     "unit": "A",
+     "default": 50
+    },
+    {
+     "id": "pf",
+     "label": "Power factor|معامل القدرة",
+     "unit": "",
+     "default": 0.85
+    }
+   ],
+   "outputs": {
+    "S": "Apparent power|القدرة الظاهرية",
+    "P": "Active power|القدرة الفعالة",
+    "Q": "Reactive power|القدرة التفاعلية"
+   }
+  },
+  {
+   "id": "quadratic",
+   "cat": "math",
+   "name": "Quadratic equation|المعادلة التربيعية",
+   "desc": "Real roots of ax² + bx + c = 0 with the discriminant.|الجذور الحقيقية للمعادلة ax² + bx + c = 0 مع المميز.",
+   "fields": [
+    {
+     "id": "a",
+     "label": "Coefficient a|المعامل a",
+     "unit": "",
+     "default": 1
+    },
+    {
+     "id": "b",
+     "label": "Coefficient b|المعامل b",
+     "unit": "",
+     "default": -3
+    },
+    {
+     "id": "c",
+     "label": "Constant term c|الحد الثابت c",
+     "unit": "",
+     "default": 2
+    }
+   ],
+   "outputs": {
+    "D": "Discriminant|المميز",
+    "x1": "First root|الجذر الأول",
+    "x2": "Second root|الجذر الثاني",
+    "nature": "Nature of the roots|طبيعة الجذور"
+   }
+  }
+ ]
 }

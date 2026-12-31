@@ -6,7 +6,7 @@
 
   function statusBadgeProp(s) {
     var map = { standard: 'badge-green', typical: 'badge-cyan', range: 'badge-amber', exact: 'badge-green', measured: 'badge-cyan' };
-    return '<span class="badge ' + (map[s] || 'badge-grey') + '">' + esc(s) + '</span>';
+    return '<span class="badge ' + (map[s] || 'badge-grey') + '">' + esc(t('status_' + s)) + '</span>';
   }
 
   /* ============================ materials ============================ */
@@ -22,16 +22,17 @@
     });
     html += '<div class="card" style="margin-bottom:var(--s4)"><div class="chips">' +
       '<button class="chip" data-mg="all" aria-pressed="' + (filter === 'all') + '">' + esc(t('allDisciplines')) + '</button>' +
-      groups.map(function (g) { return '<button class="chip" data-mg="' + g + '" aria-pressed="' + (filter === g) + '">' + esc(g) + '</button>'; }).join('') +
+      groups.map(function (g) { return '<button class="chip" data-mg="' + g + '" aria-pressed="' + (filter === g) + '">' + esc(t('matGroup_' + g)) + '</button>'; }).join('') +
       '</div></div>';
     html += shown.map(function (m) {
       return '<section class="card" style="margin-bottom:var(--s4)" id="m_' + m.id + '">' +
         '<div class="card-head"><div><h3>' + esc(loc(m.name)) + '</h3><div class="sub">' + esc(m.standard) + '</div></div><div class="spacer"></div>' +
-        '<span class="badge badge-grey">' + esc(m.group) + '</span></div>' +
-        '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th></tr></thead><tbody>' +
+        '<span class="badge badge-grey">' + esc(t('matGroup_' + m.group)) + '</span></div>' +
+        '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('sourceCol')) + '</th></tr></thead><tbody>' +
         m.props.map(function (p) {
           return '<tr><td>' + esc(loc(p.label)) + (p.note ? '<div class="hint">' + esc(loc(p.note)) + '</div>' : '') + '</td>' +
-            '<td class="num mono">' + esc(U.fmt(p.v, 6)) + '</td><td>' + esc(p.u) + '</td><td>' + statusBadgeProp(p.status) + '</td></tr>';
+            '<td class="num mono">' + esc(U.fmt(p.v, 6)) + '</td><td>' + esc(p.u ? UI.unitLabel(p.u) : t('dimensionless')) + '</td><td>' + statusBadgeProp(p.status) + '</td>' +
+            '<td class="hint" style="min-width:220px">' + esc(p.ref || t('noSource')) + '</td></tr>';
         }).join('') + '</tbody></table></div></section>';
     }).join('');
     app.afterRender = function () {
@@ -82,18 +83,18 @@
     });
     html += '<div class="card" style="margin-bottom:var(--s4)">' + UI.warnBox(t('codesNote'), 'info') + '</div>';
     html += '<div class="grid grid-2">' + app.data.codes.codes.map(function (c) {
-      return '<section class="card"><div class="card-head"><div><h3>' + esc(c.id) + '</h3><div class="sub">' + esc(c.body) + '</div></div><div class="spacer"></div><span class="badge badge-grey">' + esc(c.region) + '</span></div>' +
+      return '<section class="card"><div class="card-head"><div><h3>' + esc(c.label || c.id) + '</h3><div class="sub">' + esc(c.body) + '</div></div><div class="spacer"></div><span class="badge badge-grey">' + esc(app.lang === 'ar' && c.region_ar ? c.region_ar : c.region) + '</span></div>' +
         '<p style="font-size:13px;color:var(--text-2)">' + esc(c.name) + '</p>' +
         '<p style="font-size:13px;margin-top:var(--s2)">' + esc(loc(c.scope)) + '</p>' +
-        '<div class="chips" style="margin-top:var(--s3)">' + c.topics.map(function (tp) { return '<span class="badge badge-blue">' + esc(tp) + '</span>'; }).join('') + '</div>' +
+        '<div class="chips" style="margin-top:var(--s3)">' + c.topics.map(function (tp, ti) {
+          var label = (app.lang === 'ar' && c.topics_ar && c.topics_ar[ti]) ? c.topics_ar[ti] : tp;
+          return '<span class="badge badge-blue">' + esc(label) + '</span>';
+        }).join('') + '</div>' +
         (c.equations && c.equations.length ? '<div class="section-title">' + esc(t('linkedEquations')) + '</div><div class="list">' + c.equations.map(function (id) {
           var e = app.data.equations.equations.filter(function (x) { return x.id === id; })[0];
           return e ? '<div class="list-row" data-go="#/equation/' + id + '"><div class="grow"><div class="title truncate">' + esc(loc(e.name)) + '</div></div></div>' : '';
         }).join('') + '</div>' : '') + '</section>';
     }).join('') + '</div>';
-    app.afterRender = function () {
-      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
-    };
     return html;
   }
 
@@ -176,7 +177,7 @@
       }).join('') + '</div></section>' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('defaultCode')) + '</h3></div>' +
       '<select class="select" id="setCode">' + codes.map(function (c) {
-        return '<option value="' + c.id + '"' + (STORE.get('defaultCode') === c.id ? ' selected' : '') + '>' + esc(c.id + ' — ' + c.body) + '</option>';
+        return '<option value="' + c.id + '"' + (STORE.get('defaultCode') === c.id ? ' selected' : '') + '>' + esc((c.label || c.id) + ' — ' + c.body) + '</option>';
       }).join('') + '</select>' +
       '<div class="section-title">' + esc(t('appSection')) + '</div>' +
       '<p class="hint" style="margin-bottom:var(--s2)">' + esc(t('appSub')) + '</p>' +
@@ -185,7 +186,7 @@
       '<div class="section-title">' + esc(t('dataNote')) + '</div>' +
       '<p class="hint">' + esc(t('dataNote')) + '</p>' +
       '<div class="chips" style="margin-top:var(--s5)">' +
-      '<button class="btn btn-sm" id="setExport">' + UI.icon('download', 14) + 'Export data (JSON)</button>' +
+      '<button class="btn btn-sm" id="setExport">' + UI.icon('download', 14) + esc(t('exportData')) + '</button>' +
       '<button class="btn btn-sm" id="setReset">' + UI.icon('trash', 14) + esc(t('resetAll')) + '</button></div>' +
       '</section></div>';
     app.afterRender = function () {
@@ -215,26 +216,54 @@
   }
 
   /* ============================ search page ============================ */
+  function unitCategory(it) {
+    var cats = (app.registry && app.registry.categories) || [];
+    var c = cats.filter(function (x) { return x.id === it.catId; })[0];
+    return c ? loc(c.name) : (it.sub || '');
+  }
   function searchView(q) {
     var term = q.q || '';
     var res = term ? root.EC.search.query(term, 20) : { groups: [], conversion: null, total: 0 };
-    var html = UI.pageHead({ title: t('search') + ': ' + term, sub: (res.total || 0) + ' ' + t('results'), crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('search') }] });
+    var html = UI.pageHead({ title: t('search') + (term ? ': ' + term : ''), sub: (res.total || 0) + ' ' + t('results'), crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('search') }] });
+    html += '<form class="card search-page" id="searchPageForm" role="search" style="margin-bottom:var(--s4)">' +
+      '<input id="pageSearch" type="search" autocomplete="off" value="' + esc(term) + '" placeholder="' + esc(t('searchPlaceholder')) + '" aria-label="' + esc(t('search')) + '">' +
+      '<button class="btn btn-primary" type="submit">' + esc(t('search')) + '</button></form>';
     if (res.conversion) {
-      var c = app.registry.convert(res.conversion.value, res.conversion.from, res.conversion.to);
+      var c = app.registry.convert(res.conversion.value, res.conversion.from, res.conversion.to, app.lang);
       html += '<div class="card" style="margin-bottom:var(--s4)"><div class="card-head"><h3>' + esc(t('conversionDetected')) + '</h3></div>' +
         '<div class="result-hero"><div class="result-value">' + U.fmt(c.value, 8) + ' <span class="u">' + esc(res.conversion.to) + '</span></div>' +
-        '<div class="hint">' + esc(res.conversion.value + ' ' + res.conversion.from + ' = ' + U.fmt(c.value, 8) + ' ' + res.conversion.to) + '</div></div></div>';
+        '<div class="hint"><bdi dir="ltr">' + esc(res.conversion.value + ' ' + res.conversion.from + ' = ' + U.fmt(c.value, 8) + ' ' + res.conversion.to) + '</bdi></div></div></div>';
     }
+    app.afterRender = function () {
+      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
+      var box = document.getElementById('pageSearch');
+      var form = document.getElementById('searchPageForm');
+      if (box) {
+        var timer = null;
+        on(box, 'input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            location.hash = '#/search' + (box.value.trim() ? '?q=' + encodeURIComponent(box.value.trim()) : '');
+          }, 220);
+        });
+        if (form) on(form, 'submit', function (e) {
+          e.preventDefault();
+          location.hash = '#/search' + (box.value.trim() ? '?q=' + encodeURIComponent(box.value.trim()) : '');
+        });
+        box.focus();
+        box.setSelectionRange(box.value.length, box.value.length);
+      }
+    };
+    if (!term) return html + UI.emptyState('search', t('emptySearch'), t('emptySearchSub'));
     if (!res.groups.length) return html + UI.emptyState('search', t('emptySearch'), t('emptySearchSub'));
     html += res.groups.map(function (g) {
       return '<section class="card" style="margin-bottom:var(--s4)"><div class="card-head"><h3>' + esc(t('kind_' + g.kind)) + '</h3><div class="spacer"></div><span class="hint">' + g.items.length + '</span></div><div class="list">' +
         g.items.map(function (it) {
-          return '<div class="list-row" data-go="' + esc(it.route) + '"><div class="grow"><div class="title truncate">' + esc(loc(it.title)) + '</div><div class="meta truncate">' + esc(it.sub || '') + '</div></div></div>';
+          return '<div class="list-row" data-go="' + esc(it.route) + '"><div class="grow"><div class="title truncate">' + esc(loc(it.title)) + '</div><div class="meta truncate">' +
+            ((it.kind === 'eq' || it.kind === 'param') && it.sub ? '<span class="math">' + UI.math(UI.formulaTex(it.sub), false) + '</span>'
+              : it.kind === 'unit' ? esc(unitCategory(it)) : esc(loc(it.sub || ''))) + '</div></div></div>';
         }).join('') + '</div></section>';
     }).join('');
-    app.afterRender = function () {
-      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
-    };
     return html;
   }
 

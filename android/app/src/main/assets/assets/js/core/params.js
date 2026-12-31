@@ -39,7 +39,8 @@
    * @param extras   {inputId: value} overrides for the relation's extra inputs
    * @param registry unit registry
    */
-  function apply(relation, value, unit, extras, registry) {
+  function apply(relation, value, unit, extras, registry, lang) {
+    var AR = lang === 'ar';
     var fromP = relation.fromParam, toP = relation.toParam;
     var inUnit = unit || (fromP && fromP.unit) || '';
     var baseValue = value;
@@ -70,7 +71,7 @@
       return {
         ok: true, value: hit[1], unit: toP ? toP.unit : '',
         exactRow: true, relation: relation,
-        steps: [{ label: 'Table lookup', text: baseValue + ' → ' + hit[1] + ' ' + (toP ? toP.unit : '') }]
+        steps: [{ label: AR ? 'قراءة من الجدول' : 'Table lookup', text: baseValue + ' → ' + hit[1] + ' ' + (toP ? toP.unit : '') }]
       };
     }
 
@@ -106,9 +107,9 @@
       relation: relation,
       scope: scope,
       steps: [
-        { label: 'Relation', text: relation.formula },
-        { label: 'Substitution', text: substitutionText(parsed, scope) },
-        { label: 'Result', text: U.fmt(result, 8) + ' ' + (toP ? toP.unit : '') }
+        { label: AR ? 'العلاقة' : 'Relation', text: relation.formula },
+        { label: AR ? 'التعويض' : 'Substitution', text: substitutionText(parsed, scope) },
+        { label: AR ? 'الناتج' : 'Result', text: U.fmt(result, 8) + ' ' + (toP ? toP.unit : '') }
       ]
     };
   }

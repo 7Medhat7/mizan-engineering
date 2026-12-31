@@ -331,7 +331,6 @@ html[data-theme="light"] .badge-cyan { color: #0E7490; }
 .mono { font-family: var(--font-mono); font-size: 12.5px; }
 
 /* ---------------- tables and lists ---------------- */
-.data.wide { min-width: 760px; }
 .data td.num { white-space: nowrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); }
 table.data { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 460px; }
@@ -551,6 +550,7 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
 @media (max-width: 640px) {
   :root { --topbar-h: 60px; }
 
+
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .page-head h1 { font-size: var(--fs-xl); }
@@ -588,6 +588,27 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
 @media (max-width: 900px) {
   .app-footer { padding-inline: var(--s4); padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + var(--s4)); }
 }
+@media (max-width: 1100px) {
+  /* a wide table becomes one stacked block per row: nothing may be clipped */
+  table.data.stack { min-width: 0; max-width: 100%; }
+  table.data.stack tbody, table.data.stack tr, table.data.stack td { min-width: 0; max-width: 100%; }
+  table.data.stack td > * { max-width: 100%; }
+  table.data.stack thead { display: none; }
+  table.data.stack, table.data.stack tbody, table.data.stack tr, table.data.stack td { display: block; width: 100%; }
+  table.data.stack tr { border-bottom: 1px solid var(--border); padding: var(--s3) 0; }
+  table.data.stack tr:last-child { border-bottom: 0; }
+  table.data.stack td {
+    border: 0; padding: 3px 0; text-align: start; white-space: normal; overflow-wrap: anywhere;
+    display: block;
+  }
+  table.data.stack td::before {
+    content: attr(data-label); display: block; color: var(--text-3); font-size: 11px;
+    font-weight: 600; margin-bottom: 1px;
+  }
+  table.data.stack td.num { text-align: start; }
+  .table-wrap { overflow-x: visible; }
+}
+
 @media print { .app-footer { padding-bottom: 0; } }
 
 @media print {

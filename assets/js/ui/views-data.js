@@ -32,7 +32,7 @@
         m.props.map(function (p) {
           return '<tr><td>' + esc(loc(p.label)) + (p.note ? '<div class="hint">' + esc(loc(p.note)) + '</div>' : '') + '</td>' +
             '<td class="num mono">' + esc(U.fmt(p.v, 6)) + '</td><td>' + esc(p.u ? UI.unitLabel(p.u) : t('dimensionless')) + '</td><td>' + statusBadgeProp(p.status) + '</td>' +
-            '<td class="hint" style="min-width:220px">' + esc(p.ref || t('noSource')) + '</td></tr>';
+            '<td class="hint" style="min-width:220px"><bdi dir="ltr">' + esc(p.ref || t('noSource')) + '</bdi></td></tr>';
         }).join('') + '</tbody></table></div></section>';
     }).join('');
     app.afterRender = function () {
@@ -50,9 +50,9 @@
       return items.filter(function (c) {
         return !term || (c.name + ' ' + c.sym + ' ' + c.id).toLowerCase().indexOf(term) > -1;
       }).map(function (c) {
-        return '<tr><td class="mono">' + esc(c.sym) + '</td><td>' + esc(loc(c.name)) + (c.note ? '<div class="hint">' + esc(loc(c.note)) + '</div>' : '') + '</td>' +
-          '<td class="num mono">' + esc(U.fmt(c.v, 8)) + '</td><td>' + esc(c.u) + '</td><td>' + statusBadgeProp(c.status) + '</td>' +
-          '<td class="hint">' + esc(c.ref || c.unc || '') + '</td></tr>';
+        return '<tr><td><div>' + esc(loc(c.name)) + '</div><div class="hint mono">' + esc(c.sym) + '</div>' + (c.note ? '<div class="hint">' + esc(loc(c.note)) + '</div>' : '') + '</td>' +
+          '<td class="num mono">' + esc(U.fmt(c.v, 8)) + '</td><td>' + esc(UI.unitLabel(c.u) || t('dimensionless')) + '</td><td>' + statusBadgeProp(c.status) + '</td>' +
+          '<td class="hint"><bdi dir="ltr">' + esc(c.ref || c.unc || '') + '</bdi></td></tr>';
       }).join('');
     }
     var html = UI.pageHead({
@@ -62,10 +62,10 @@
       actions: '<input class="input" id="kSearch" placeholder="' + esc(t('search')) + '" value="' + esc(q.q || '') + '" style="width:220px">'
     });
     html += '<section class="card"><div class="card-head"><h3>' + esc(t('constants')) + '</h3><div class="spacer"></div><span class="hint">' + esc(app.data.constants.source_main) + '</span></div>' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('source')) + '</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('source')) + '</th></tr></thead><tbody>' +
       rows(app.data.constants.constants) + '</tbody></table></div></section>' +
       '<section class="card" style="margin-top:var(--s4)"><div class="card-head"><h3>' + esc(t('constants')) + ' — coefficients</h3></div>' +
-      '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('source')) + '</th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('property')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('statusCol')) + '</th><th>' + esc(t('source')) + '</th></tr></thead><tbody>' +
       rows(app.data.constants.coefficients) + '</tbody></table></div></section>';
     app.afterRender = function () {
       var el = $('#kSearch');

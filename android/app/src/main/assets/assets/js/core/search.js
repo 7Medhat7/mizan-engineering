@@ -63,7 +63,7 @@
     Object.keys(ctx.registry.byId).forEach(function (id) {
       var u = ctx.registry.byId[id];
       var s = Math.max(score(u.symbol, needle) * 1.05, score(u.name.en, needle), score(u.name.ar, needle), score(u.id, needle));
-      if (s > 0) out.push({ kind: 'unit', id: u.id, title: u.symbol + ' — ' + u.name.en + ' / ' + u.name.ar, sub: u.category, score: s, route: '#/convert?from=' + encodeURIComponent(u.id) });
+      if (s > 0) out.push({ kind: 'unit', id: u.id, title: u.symbol + ' — ' + u.name.en + ' / ' + u.name.ar, sub: u.category, catId: u.category, score: s, route: '#/convert?from=' + encodeURIComponent(u.id) });
     });
 
     ctx.paramsIdx.relations.forEach(function (r) {

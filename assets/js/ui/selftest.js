@@ -136,6 +136,15 @@
       // the disclaimer must be present and translated on every route
       var footEl = document.getElementById('appFooter');
       check('disclaimer present: ' + name, !!footEl && footEl.innerText.trim().length > 40 && /[\u0600-\u06FF]/.test(footEl.innerText) === (app.lang === 'ar'), footEl ? footEl.innerText.slice(0, 40) : 'missing');
+      // no table may need sideways scrolling, and no cell text may be clipped inside itself
+      var clipped = [];
+      Array.prototype.forEach.call(document.querySelectorAll('#view .table-wrap'), function (wrap) {
+        if (wrap.scrollWidth > wrap.clientWidth + 1) clipped.push('wrap ' + wrap.scrollWidth + '>' + wrap.clientWidth);
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('#view td'), function (td) {
+        if (td.scrollWidth > td.clientWidth + 1) clipped.push((td.getAttribute('data-label') || 'td') + ' ' + td.scrollWidth + '>' + td.clientWidth);
+      });
+      check('no clipped table cell: ' + name, clipped.length === 0, clipped.slice(0, 3).join(', '));
       // no identifier may surface as a label: underscore slugs and dotted ids are leaks
       var leaked = [];
       (function walk(node) {

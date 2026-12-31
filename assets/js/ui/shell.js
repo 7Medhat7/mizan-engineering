@@ -282,7 +282,23 @@
     }
     if (location.hash.indexOf('?') === -1) view.scrollIntoView({ block: 'start' });
     root.scrollTo(0, 0);
+    labelTables(view);
     if (app.afterRender) { app.afterRender(); app.afterRender = null; }
+  }
+
+  /* Give every data cell the name of its column so the table can stack on a phone
+     instead of clipping its last columns. */
+  function labelTables(host) {
+    $$('table.data', host).forEach(function (tb) {
+      var heads = $$('thead th', tb).map(function (th) { return th.textContent.trim(); });
+      if (!heads.length) return;
+      tb.classList.add('stack');
+      $$('tbody tr', tb).forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) {
+          if (heads[i]) td.setAttribute('data-label', heads[i]);
+        });
+      });
+    });
   }
   function notFound() {
     return pageHead({ title: t('notFound') }) + emptyState('search', t('notFound'), '', '<a class="btn btn-primary" href="#/dashboard">' + esc(t('backHome')) + '</a>');
@@ -443,7 +459,7 @@
   var API = {
     app: app, start: start, renderInstall: renderInstall, installHTML: installHTML, register: register, go: go, render: render,
     esc: esc, $: $, $$: $$, on: on, t: t, loc: loc, icon: icon, math: math,
-    num: num, unitLabel: unitLabel, prettyUnit: prettyUnit, formulaTex: formulaTex, symbols: symbols, toast: toast, modal: modal, confirmDialog: confirmDialog,
+    num: num, unitLabel: unitLabel, prettyUnit: prettyUnit, formulaTex: formulaTex, symbols: symbols, labelTables: labelTables, toast: toast, modal: modal, confirmDialog: confirmDialog,
     copy: copy, statusBadge: statusBadge, kindBadge: kindBadge, discName: discName,
     pageHead: pageHead, emptyState: emptyState, warnBox: warnBox,
     applyTheme: applyTheme, applyLang: applyLang, CH: CH

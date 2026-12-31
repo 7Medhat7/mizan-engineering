@@ -67,13 +67,39 @@
     if (app.notation === 'scientific') return U.fmtSci(v, sig);
     return U.fmt(v, sig);
   }
+  var SUP = { '0': '\u2070', '1': '\u00b9', '2': '\u00b2', '3': '\u00b3', '4': '\u2074', '5': '\u2075',
+              '6': '\u2076', '7': '\u2077', '8': '\u2078', '9': '\u2079', '-': '\u207b' };
+  /* m^3 -> m³, s^-1 -> s⁻¹: the exponent notation units are stored in. */
+  function prettyUnit(str) {
+    if (!str) return '';
+    return String(str).replace(/\^(-?\d+)/g, function (m, d) {
+      return d.split('').map(function (ch) { return SUP[ch] || ch; }).join('');
+    }).replace(/\*/g, '\u00b7');
+  }
   function unitLabel(expr) {
     if (!expr) return '';
     try {
       var p = app.registry.parseExpr(expr);
-      if (p.isSingle) return p.single.symbol;
+      if (p.isSingle) return prettyUnit(p.single.symbol);
     } catch (e) { /* keep raw */ }
-    return expr;
+    return prettyUnit(expr);
+  }
+
+  var GREEK = { rho: '\u03c1', gamma_w: '\u03b3w', gamma: '\u03b3', phi: '\u03c6', sigma: '\u03c3', tau: '\u03c4',
+                theta: '\u03b8', delta: '\u03b4', eps: '\u03b5', alpha: '\u03b1', eta: '\u03b7', mu: '\u03bc',
+                beta: '\u03b2', lambda: '\u03bb', omega: '\u03c9', rho_d: '\u03c1d', rho_air: '\u03c1air',
+                dT: '\u0394T', dL: '\u0394L', Ngamma: 'N\u03b3' };
+  /* Symbol identifiers spelled out in the data (rho, gamma_w) rendered as real glyphs. */
+  function symbols(list) {
+    return list.map(function (k) { return GREEK[k] || k; }).join(', ');
+  }
+
+  /* Plain formula text ('M = w * L^2 / 8') to TeX, for typesetting anywhere. */
+  function formulaTex(f) {
+    try {
+      var p = root.EC.expr.parseEquation(String(f));
+      return root.EC.expr.toTex(p.lhs) + ' = ' + root.EC.expr.toTex(p.rhs);
+    } catch (e) { return ''; }
   }
 
   /* ---------- KaTeX ---------- */
@@ -185,7 +211,8 @@
         { id: 'calculators', icon: 'calculator', label: 'calculators', route: '#/calculators' },
         { id: 'settings', icon: 'gear2', label: 'settings', route: '#/settings' }
       ].map(function (it) {
-        return '<button data-route="' + it.route + '" data-nav="' + it.id + '">' + icon(it.icon, 20) + '<span>' + esc(t(it.label)) + '</span></button>';
+        var short = t('navShort_' + it.id);
+        return '<button data-route="' + it.route + '" data-nav="' + it.id + '">' + icon(it.icon, 20) + '<span>' + esc(short && short.indexOf('navShort_') !== 0 ? short : t(it.label)) + '</span></button>';
       }).join('');
       $$('button', bottom).forEach(function (b) {
         on(b, 'click', function () { location.hash = b.getAttribute('data-route').slice(1); });
@@ -270,6 +297,7 @@
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B1120' : '#F5F7FA');
   }
   function applyLang(lang) {
+    document.title = lang === 'ar' ? 'ميزان — حاسبة هندسية وعلمية شاملة' : 'Mizan — Universal Engineering & Scientific Calculator';
     app.lang = lang;
     T.setLang(lang);
     document.documentElement.setAttribute('lang', lang);
@@ -296,9 +324,12 @@
     document.documentElement.setAttribute('dir', app.lang === 'ar' ? 'rtl' : 'ltr');
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-placeholder]').forEach(function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder'))); });
+    document.title = app.lang === 'ar' ? 'ميزان — حاسبة هندسية وعلمية شاملة' : 'Mizan — Universal Engineering & Scientific Calculator';
     renderNav();
 
     on($('#themeBtn'), 'click', function () { applyTheme(app.theme === 'dark' ? 'light' : 'dark'); });
+    var smb = $('#searchMobileBtn');
+    if (smb) on(smb, 'click', function () { location.hash = '#/search'; });
     on($('#langBtn'), 'click', function () { applyLang(app.lang === 'ar' ? 'en' : 'ar'); });
     on($('#menuBtn'), 'click', function () {
       var sb = $('#sidebar'); var open = !sb.classList.contains('open');
@@ -327,7 +358,7 @@
       var res = SEARCH.query(q, 5);
       var html = '';
       if (res.conversion) {
-        var c = app.registry.convert(res.conversion.value, res.conversion.from, res.conversion.to);
+        var c = app.registry.convert(res.conversion.value, res.conversion.from, res.conversion.to, app.lang);
         html += '<div class="sp-head">' + esc(t('conversionDetected')) + '</div>' +
           '<div class="sp-item" data-go="#/convert?from=' + encodeURIComponent(res.conversion.from) + '&to=' + encodeURIComponent(res.conversion.to) + '&value=' + res.conversion.value + '">' +
           icon('swap', 16) + '<span>' + esc(res.conversion.value + ' ' + res.conversion.from + ' = ' + num(c.value) + ' ' + res.conversion.to) + '</span><span class="kind">' + esc(t('kind_unit')) + '</span></div>';
@@ -412,7 +443,7 @@
   var API = {
     app: app, start: start, renderInstall: renderInstall, installHTML: installHTML, register: register, go: go, render: render,
     esc: esc, $: $, $$: $$, on: on, t: t, loc: loc, icon: icon, math: math,
-    num: num, unitLabel: unitLabel, toast: toast, modal: modal, confirmDialog: confirmDialog,
+    num: num, unitLabel: unitLabel, prettyUnit: prettyUnit, formulaTex: formulaTex, symbols: symbols, toast: toast, modal: modal, confirmDialog: confirmDialog,
     copy: copy, statusBadge: statusBadge, kindBadge: kindBadge, discName: discName,
     pageHead: pageHead, emptyState: emptyState, warnBox: warnBox,
     applyTheme: applyTheme, applyLang: applyLang, CH: CH

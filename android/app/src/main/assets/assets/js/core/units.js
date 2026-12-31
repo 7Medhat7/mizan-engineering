@@ -59,10 +59,38 @@
     'L^2 M^1 T^-2 Th^-1 N^-1': 'molar gas constant', 'M^1 T^-2': 'stiffness',
     'L^2 M^1 T^-3 I^-1': 'voltage', 'L^-1 M^1': 'mass per unit area'
   };
+  var DIM_LABEL_AR = {
+    'L^1': 'الطول', 'L^2': 'المساحة', 'L^3': 'الحجم',
+    'M^1': 'الكتلة', 'T^1': 'الزمن', 'I^1': 'التيار الكهربائي', 'Th^1': 'درجة الحرارة',
+    'N^1': 'كمية المادة', 'J^1': 'شدة الإضاءة', 'D^1': 'البيانات',
+    'L^1 T^-1': 'السرعة', 'L^1 T^-2': 'التسارع',
+    'L^1 M^1 T^-2': 'القوة', 'L^-1 M^1 T^-2': 'الضغط والإجهاد',
+    'L^2 M^1 T^-2': 'العزم والطاقة', 'L^2 M^1 T^-3': 'القدرة',
+    'L^-3 M^1': 'الكثافة', 'L^-2 M^1 T^-2': 'الوزن النوعي',
+    'L^3 T^-1': 'التصرف الحجمي', 'T^-1': 'التردد',
+    'L^2 M^1 T^-3 I^-1': 'الجهد الكهربائي', 'L^2 M^1 T^-3 I^-2': 'المقاومة الكهربائية',
+    'I^1 T^1': 'الشحنة الكهربائية', 'L^-2 M^-1 T^4 I^2': 'السعة الكهربائية',
+    'L^2 M^1 T^-2 I^-2': 'الحث الكهربائي', 'L^-1 M^1 T^-1': 'اللزوجة الديناميكية',
+    'L^2 T^-1': 'اللزوجة الحركية', 'L^1 M^1 T^-3 Th^-1': 'التوصيل الحراري',
+    'M^1 T^-3 Th^-1': 'معامل انتقال الحرارة', 'L^2 T^-2 Th^-1': 'الحرارة النوعية',
+    'Th^-1': 'معامل التمدد الحراري', 'M^1 T^-2': 'حمل خطي',
+    'M^1 L^-1': 'كتلة لوحدة الطول', 'M^1 T^-3 Th^-4': 'ثابت ستيفان-بولتزمان',
+    'L^2 M^1 T^-2 Th^-1 N^-1': 'ثابت الغازات العام', 'L^-1 M^1': 'كتلة لوحدة المساحة'
+  };
   function dimLabel(d) {
     if (dimIsEmpty(d)) return 'dimensionless';
     var k = dimKey(d);
     return DIM_LABEL[k] || k.replace(/\^/g, '^');
+  }
+  /* d is either a dimension object or an already-computed key such as 'L^-1 M^1 T^-2'. */
+  function dimLabelIn(d, lang) {
+    if (d && typeof d === 'object') {
+      if (dimIsEmpty(d)) return lang === 'ar' ? 'بلا أبعاد' : 'dimensionless';
+      d = dimKey(d);
+    }
+    var k = String(d || '');
+    if (lang === 'ar') return DIM_LABEL_AR[k] || DIM_LABEL[k] || k;
+    return DIM_LABEL[k] || k;
   }
 
   /* ---------- registry ---------- */
@@ -296,14 +324,15 @@
       dimKey(a.dim) === 'Th^1';
   }
 
-  Registry.prototype.convert = function (value, fromExpr, toExpr) {
+  Registry.prototype.convert = function (value, fromExpr, toExpr, lang) {
     var v = typeof value === 'number' ? value : parseFloat(String(value).replace(/,/g, ''));
-    if (!isFinite(v)) throw new Error('Value is not a number');
+    if (!isFinite(v)) throw new Error(lang === 'ar' ? 'القيمة ليست رقمًا' : 'Value is not a number');
     var a = this.parseExpr(fromExpr);
     var b = this.parseExpr(toExpr);
     if (dimKey(a.dim) !== dimKey(b.dim)) {
-      var err = new Error(
-        'Incompatible dimensions: ' + dimLabel(a.dim) + ' cannot be converted to ' + dimLabel(b.dim));
+      var err = new Error(lang === 'ar'
+        ? 'أبعاد غير متوافقة: ' + dimLabelIn(a.dim, 'ar') + ' لا يمكن تحويلها إلى ' + dimLabelIn(b.dim, 'ar')
+        : 'Incompatible dimensions: ' + dimLabel(a.dim) + ' cannot be converted to ' + dimLabel(b.dim));
       err.code = 'DIM_MISMATCH';
       err.fromDim = dimKey(a.dim); err.toDim = dimKey(b.dim);
       throw err;
@@ -324,11 +353,12 @@
       dim: dimKey(a.dim),
       dimLabel: dimLabel(a.dim),
       exact: !!(a.isSingle && b.isSingle && a.single.exact && b.single.exact && !a.single.custom && !b.single.custom),
-      steps: this.explain(v, a, b, out, affine)
+      steps: this.explain(v, a, b, out, affine, lang)
     };
   };
 
-  Registry.prototype.explain = function (v, a, b, out, affine) {
+  Registry.prototype.explain = function (v, a, b, out, affine, lang) {
+    var AR = lang === 'ar';
     var steps = [];
     if (affine) {
       steps.push({
@@ -341,16 +371,16 @@
       });
     } else {
       steps.push({
-        label: 'Scale to SI base',
-        text: v + ' × ' + fmt(a.factor, 12) + ' = ' + fmt(v * a.factor, 12) + '  [' + dimLabel(a.dim) + ' in SI base units]'
+        label: AR ? 'التحويل إلى وحدات النظام الدولي' : 'Scale to SI base',
+        text: v + ' × ' + fmt(a.factor, 12) + ' = ' + fmt(v * a.factor, 12) + '  [' + dimLabelIn(a.dim, lang) + (AR ? ' بوحدات النظام الدولي الأساسية' : ' in SI base units') + ']'
       });
       steps.push({
-        label: 'Scale to target unit',
+        label: AR ? 'التحويل إلى الوحدة المطلوبة' : 'Scale to target unit',
         text: fmt(v * a.factor, 12) + ' / ' + fmt(b.factor, 12) + ' = ' + fmt(out, 12)
       });
     }
     steps.push({
-      label: 'Conversion factor',
+      label: AR ? 'معامل التحويل' : 'Conversion factor',
       text: '1 ' + a.expr + ' = ' + fmt(1 * a.factor / b.factor, 12) + ' ' + b.expr
     });
     return steps;
@@ -419,7 +449,7 @@
   var API = {
     Registry: Registry,
     parseDim: parseDim, dimAdd: dimAdd, dimScale: dimScale, dimKey: dimKey,
-    dimLabel: dimLabel, dimIsEmpty: dimIsEmpty,
+    dimLabel: dimLabel, dimLabelIn: dimLabelIn, dimIsEmpty: dimIsEmpty,
     fmt: fmt, fmtSci: fmtSci, parseNumber: parseNumber, normaliseExpr: normaliseExpr
   };
 
