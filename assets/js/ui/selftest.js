@@ -230,6 +230,15 @@
     f.value = '2'; f.dispatchEvent(new Event('input', { bubbles: true }));
     check('calculator recomputes on input', /12\.6/.test(txt('kResult')), txt('kResult').slice(0, 90));
 
+    go('#/calc/rc_beam_flexure');
+    (function () {
+      var strip = document.getElementById('kStrength');
+      var txt = strip ? strip.textContent : '';
+      check('concrete calculator shows the strength convention', !!strip && /f'c/.test(txt) && /fcu/.test(txt), txt.slice(0, 60));
+      check('strength convention carries its classification', !!strip && !!strip.querySelector('.badge-green, .badge-amber, .badge-blue, .badge-cyan'), strip ? strip.className : '');
+      check('strength convention links to the parameter converter', !!strip && !!strip.querySelector('a[href*="/params"]'));
+      check('strength convention states ACI defines no conversion', !!strip && /ACI 318/.test(txt));
+    })();
     go('#/params?group=concrete&from=fcu');
     check('parameter converter returns a value', /24/.test(txt('pResult')), txt('pResult').slice(0, 80));
     check('parameter converter shows classification', /Empirical|تجريبية/.test(txt('pResult')));

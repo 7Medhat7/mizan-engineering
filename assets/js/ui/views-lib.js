@@ -345,12 +345,47 @@
     html += '<div class="grid split-even">' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('inputs')) + '</h3></div><div id="kFields">' +
       c.fields.map(function (f) { return fieldHtml(f); }).join('') +
-      '</div><div class="chips" style="margin-top:var(--s4)"><button class="btn btn-primary" id="kGo">' + esc(t('calculate')) + '</button>' +
+      '</div><div id="kStrength"></div><div class="chips" style="margin-top:var(--s4)"><button class="btn btn-primary" id="kGo">' + esc(t('calculate')) + '</button>' +
       '<button class="btn btn-ghost" id="kSave">' + UI.icon('plus', 14) + esc(t('saveHistory')) + '</button></div></section>' +
       '<section class="card" id="kResult"></section></div>';
 
     app.afterRender = function () {
       var lastResult = null, lastInputs = null;
+
+      /* Concrete strength context: whatever strength the calculator takes, the other
+         convention is shown beside it with the relationship named and classified. */
+      var P = root.EC.params;
+      function renderStrength(g) {
+        var host = $('#kStrength');
+        if (!host) return;
+        var strengthField = c.fields.filter(function (f) { return f.id === 'fc' || f.id === 'fck' || f.id === 'fcu'; })[0];
+        if (!strengthField) { host.innerHTML = ''; return; }
+        var raw = g.display[strengthField.id];
+        if (raw === null || raw === undefined || raw === '' || !isFinite(raw)) { host.innerHTML = ''; return; }
+        var isCube = strengthField.id === 'fcu';
+        var relId = isCube ? 'conc.fcu_to_fc' : 'conc.fc_to_fcu';
+        var rel = (app.data.parameters.relations || app.data.parameters.parameters || []).filter(function (r) { return r.id === relId; })[0];
+        if (!rel) { host.innerHTML = ''; return; }
+        var out = P.apply(rel, Number(raw), 'MPa', null, app.registry, app.lang);
+        if (!out || !out.ok) { host.innerHTML = ''; return; }
+        var fromSym = isCube ? 'fcu' : "f'c";
+        var toSym = isCube ? "f'c" : 'fcu';
+        var codeId = STORE.get('defaultCode') || 'ACI318';
+        var codeLabel = (app.data.codes.codes.filter(function (x) { return x.id === codeId; })[0] || {}).label || codeId;
+        var cubeBased = /^(ECP203|BS8110|EN206)$/.test(codeId);
+        host.innerHTML =
+          '<div class="warn-box info" style="margin-top:var(--s3);display:block">' +
+            '<div style="display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap">' +
+              '<strong style="font-size:12.5px">' + esc(t('strengthContext')) + '</strong>' +
+              UI.kindBadge(rel.kind) +
+              '<span class="badge badge-grey">' + esc(codeLabel) + '</span>' +
+            '</div>' +
+            '<div style="margin-top:6px;font-size:12.5px" class="mono">' + esc(fromSym) + ' ' + esc(U.fmt(Number(raw), app.precision)) + ' MPa &nbsp;→&nbsp; ' + esc(toSym) + ' ≈ ' + esc(U.fmt(out.value, app.precision)) + ' MPa</div>' +
+            '<div class="hint" style="margin-top:4px">' + esc(loc(rel.label)) + ' — ' + esc(loc(rel.uncertainty || '')) + '</div>' +
+            (cubeBased ? '<div class="hint" style="margin-top:2px">' + esc(t('cubePracticeNote')) + '</div>' : '') +
+            '<a class="btn btn-sm btn-ghost" style="margin-top:var(--s2)" href="#/params?group=concrete&from=' + (isCube ? 'fcu' : 'fc') + '">' + esc(t('openParamConverter')) + '</a>' +
+          '</div>';
+      }
       function gather() {
         var si = {}, display = {}, bad = null;
         c.fields.forEach(function (f) {
@@ -373,6 +408,7 @@
       }
       function run(save) {
         var g = gather();
+        renderStrength(g);
         if (g.bad) { $('#kResult').innerHTML = UI.warnBox(t('invalidNumber') + ': ' + g.bad, 'danger'); return; }
         var out = root.EC.calc.compute[c.id](g.si, app.registry);
         lastInputs = g.display;

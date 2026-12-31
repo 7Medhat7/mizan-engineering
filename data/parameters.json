@@ -345,17 +345,19 @@
     "en": [
      "Standard 150 mm cubes and 150×300 mm cylinders",
      "Normal-strength concrete (roughly 20–50 MPa)",
-     "Normal curing and testing age of 28 days"
+     "Normal curing and testing age of 28 days",
+     "The 0.8 factor is a rule of thumb, not a code-mandated constant"
     ],
     "ar": [
      "مكعبات 150 مم وأسطوانات 150×300 مم قياسية",
      "خرسانة عادية المقاومة (نحو 20–50 ميجاباسكال)",
-     "معالجة عادية وعمر اختبار 28 يوم"
+     "معالجة عادية وعمر اختبار 28 يوم",
+     "المعامل 0.8 قاعدة تقريبية وليس ثابتًا ملزمًا من الكود"
     ]
    },
    "uncertainty": {
-    "en": "The ratio varies with aggregate, mix and testing; ±10% is realistic. It is not a unit conversion.",
-    "ar": "النسبة تتغير حسب الركام والخلطة والاختبار؛ ±10% تقدير واقعي. وهي ليست تحويل وحدات."
+    "en": "The ratio is experimental, not a unit conversion: in practice 0.75–0.85 depending on mix, age and aggregate (±10% around 0.8). ACI 318 defines no cube-to-cylinder conversion.",
+    "ar": "النسبة تجريبية وليست تحويل وحدات: تقع عمليًا بين 0.75 و0.85 حسب الخلطة والعمر والركام (±10% حول 0.8). ولا يعرّف ACI 318 أي تحويل من المكعب إلى الأسطوانة."
    },
    "refs": [
     "BS 8110-1, Structural use of concrete (cube-based design).",
@@ -382,16 +384,18 @@
    "conditions": {
     "en": [
      "Same conditions as the 0.8 cube-to-cylinder relation",
-     "Use a project-specific correlation where one exists"
+     "Use a project-specific correlation where one exists",
+     "The 1.25 factor is a rule of thumb, not a code-mandated constant"
     ],
     "ar": [
      "نفس شروط علاقة 0.8",
-     "استخدم علاقة المشروع إن وُجدت"
+     "استخدم علاقة المشروع إن وُجدت",
+     "المعامل 1.25 قاعدة تقريبية وليس ثابتًا ملزمًا من الكود"
     ]
    },
    "uncertainty": {
-    "en": "Inverse of the 0.8 approximation; the real ratio is not constant.",
-    "ar": "مقلوب تقريب 0.8؛ والنسبة الحقيقية ليست ثابتة."
+    "en": "Inverse of the 0.8 approximation, so 1.25 with the same spread (roughly 1.18–1.33). The real ratio is not constant, and ACI 318 gives no conversion.",
+    "ar": "مقلوب تقريب 0.8، أي 1.25 بنفس الانتشار (نحو 1.18–1.33). والنسبة الحقيقية ليست ثابتة، ولا يعرّف ACI 318 أي تحويل."
    },
    "refs": [
     "BS 8110-1; ECP 203."
