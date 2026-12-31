@@ -241,8 +241,32 @@ near('pipe Q 47.12 L/s', d.Q_ls, 47.1239, 0.01);
 d = runCalc('open_channel', { shape: 'rect', b: 2, y: 0.8, z: 1, n: 0.013, S: 0.001 });
 near('manning Q 2.267 m3/s', d.Q, 2.2667, 0.01);
 near('manning Froude subcritical', d.Fr, 0.5058, 0.001);
-d = runCalc('bearing_capacity', { c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3 });
-near('Terzaghi qu 900 kPa', d.qu, 900, 1);
+/* Bearing capacity: each method carries its own factors and its own published name.
+   Benchmarks are hand-computed from the published factor formulas at phi = 30 deg,
+   c = 0, gamma = 18 kN/m3, D = 1.5 m, B = 2 m (strip):
+     Nq = e^(pi tan30) tan^2(60) = 18.401   Nc = (Nq-1)/tan30 = 30.140
+     Ngamma: Meyerhof (Nq-1)tan(42) = 15.670 | Vesic 2(Nq+1)tan30 = 22.402 | Hansen 1.5(Nq-1)tan30 = 15.069
+     Terzaghi: a = e^(0.75pi - 15deg)tan30 = 2.879, Nq = a^2/(2cos^2 60) = 16.585, Nc = 26.986, Ngamma = 1.8(Nq-1)tan30 = 16.197 */
+const bcBase = { c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3, shape: 'strip' };
+d = runCalc('bearing_capacity', Object.assign({ method: 'vesic' }, bcBase));
+near('vesic Nq 18.401', d.Nq, 18.401, 0.01); near('vesic Nc 30.140', d.Nc, 30.140, 0.01);
+near('vesic Ngamma 22.402', d.Ngamma, 22.402, 0.01); near('vesic qu 900.1 kPa', d.qu, 900.075, 0.2);
+d = runCalc('bearing_capacity', Object.assign({ method: 'meyerhof' }, bcBase));
+near('meyerhof Ngamma 15.670', d.Ngamma, 15.670, 0.01); near('meyerhof qu 778.9 kPa', d.qu, 778.855, 0.2);
+d = runCalc('bearing_capacity', Object.assign({ method: 'hansen' }, bcBase));
+near('hansen Ngamma 15.069', d.Ngamma, 15.069, 0.01); near('hansen qu 768.1 kPa', d.qu, 768.087, 0.2);
+d = runCalc('bearing_capacity', Object.assign({ method: 'terzaghi' }, bcBase));
+/* Terzaghi closed form reproduces his published Nc = 37.2 and Nq = 22.5 at phi = 30 deg;
+   his N-gamma was graphical (19.7) and the 1.8(Nq-1)tan(phi) form gives 22.30 instead. */
+near('terzaghi Nq 22.456', d.Nq, 22.456, 0.01); near('terzaghi Nc 37.162', d.Nc, 37.162, 0.01);
+near('terzaghi Ngamma 22.297', d.Ngamma, 22.297, 0.01); near('terzaghi qu 1007.7 kPa', d.qu, 1007.66, 0.2);
+ok('methods are not interchangeable', Math.abs(runCalc('bearing_capacity', Object.assign({ method: 'vesic' }, bcBase)).qu -
+  runCalc('bearing_capacity', Object.assign({ method: 'hansen' }, bcBase)).qu) > 10);
+d = runCalc('bearing_capacity', { method: 'vesic', shape: 'square', c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3 });
+near('square footing sc 1.611', d.sc, 1.6107, 0.001); near('square footing sg 0.6', d.sg, 0.6, 1e-9);
+ok('square footing differs from strip', Math.abs(d.qu - 900.075) > 5, d.qu);
+d = runCalc('bearing_capacity', { method: 'vesic', c: 0, phi: Math.PI / 6, gamma: 18000, D: 1.5, B: 2, FS: 3, dw: 0.5 });
+ok('water table reduces capacity', d.qu < 900 && d.qu > 400, d.qu);
 d = runCalc('three_phase', { V: 400, I: 50, pf: 0.85 });
 near('3ph P 29.44 kW', d.P, 29.4449, 0.01);
 d = runCalc('ohms_law', { V: 230, I: null, R: 23 });

@@ -312,21 +312,117 @@
   };
 
   /* ---------------- geotechnical ---------------- */
+  /* Bearing capacity: four named methods, each with its own factors. The method the
+     engineer selects is the method that is reported - never one labelled as another. */
+  var BEARING_METHODS = {
+    terzaghi: {
+      name: { en: 'Terzaghi (1943)', ar: 'تيرزاجي (1943)' },
+      note: { en: 'Terzaghi closed-form factors; his original N-gamma was graphical, the 1.8(Nq-1)tan(phi) form is used here.',
+              ar: 'معاملات تيرزاجي بالصيغة المغلقة؛ معامله N-gamma الأصلي بياني، وتُستخدم هنا الصيغة 1.8(Nq-1)tan(phi).' }
+    },
+    meyerhof: {
+      name: { en: 'Meyerhof (1963)', ar: 'مايرهوف (1963)' },
+      note: { en: 'N-gamma = (Nq-1) tan(1.4 phi).', ar: 'N-gamma = (Nq-1) tan(1.4 phi).' }
+    },
+    vesic: {
+      name: { en: 'Vesic (1973)', ar: 'فيسيتش (1973)' },
+      note: { en: 'N-gamma = 2 (Nq + 1) tan(phi).', ar: 'N-gamma = 2 (Nq + 1) tan(phi).' }
+    },
+    hansen: {
+      name: { en: 'Hansen (1970)', ar: 'هانسن (1970)' },
+      note: { en: 'N-gamma = 1.5 (Nq - 1) tan(phi).', ar: 'N-gamma = 1.5 (Nq - 1) tan(phi).' }
+    }
+  };
+
+  function bearingFactors(method, phi) {
+    var tanp = Math.tan(phi), sinp = Math.sin(phi);
+    var Nq, Nc, Ng;
+    if (method === 'terzaghi') {
+      var a = Math.exp((0.75 * Math.PI - phi / 2) * tanp);
+      Nq = a * a / (2 * Math.pow(Math.cos(Math.PI / 4 + phi / 2), 2));
+      Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
+      Ng = Math.abs(tanp) < 1e-9 ? 0 : 1.8 * (Nq - 1) * tanp;
+    } else {
+      Nq = Math.exp(Math.PI * tanp) * Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
+      Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
+      if (method === 'meyerhof') Ng = Math.abs(tanp) < 1e-9 ? 0 : (Nq - 1) * Math.tan(1.4 * phi);
+      else if (method === 'vesic') Ng = Math.abs(tanp) < 1e-9 ? 0 : 2 * (Nq + 1) * tanp;
+      else Ng = Math.abs(tanp) < 1e-9 ? 0 : 1.5 * (Nq - 1) * tanp;
+    }
+    return { Nq: Nq, Nc: Nc, Ng: Ng, sinp: sinp, tanp: tanp };
+  }
+
+  /* Shape factors as published for each method; strip footing returns 1 for all three. */
+  function bearingShape(method, phi, ratio) {
+    var f = bearingFactors(method, phi);
+    if (ratio <= 0) return { sc: 1, sq: 1, sg: 1 };
+    if (method === 'terzaghi') return { sc: 1, sq: 1, sg: 1 }; // Terzaghi uses 1.3 / 0.4 form factors instead
+    if (method === 'meyerhof') {
+      var k = Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
+      return { sc: 1 + 0.2 * ratio * k, sq: 1 + 0.1 * ratio * k, sg: 1 + 0.1 * ratio * k };
+    }
+    if (method === 'vesic') {
+      return { sc: 1 + (f.Nq / f.Nc) * ratio, sq: 1 + ratio * f.tanp, sg: 1 - 0.4 * ratio };
+    }
+    return { sc: 1 + (f.Nq / f.Nc) * ratio, sq: 1 + ratio * f.sinp, sg: 1 - 0.4 * ratio };
+  }
+
   C.bearing_capacity = function (i) {
-    var phi = i.phi, tanp = Math.tan(phi);
-    var Nq = Math.exp(Math.PI * tanp) * Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
-    var Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
-    var Ng = 2 * (Nq + 1) * tanp;
-    var qu = i.c * Nc + i.gamma * i.D * Nq + 0.5 * i.gamma * i.B * Ng;
+    var phi = i.phi, method = i.method || 'vesic';
+    var f = bearingFactors(method, phi);
+    var shape = i.shape || 'strip';
+    var ratio = shape === 'strip' ? 0 : 1;              // B/L = 1 for square and circle
+    var sf = bearingShape(method, phi, ratio);
+    var gw = 9810;                                       // unit weight of water, N/m3 (the engine works in SI)
+    var dw = (i.dw === undefined || i.dw === null || i.dw === '') ? 1e9 : i.dw;
+
+    // effective unit weights with the water table at depth dw
+    var gammaAbove = i.gamma, gammaBase = i.gamma;
+    if (dw <= 0) { gammaAbove = i.gamma - gw; }
+    else if (dw < i.D) { gammaAbove = (i.gamma * dw + (i.gamma - gw) * (i.D - dw)) / i.D; }
+    if (dw <= i.D) gammaBase = i.gamma - gw;
+    else if (dw < i.D + i.B) gammaBase = (i.gamma - gw) + (dw - i.D) / i.B * gw;
+    else gammaBase = i.gamma;
+
+    var q = gammaAbove * i.D;
+    var qu;
+    if (method === 'terzaghi' && shape !== 'strip') {
+      // Terzaghi's original form factors: 1.3 c Nc and 0.4 gamma B N-gamma for square and circle
+      qu = 1.3 * i.c * f.Nc + q * f.Nq + 0.4 * gammaBase * i.B * f.Ng;
+    } else {
+      qu = i.c * f.Nc * sf.sc + q * f.Nq * sf.sq + 0.5 * gammaBase * i.B * f.Ng * sf.sg;
+    }
+
+    var mname = BEARING_METHODS[method] || BEARING_METHODS.vesic;
+    var warnList = [
+      warn('info', 'Method: ' + mname.name.en + '. ' + mname.note.en + ' Factors belong to that method only; do not mix them with another method or with a code-specific partial-factor format.',
+        'الطريقة: ' + mname.name.ar + '. ' + mname.note.ar + ' هذه المعاملات خاصة بهذه الطريقة، ولا تُخلط مع طريقة أخرى أو مع صيغة المعاملات الجزئية في الكود.'),
+      warn('info', 'Shape factors are applied for square and circular footings; depth and inclination factors are not applied, so D enters only through the surcharge q = gamma D. Groundwater is handled with effective unit weights.',
+        'تُطبق معاملات الشكل للأساسات المربعة والدائرية، ولا تُطبق معاملات العمق والميل، لذا يدخل العمق عبر الحمل المسلط q = gamma D فقط. ويُعالج الماء الأرضي بالأوزان النوعية الفعالة.')
+    ];
+    if (method === 'terzaghi' && shape !== 'strip') {
+      warnList.push(warn('info', 'Terzaghi gives shape through the 1.3 and 0.4 form factors rather than s-factors, which is what is applied here.',
+        'يعبّر تيرزاجي عن الشكل بمعاملي الشكل 1.3 و0.4 بدل معاملات s، وهو ما يُطبق هنا.'));
+    }
+    if (phi > Math.PI / 4) {
+      warnList.push(warn('warn', 'Friction angle above 45 degrees is outside the range these factors are tabulated for.',
+        'زاوية احتكاك أكبر من 45 درجة خارج المدى الذي جُدولت له هذه المعاملات.'));
+    }
+
     return {
-      results: { Nc: r(Nc, ''), Nq: r(Nq, ''), Ngamma: r(Ng, ''), qu: r(qu, 'kPa'), qa: r(qu / i.FS, 'kPa') },
+      results: {
+        Nc: r(f.Nc, ''), Nq: r(f.Nq, ''), Ngamma: r(f.Ng, ''),
+        sc: r(sf.sc, ''), sq: r(sf.sq, ''), sg: r(sf.sg, ''),
+        qu: r(qu, 'kPa'), qa: r(qu / i.FS, 'kPa')
+      },
       steps: [
-        { en: 'Nq = e^(π tanφ) tan²(45° + φ/2)', ar: 'Nq = e^(π tanφ) tan²(45° + φ/2)' },
-        { en: 'qu = cNc + γDNq + 0.5γBNγ', ar: 'qu = cNc + γDNq + 0.5γBNγ' },
+        { en: 'Method: ' + mname.name.en, ar: 'الطريقة: ' + mname.name.ar },
+        { en: 'Nq and Nc per the selected method; N-gamma = ' + (method === 'terzaghi' ? '1.8(Nq-1)tan(phi)' : method === 'meyerhof' ? '(Nq-1)tan(1.4 phi)' : method === 'vesic' ? '2(Nq+1)tan(phi)' : '1.5(Nq-1)tan(phi)'),
+          ar: 'Nq و Nc حسب الطريقة المختارة؛ و N-gamma = ' + (method === 'terzaghi' ? '1.8(Nq-1)tan(phi)' : method === 'meyerhof' ? '(Nq-1)tan(1.4 phi)' : method === 'vesic' ? '2(Nq+1)tan(phi)' : '1.5(Nq-1)tan(phi)') },
+        { en: 'qu = c Nc sc + q Nq sq + 0.5 gamma B N-gamma s-gamma, q = gamma D', ar: 'qu = c Nc sc + q Nq sq + 0.5 gamma B N-gamma s-gamma، و q = gamma D' },
         { en: 'qa = qu / FS', ar: 'qa = qu / FS' }
       ],
-      warnings: [warn('info', 'Terzaghi factors for a strip footing with general shear failure. Eurocode 7 uses partial factors instead of a global factor of safety.',
-        'معاملات تيرزاجي لأساس شريطي بانهيار قص عام. يوروكود 7 يستخدم معاملات جزئية بدل معامل أمان شامل.')]
+      warnings: warnList
     };
   };
 
