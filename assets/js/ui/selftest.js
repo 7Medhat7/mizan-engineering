@@ -77,7 +77,8 @@
       ['solver', '#/solve/civil.concrete.ec_ec2'], ['calculators', '#/calculators'],
       ['calc', '#/calc/concrete_mix'], ['materials', '#/materials'], ['constants', '#/constants'],
       ['codes', '#/codes'], ['history', '#/history'], ['favorites', '#/favorites'],
-      ['settings', '#/settings'], ['search', '#/search?q=MPa%20to%20psi']
+      ['settings', '#/settings'], ['search', '#/search?q=MPa%20to%20psi'],
+      ['derived', '#/derived?group=concrete&from=fck&value=30']
     ];
     function measure(name) {
       var v = document.getElementById('view');
@@ -235,6 +236,19 @@
     f.value = '2'; f.dispatchEvent(new Event('input', { bubbles: true }));
     check('calculator recomputes on input', /12\.6/.test(txt('kResult')), txt('kResult').slice(0, 90));
 
+    go('#/derived?group=concrete&from=fck&value=30');
+    (function () {
+      var t1 = document.getElementById('view').textContent;
+      check('derived view returns the concrete family', /38/.test(t1) && /2\.89/.test(t1), t1.slice(0, 60));
+      check('derived view marks a value derived from a derived value', /derived from a derived value|مشتق من قيمة مشتقة/.test(t1));
+      check('derived view names the relationship and its classification', /EN 1992-1-1/.test(t1) && /Code-dependent|تعتمد على الكود/.test(t1));
+      function empiricalChains(res) {
+        return (res && res.results ? res.results : []).filter(function (r) { return r.kinds.filter(function (k) { return k === 'empirical'; }).length > 1; });
+      }
+      check('no path chains two empirical steps (fck)', empiricalChains(app.lastDerived).length === 0);
+      go('#/derived?group=concrete&from=fcu&value=30');
+      check('no path chains two empirical steps (fcu)', empiricalChains(app.lastDerived).length === 0, JSON.stringify((app.lastDerived && app.lastDerived.results || []).map(function (r) { return r.id + ':' + r.kinds.join('>'); }).slice(0, 3)));
+    })();
     go('#/calc/rc_beam_flexure');
     (function () {
       var strip = document.getElementById('kStrength');

@@ -292,7 +292,8 @@
     var html = UI.pageHead({
       title: t('params'),
       sub: t('paramsSub'),
-      crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('params') }]
+      crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('params') }],
+      actions: '<a class="btn btn-sm btn-primary" href="#/derived?group=' + esc(gid) + '&from=' + esc(fromId) + '&value=' + encodeURIComponent(value) + '">' + UI.icon('sliders', 15) + esc(t('openDerived')) + '</a>'
     });
 
     html += '<div class="grid split-wide">' +
@@ -391,5 +392,118 @@
 
   UI.register('dashboard', dashboard);
   UI.register('convert', convert);
+
+  /* ============================ derived parameters ============================ */
+  /* One input value, every parameter that follows from it, with the path and the
+     classification of each step. Empirical steps are never chained onto empirical steps. */
+  function derivedView(q) {
+    var groups = app.data.parameters.groups.filter(function (g) { return g.id !== 'structural'; });
+    var gid = q.group || 'concrete';
+    var g = groups.filter(function (x) { return x.id === gid; })[0] || groups[0];
+    var fromId = q.from || g.params[0].id;
+    var fromP = g.params.filter(function (x) { return x.id === fromId; })[0] || g.params[0];
+    var value = q.value !== undefined ? q.value : '30';
+
+    var html = UI.pageHead({
+      title: t('derivedTitle'),
+      sub: t('derivedSub'),
+      crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('params'), route: '#/params' }, { label: t('derivedTitle') }]
+    });
+
+    html += '<div class="grid split-wide">' +
+      '<section class="card">' +
+      '<div class="field" style="margin-bottom:var(--s3)"><label for="dGroup">' + esc(t('materialFamily')) + '</label>' +
+      '<select class="select" id="dGroup">' + groups.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' + (x.id === g.id ? ' selected' : '') + '>' + esc(loc(x.name)) + '</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field" style="margin-bottom:var(--s3)"><label for="dFrom">' + esc(t('inputParameter')) + '</label>' +
+      '<select class="select" id="dFrom">' + g.params.map(function (x) {
+        return '<option value="' + esc(x.id) + '"' + (x.id === fromP.id ? ' selected' : '') + '>' + esc(loc(x.name)) + ' (' + esc(x.symbol || x.id) + ')</option>';
+      }).join('') + '</select></div>' +
+      '<div class="field" style="margin-bottom:var(--s3)"><label for="dVal">' + esc(t('value')) + '</label>' +
+      '<div class="input-group"><input class="input" id="dVal" inputmode="decimal" value="' + esc(value) + '">' +
+      '<span class="badge badge-grey" style="align-self:center;height:32px">' + esc(UI.unitLabel(fromP.unit) || '—') + '</span></div></div>' +
+      '<p class="hint">' + esc(t('derivedHint')) + '</p>' +
+      '</section><section class="card" id="dResult"></section></div>';
+
+    app.afterRender = function () {
+      var idx = app.paramsIdx;
+      function kindRank(k) { return { exact: 0, code_dependent: 1, approximate: 2, empirical: 3, none: 4 }[k] === undefined ? 5 : { exact: 0, code_dependent: 1, approximate: 2, empirical: 3, none: 4 }[k]; }
+
+      function derive(groupId, startId, startValue) {
+        var results = [], blocked = [], seen = {};
+        var queue = [{ id: startId, value: startValue, path: [], kinds: [] }];
+        seen[startId] = true;
+        while (queue.length) {
+          var node = queue.shift();
+          P.relationsFrom(idx, groupId, node.id).forEach(function (rel) {
+            if (!rel.toParam) return;
+            var chainHasEmpirical = node.kinds.indexOf('empirical') > -1;
+            if (chainHasEmpirical && rel.kind === 'empirical') {
+              blocked.push({ rel: rel, node: node });
+              return;
+            }
+            var out = P.apply(rel, node.value, node.fromUnit || null, null, app.registry, app.lang);
+            if (!out || !out.ok) return;
+            var rec = {
+              id: rel.to, param: rel.toParam, value: out.value,
+              path: node.path.concat([rel]), kinds: node.kinds.concat([rel.kind]),
+              depth: node.path.length + 1, rel: rel
+            };
+            results.push(rec);
+            if (node.path.length === 0 && rel.kind !== 'empirical' && !seen[rel.to]) {
+              seen[rel.to] = true;
+              queue.push({ id: rel.to, value: out.value, path: rec.path, kinds: rec.kinds, fromUnit: null });
+            }
+          });
+        }
+        return { results: results, blocked: blocked };
+      }
+
+      function render() {
+        var host = $('#dResult');
+        var v = U.parseNumber($('#dVal').value);
+        if (!isFinite(v)) { host.innerHTML = UI.warnBox(t('invalidNumber'), 'danger'); return; }
+        var res = derive(gid, fromP.id, v);
+        app.lastDerived = res;
+        var byTarget = {};
+        res.results.forEach(function (r) { (byTarget[r.id] = byTarget[r.id] || []).push(r); });
+
+        var rows = Object.keys(byTarget).map(function (k) {
+          var list = byTarget[k].sort(function (a, b) { return kindRank(a.kinds[a.kinds.length - 1]) - kindRank(b.kinds[b.kinds.length - 1]); });
+          var best = list[0];
+          var spread = list.length > 1 && Math.abs(list[0].value - list[1].value) > Math.abs(list[0].value) * 0.005;
+          return { best: best, conflict: spread, alternatives: list.slice(1) };
+        }).sort(function (a, b) { return kindRank(a.best.kinds[a.best.kinds.length - 1]) - kindRank(b.best.kinds[b.best.kinds.length - 1]) || a.best.depth - b.best.depth; });
+
+        host.innerHTML = '<div class="card-head"><div><h3>' + esc(t('derivedTitle')) + '</h3><div class="sub">' + esc(loc(fromP.name)) + ' = ' + esc(U.fmt(v, app.precision)) + ' ' + esc(UI.unitLabel(fromP.unit) || '') + '</div></div></div>' +
+          (rows.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t('parameter')) + '</th><th class="num">' + esc(t('valueCol')) + '</th><th>' + esc(t('unitCol')) + '</th><th>' + esc(t('relationship')) + '</th><th>' + esc(t('classification')) + '</th><th>' + esc(t('sourceCol')) + '</th></tr></thead><tbody>' +
+            rows.map(function (r) {
+              var b = r.best;
+              return '<tr><td><div class="title">' + esc(loc(b.param.name)) + '</div><div class="hint mono">' + esc(b.param.symbol || b.id) + (b.depth > 1 ? ' · ' + esc(t('derivedFromDerived')) : '') + '</div></td>' +
+                '<td class="num mono">' + esc(U.fmt(b.value, app.precision)) + '</td><td>' + esc(UI.unitLabel(b.param.unit) || '—') + '</td>' +
+                '<td class="hint">' + esc(b.path.map(function (x) { return loc(x.label); }).join(' → ')) + '</td>' +
+                '<td>' + UI.kindBadge(b.kinds[b.kinds.length - 1]) + '</td>' +
+                '<td class="hint">' + esc((b.rel.refs || [])[0] || '—') + (r.conflict ? '<div class="hint" style="color:var(--amber)">' + esc(t('conflictingPaths')) + ': ' + r.alternatives.map(function (a) { return U.fmt(a.value, app.precision) + ' (' + loc(a.rel.label) + ')'; }).join('; ') + '</div>' : '') + '</td></tr>';
+            }).join('') + '</tbody></table></div>'
+            : UI.emptyState('sliders', t('noDerived'), '')) +
+          (res.blocked.length ? '<div class="section-title">' + esc(t('notDerived')) + '</div><ul style="margin:0;padding-inline-start:18px;font-size:12.5px;color:var(--text-2)">' +
+            res.blocked.map(function (b) { return '<li>' + esc(loc(b.rel.label)) + ' — ' + esc(t('empiricalChainRefused')) + '</li>'; }).join('') + '</ul>' : '');
+
+        $$('#dResult a, #dResult [data-go]').forEach(function (el) {
+          if (el.getAttribute('data-go')) on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); });
+        });
+      }
+
+      on($('#dGroup'), 'change', function () { location.hash = '#/derived?group=' + this.value; });
+      on($('#dFrom'), 'change', function () { location.hash = '#/derived?group=' + gid + '&from=' + this.value + '&value=' + encodeURIComponent($('#dVal').value); });
+      on($('#dVal'), 'input', render);
+      render();
+    };
+    return html;
+  }
+
+  UI.register('derived', derivedView);
+
   UI.register('params', paramsView);
 })(typeof window !== 'undefined' ? window : globalThis);
