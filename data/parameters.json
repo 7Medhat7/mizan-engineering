@@ -1,0 +1,1055 @@
+{
+ "_schema": {
+  "version": 1,
+  "note": "Engineering parameter relationships. These are NOT unit conversions: each relation is a documented engineering relationship with a classification and a source. 'kind': exact (mathematical identity), code_dependent (defined by a standard), empirical (fitted to test data), approximate (engineering simplification), manufacturer (product-specific), none (no valid conversion exists).",
+  "relation_types": [
+   "formula",
+   "lookup",
+   "none"
+  ]
+ },
+ "groups": [
+  {
+   "id": "concrete",
+   "name": "Concrete strength and stiffness|مقاومة وصلابة الخرسانة",
+   "icon": "cube",
+   "params": [
+    {
+     "id": "fc",
+     "sym": "f'c",
+     "name": "Specified compressive strength (cylinder)|مقاومة الضغط المحددة (أسطوانة)",
+     "unit": "MPa",
+     "d": "M L-1 T-2",
+     "note": "ACI terminology: the strength the structure is designed for, tested on 150×300 mm cylinders.|مصطلح ACI: المقاومة المصمم عليها، تُختبر على أسطوانات 150×300 مم."
+    },
+    {
+     "id": "fcu",
+     "sym": "f_cu",
+     "name": "Characteristic cube strength|مقاومة المكعب المميزة",
+     "unit": "MPa",
+     "d": "M L-1 T-2",
+     "note": "BS 8110 and Egyptian Code terminology: 150 mm cube characteristic strength.|مصطلح BS 8110 والكود المصري: مقاومة مكعب 150 مم المميزة."
+    },
+    {
+     "id": "fck",
+     "sym": "f_ck",
+     "name": "Characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "unit": "MPa",
+     "d": "M L-1 T-2",
+     "note": "EN 1992 / EN 206 characteristic value, 5% fractile.|القيمة المميزة في يوروكود 2 وEN 206 عند مئين 5%."
+    },
+    {
+     "id": "fck_cube",
+     "sym": "f_ck,cube",
+     "name": "Characteristic cube strength (EN 206)|مقاومة المكعب المميزة (EN 206)",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fcm",
+     "sym": "f_cm",
+     "name": "Mean compressive strength|متوسط مقاومة الضغط",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fcd",
+     "sym": "f_cd",
+     "name": "Design compressive strength|مقاومة الضغط التصميمية",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fctm",
+     "sym": "f_ctm",
+     "name": "Mean axial tensile strength|متوسط مقاومة الشد المحوري",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fctk005",
+     "sym": "f_ctk,0.05",
+     "name": "5% fractile tensile strength|مقاومة الشد عند مئين 5%",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fctk095",
+     "sym": "f_ctk,0.95",
+     "name": "95% fractile tensile strength|مقاومة الشد عند مئين 95%",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fr",
+     "sym": "f_r",
+     "name": "Modulus of rupture|معامل الكسر",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "Ecm",
+     "sym": "E_cm",
+     "name": "Secant modulus of elasticity|معامل المرونة القاطعي",
+     "unit": "GPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "Ec",
+     "sym": "E_c",
+     "name": "Modulus of elasticity (ACI)|معامل المرونة (ACI)",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    }
+   ]
+  },
+  {
+   "id": "steel",
+   "name": "Reinforcing and structural steel|حديد التسليح والصلب الإنشائي",
+   "icon": "rebar",
+   "params": [
+    {
+     "id": "fy",
+     "sym": "f_y",
+     "name": "Yield strength|إجهاد الخضوع",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fu",
+     "sym": "f_u",
+     "name": "Ultimate tensile strength|مقاومة الشد القصوى",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "Es",
+     "sym": "E_s",
+     "name": "Modulus of elasticity|معامل المرونة",
+     "unit": "GPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "fyd",
+     "sym": "f_yd",
+     "name": "Design yield strength|إجهاد الخضوع التصميمي",
+     "unit": "MPa",
+     "d": "M L-1 T-2"
+    }
+   ]
+  },
+  {
+   "id": "soil",
+   "name": "Soil parameters|بارامترات التربة",
+   "icon": "layers",
+   "params": [
+    {
+     "id": "gamma",
+     "sym": "γ",
+     "name": "Bulk unit weight|الوزن الحجمي الكلي",
+     "unit": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    {
+     "id": "gamma_d",
+     "sym": "γ_d",
+     "name": "Dry unit weight|الوزن الحجمي الجاف",
+     "unit": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    {
+     "id": "gamma_sat",
+     "sym": "γ_sat",
+     "name": "Saturated unit weight|الوزن الحجمي المشبع",
+     "unit": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    {
+     "id": "gamma_sub",
+     "sym": "γ'",
+     "name": "Submerged unit weight|الوزن الحجمي المغمور",
+     "unit": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    {
+     "id": "w",
+     "sym": "w",
+     "name": "Water content|محتوى الماء",
+     "unit": "",
+     "d": "",
+     "note": "Enter as a decimal: 0.15 = 15%.|أدخله ككسر عشري: 0.15 = 15%."
+    },
+    {
+     "id": "e",
+     "sym": "e",
+     "name": "Void ratio|نسبة الفراغات",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "n",
+     "sym": "n",
+     "name": "Porosity|المسامية",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "Gs",
+     "sym": "G_s",
+     "name": "Specific gravity of solids|الوزن النوعي للحبيبات",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "S",
+     "sym": "S",
+     "name": "Degree of saturation|درجة التشبع",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "cu",
+     "sym": "c_u",
+     "name": "Undrained shear strength|مقاومة القص غير المصرفة",
+     "unit": "kPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "qu",
+     "sym": "q_u",
+     "name": "Unconfined compressive strength|مقاومة الضغط غير المحصور",
+     "unit": "kPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "PI",
+     "sym": "PI",
+     "name": "Plasticity index|مؤشر اللدونة",
+     "unit": "",
+     "d": "",
+     "note": "Percentage number (23, not 0.23).|رقم مئوي (23 وليس 0.23)."
+    },
+    {
+     "id": "Cc",
+     "sym": "C_c",
+     "name": "Compression index|مؤشر الانضغاط",
+     "unit": "",
+     "d": ""
+    }
+   ]
+  },
+  {
+   "id": "hydraulic",
+   "name": "Hydraulic parameters|البارامترات الهيدروليكية",
+   "icon": "wave",
+   "params": [
+    {
+     "id": "Re",
+     "sym": "Re",
+     "name": "Reynolds number|رقم رينولدز",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "Fr",
+     "sym": "Fr",
+     "name": "Froude number|رقم فرود",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "Rh",
+     "sym": "R_h",
+     "name": "Hydraulic radius|نصف القطر الهيدروليكي",
+     "unit": "m",
+     "d": "L"
+    },
+    {
+     "id": "f",
+     "sym": "f",
+     "name": "Darcy friction factor|معامل احتكاك دارسي",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "n_manning",
+     "sym": "n",
+     "name": "Manning roughness coefficient|معامل خشونة مانينج",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "nu",
+     "sym": "ν",
+     "name": "Kinematic viscosity of water|اللزوجة الحركية للماء",
+     "unit": "m^2/s",
+     "d": "L2 T-1"
+    }
+   ]
+  },
+  {
+   "id": "structural",
+   "name": "Structural section and elastic parameters|بارامترات المقاطع والمرونة",
+   "icon": "frame",
+   "params": [
+    {
+     "id": "E",
+     "sym": "E",
+     "name": "Modulus of elasticity|معامل المرونة",
+     "unit": "GPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "G",
+     "sym": "G",
+     "name": "Shear modulus|معامل القص",
+     "unit": "GPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "K",
+     "sym": "K",
+     "name": "Bulk modulus|معامل الحجم",
+     "unit": "GPa",
+     "d": "M L-1 T-2"
+    },
+    {
+     "id": "nu_s",
+     "sym": "ν",
+     "name": "Poisson's ratio|معامل بواسون",
+     "unit": "",
+     "d": ""
+    },
+    {
+     "id": "EI",
+     "sym": "EI",
+     "name": "Flexural rigidity|الجساءة الانحناءية",
+     "unit": "kN·m^2",
+     "d": "M L3 T-2"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "id": "conc.fcu_to_fc",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fcu",
+   "to": "fc",
+   "formula": "fc = 0.8 * fcu",
+   "kind": "empirical",
+   "label": "Cube to cylinder strength, 0.8 factor|من مقاومة المكعب إلى الأسطوانة بمعامل 0.8",
+   "code": "BS 8110 / ECP 203 practice",
+   "conditions": {
+    "en": [
+     "Standard 150 mm cubes and 150×300 mm cylinders",
+     "Normal-strength concrete (roughly 20–50 MPa)",
+     "Normal curing and testing age of 28 days"
+    ],
+    "ar": [
+     "مكعبات 150 مم وأسطوانات 150×300 مم قياسية",
+     "خرسانة عادية المقاومة (نحو 20–50 ميجاباسكال)",
+     "معالجة عادية وعمر اختبار 28 يوم"
+    ]
+   },
+   "uncertainty": {
+    "en": "The ratio varies with aggregate, mix and testing; ±10% is realistic. It is not a unit conversion.",
+    "ar": "النسبة تتغير حسب الركام والخلطة والاختبار؛ ±10% تقدير واقعي. وهي ليست تحويل وحدات."
+   },
+   "refs": [
+    "BS 8110-1, Structural use of concrete (cube-based design).",
+    "Egyptian Code ECP 203, Design and Construction of Reinforced Concrete Structures."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 24
+   }
+  },
+  {
+   "id": "conc.fc_to_fcu",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fc",
+   "to": "fcu",
+   "formula": "fcu = fcu_factor * fc",
+   "consts": {
+    "fcu_factor": 1.25
+   },
+   "kind": "empirical",
+   "label": "Cylinder to cube strength, factor 1.25|من مقاومة الأسطوانة إلى المكعب بمعامل 1.25",
+   "code": "BS 8110 / ECP 203 practice",
+   "conditions": {
+    "en": [
+     "Same conditions as the 0.8 cube-to-cylinder relation",
+     "Use a project-specific correlation where one exists"
+    ],
+    "ar": [
+     "نفس شروط علاقة 0.8",
+     "استخدم علاقة المشروع إن وُجدت"
+    ]
+   },
+   "uncertainty": {
+    "en": "Inverse of the 0.8 approximation; the real ratio is not constant.",
+    "ar": "مقلوب تقريب 0.8؛ والنسبة الحقيقية ليست ثابتة."
+   },
+   "refs": [
+    "BS 8110-1; ECP 203."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 37.5
+   }
+  },
+  {
+   "id": "conc.en206_class",
+   "group": "concrete",
+   "type": "lookup",
+   "from": "fck_cube",
+   "to": "fck",
+   "kind": "code_dependent",
+   "label": "EN 206 strength class table (cube to cylinder)|جدول درجات EN 206 (مكعب إلى أسطوانة)",
+   "code": "EN 206-1",
+   "conditions": {
+    "en": [
+     "Applies to the standard strength classes only",
+     "Values are the class definitions, not a continuous correlation"
+    ],
+    "ar": [
+     "تنطبق على درجات المقاومة القياسية فقط",
+     "القيم هي تعريفات الدرجات وليست علاقة مستمرة"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact for the listed classes; between classes there is no defined relationship.",
+    "ar": "دقيقة للدرجات المذكورة؛ وبين الدرجات لا توجد علاقة محددة."
+   },
+   "refs": [
+    "EN 206-1, Concrete — Specification, performance, production and conformity, Table 7."
+   ],
+   "table": [
+    [
+     20,
+     15
+    ],
+    [
+     25,
+     20
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     37,
+     30
+    ],
+    [
+     45,
+     35
+    ],
+    [
+     50,
+     40
+    ],
+    [
+     55,
+     45
+    ],
+    [
+     60,
+     50
+    ],
+    [
+     67,
+     55
+    ],
+    [
+     75,
+     60
+    ]
+   ],
+   "ex": {
+    "in": 37,
+    "out": 30
+   }
+  },
+  {
+   "id": "conc.fck_to_fcm",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fck",
+   "to": "fcm",
+   "formula": "fcm = fck + 8",
+   "kind": "code_dependent",
+   "label": "Characteristic to mean strength (EN 1992-1-1)|من المميزة إلى المتوسطة (يوروكود 2)",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "Strength classes up to C50/60",
+     "Margin of 8 MPa reflecting normal production control"
+    ],
+    "ar": [
+     "درجات حتى C50/60",
+     "هامش 8 ميجاباسكال يعكس ضبط إنتاج عادي"
+    ]
+   },
+   "uncertainty": {
+    "en": "A code simplification; the real margin depends on the producer's standard deviation.",
+    "ar": "تبسيط من الكود؛ والهامش الحقيقي يعتمد على الانحراف المعياري للمنتج."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 38
+   }
+  },
+  {
+   "id": "conc.fck_to_fcd",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fck",
+   "to": "fcd",
+   "formula": "fcd = 0.85 * fck / 1.5",
+   "kind": "code_dependent",
+   "label": "Characteristic to design strength (EN 1992-1-1)|من المميزة إلى التصميمية (يوروكود 2)",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "αcc = 0.85 (recommended value for sustained compression)",
+     "γc = 1.5 (persistent and transient design situation)",
+     "National annex values may differ"
+    ],
+    "ar": [
+     "αcc = 0.85 (القيمة الموصى بها للضغط المستمر)",
+     "γc = 1.5 (حالة تصميم دائمة وعابرة)",
+     "قد تختلف قيم الملحق الوطني"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact given the code's partial factors; check the national annex.",
+    "ar": "دقيقة بمعاملات الكود؛ راجع الملحق الوطني."
+   },
+   "refs": [
+    "EN 1992-1-1, §3.1.6."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 17
+   }
+  },
+  {
+   "id": "conc.fck_to_fctm",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fck",
+   "to": "fctm",
+   "formula": "fctm = 0.3 * fck^(2 / 3)",
+   "kind": "code_dependent",
+   "label": "Mean tensile strength (EN 1992-1-1, fck ≤ 50 MPa)|متوسط مقاومة الشد (يوروكود 2، fck ≤ 50)",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "fck ≤ 50 MPa",
+     "Above C50/60 use fctm = 2.12 ln(1 + fcm/10)"
+    ],
+    "ar": [
+     "fck ≤ 50 ميجاباسكال",
+     "فوق C50/60 استخدم fctm = 2.12 ln(1 + fcm/10)"
+    ]
+   },
+   "uncertainty": {
+    "en": "A fitted relationship; scatter of roughly ±30% on individual tests.",
+    "ar": "علاقة ملاءمة؛ التشتت نحو ±30% في الاختبارات الفردية."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 2.896
+   }
+  },
+  {
+   "id": "conc.fcm_to_Ecm",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fcm",
+   "to": "Ecm",
+   "formula": "Ecm = 22 * ((fcm / 10)^0.3)",
+   "kind": "code_dependent",
+   "label": "Secant modulus from mean strength (EN 1992-1-1)|معامل المرونة القاطعي من المتوسط (يوروكود 2)",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "Quartzite aggregates; other aggregates differ by up to ±30%",
+     "28-day strength",
+     "Result in GPa"
+    ],
+    "ar": [
+     "ركام كوارتزيتي؛ الركام الآخر يختلف حتى ±30%",
+     "مقاومة 28 يوم",
+     "النتيجة بالجيجاباسكال"
+    ]
+   },
+   "uncertainty": {
+    "en": "Empirical fit to test data.",
+    "ar": "ملاءمة تجريبية لبيانات اختبار."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1."
+   ],
+   "ex": {
+    "in": 38,
+    "out": 32.83
+   }
+  },
+  {
+   "id": "conc.fc_to_Ec_aci",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fc",
+   "to": "Ec",
+   "formula": "Ec = 4700 * sqrt(fc)",
+   "kind": "code_dependent",
+   "label": "Modulus of elasticity (ACI 318)|معامل المرونة (ACI 318)",
+   "code": "ACI 318",
+   "conditions": {
+    "en": [
+     "Normal-weight concrete",
+     "f'c in MPa",
+     "Result in MPa"
+    ],
+    "ar": [
+     "خرسانة عادية الوزن",
+     "f'c بالميجاباسكال",
+     "النتيجة بالميجاباسكال"
+    ]
+   },
+   "uncertainty": {
+    "en": "Code equation fitted to test data; individual mixes vary.",
+    "ar": "معادلة كود ملائمة لبيانات اختبار؛ الخلطات الفردية تختلف."
+   },
+   "refs": [
+    "ACI 318, modulus of elasticity provisions."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 25742.96
+   }
+  },
+  {
+   "id": "conc.fc_to_fr",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fc",
+   "to": "fr",
+   "formula": "fr = 0.62 * sqrt(fc)",
+   "kind": "code_dependent",
+   "label": "Modulus of rupture (ACI 318)|معامل الكسر (ACI 318)",
+   "code": "ACI 318",
+   "conditions": {
+    "en": [
+     "Normal-weight concrete (λ = 1.0)",
+     "Flexural tension"
+    ],
+    "ar": [
+     "خرسانة عادية الوزن (λ = 1.0)",
+     "شد انحناء"
+    ]
+   },
+   "uncertainty": {
+    "en": "Code equation; scatter is significant.",
+    "ar": "معادلة كود؛ التشتت كبير."
+   },
+   "refs": [
+    "ACI 318, modulus of rupture."
+   ],
+   "ex": {
+    "in": 30,
+    "out": 3.396
+   }
+  },
+  {
+   "id": "conc.fctm_to_fctk",
+   "group": "concrete",
+   "type": "formula",
+   "from": "fctm",
+   "to": "fctk005",
+   "formula": "fctk005 = 0.7 * fctm",
+   "kind": "code_dependent",
+   "label": "5% fractile tensile strength (EN 1992-1-1)|مقاومة الشد عند مئين 5%",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "fctk,0.05 = 0.7 fctm and fctk,0.95 = 1.3 fctm"
+    ],
+    "ar": [
+     "fctk,0.05 = 0.7 fctm و fctk,0.95 = 1.3 fctm"
+    ]
+   },
+   "uncertainty": {
+    "en": "Code-defined fractile factors.",
+    "ar": "معاملات مئينات محددة بالكود."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1."
+   ],
+   "ex": {
+    "in": 2.9,
+    "out": 2.03
+   }
+  },
+  {
+   "id": "steel.fy_to_fyd",
+   "group": "steel",
+   "type": "formula",
+   "from": "fy",
+   "to": "fyd",
+   "formula": "fyd = fy / 1.15",
+   "kind": "code_dependent",
+   "label": "Design yield strength (EN 1992-1-1)|إجهاد الخضوع التصميمي (يوروكود 2)",
+   "code": "EN 1992-1-1",
+   "conditions": {
+    "en": [
+     "γs = 1.15 for persistent and transient situations",
+     "Reinforcement steel"
+    ],
+    "ar": [
+     "γs = 1.15 للحالات الدائمة والعابرة",
+     "حديد التسليح"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact given the code's partial factor.",
+    "ar": "دقيق بمعامل الأمان في الكود."
+   },
+   "refs": [
+    "EN 1992-1-1, §3.2."
+   ],
+   "ex": {
+    "in": 500,
+    "out": 434.78
+   }
+  },
+  {
+   "id": "steel.fy_to_fu_none",
+   "group": "steel",
+   "type": "none",
+   "from": "fy",
+   "to": "fu",
+   "kind": "none",
+   "label": "fy to fu: no general relationship|من fy إلى fu: لا توجد علاقة عامة",
+   "code": "Product standard",
+   "conditions": {
+    "en": [
+     "fu is set by the product standard for each grade, not derived from fy"
+    ],
+    "ar": [
+     "fu تحددها مواصفة المنتج لكل درجة ولا تُشتق من fy"
+    ]
+   },
+   "uncertainty": {
+    "en": "B500B: fy = 500 MPa, fu ≥ 550 MPa (EN 10080). A615 Gr 60: fy = 420 MPa, fu = 620 MPa (ASTM A615). Use the grade, not a ratio.",
+    "ar": "B500B: fy = 500 وفu ≥ 550 ميجاباسكال (EN 10080). A615 Gr 60: fy = 420 وfu = 620 (ASTM A615). استخدم الدرجة لا نسبة."
+   },
+   "refs": [
+    "EN 10080; ASTM A615."
+   ]
+  },
+  {
+   "id": "soil.gamma_to_gammad",
+   "group": "soil",
+   "type": "formula",
+   "from": "gamma",
+   "to": "gamma_d",
+   "formula": "gamma_d = gamma / (1 + w)",
+   "kind": "exact",
+   "label": "Bulk to dry unit weight|من الوزن الحجمي الكلي إلى الجاف",
+   "code": "Phase relationships",
+   "consts": {
+    "w": 0.1
+   },
+   "inputs": [
+    {
+     "id": "w",
+     "label": "Water content (decimal)|محتوى الماء (كسر عشري)",
+     "default": 0.1
+    }
+   ],
+   "conditions": {
+    "en": [
+     "Water content as a decimal (0.10 = 10%)"
+    ],
+    "ar": [
+     "محتوى الماء ككسر عشري (0.10 = 10%)"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact definition.",
+    "ar": "تعريف دقيق."
+   },
+   "refs": [
+    "Soil phase relationships."
+   ],
+   "ex": {
+    "in": 19,
+    "out": 17.27
+   }
+  },
+  {
+   "id": "soil.gamma_to_voidratio",
+   "group": "soil",
+   "type": "formula",
+   "from": "gamma",
+   "to": "e",
+   "formula": "e = Gs * 9.81 * (1 + w) / gamma - 1",
+   "kind": "exact",
+   "label": "Bulk unit weight to void ratio|من الوزن الحجمي إلى نسبة الفراغات",
+   "code": "Phase relationships",
+   "consts": {
+    "Gs": 2.65,
+    "w": 0.1
+   },
+   "inputs": [
+    {
+     "id": "Gs",
+     "label": "Specific gravity of solids|الوزن النوعي للحبيبات",
+     "default": 2.65
+    },
+    {
+     "id": "w",
+     "label": "Water content (decimal)|محتوى الماء (كسر عشري)",
+     "default": 0.1
+    }
+   ],
+   "conditions": {
+    "en": [
+     "γw taken as 9.81 kN/m³",
+     "Water content as a decimal"
+    ],
+    "ar": [
+     "γw = 9.81 كيلونيوتن/م³",
+     "محتوى الماء ككسر عشري"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact given Gs and w.",
+    "ar": "دقيق بمعرفة Gs وw."
+   },
+   "refs": [
+    "γ = Gs γw (1+w)/(1+e)."
+   ],
+   "ex": {
+    "in": 19,
+    "out": 0.5051
+   }
+  },
+  {
+   "id": "soil.e_to_n",
+   "group": "soil",
+   "type": "formula",
+   "from": "e",
+   "to": "n",
+   "formula": "n = e / (1 + e)",
+   "kind": "exact",
+   "label": "Void ratio to porosity|من نسبة الفراغات إلى المسامية",
+   "code": "Phase relationships",
+   "conditions": {
+    "en": [
+     "Definition"
+    ],
+    "ar": [
+     "تعريف"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact.",
+    "ar": "دقيق."
+   },
+   "refs": [
+    "n = e/(1+e)."
+   ],
+   "ex": {
+    "in": 0.6,
+    "out": 0.375
+   }
+  },
+  {
+   "id": "soil.n_to_e",
+   "group": "soil",
+   "type": "formula",
+   "from": "n",
+   "to": "e",
+   "formula": "e = n / (1 - n)",
+   "kind": "exact",
+   "label": "Porosity to void ratio|من المسامية إلى نسبة الفراغات",
+   "code": "Phase relationships",
+   "conditions": {
+    "en": [
+     "n as a decimal fraction"
+    ],
+    "ar": [
+     "n ككسر عشري"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact.",
+    "ar": "دقيق."
+   },
+   "refs": [
+    "e = n/(1−n)."
+   ],
+   "ex": {
+    "in": 0.375,
+    "out": 0.6
+   }
+  },
+  {
+   "id": "soil.gammasat_to_gammasub",
+   "group": "soil",
+   "type": "formula",
+   "from": "gamma_sat",
+   "to": "gamma_sub",
+   "formula": "gamma_sub = gamma_sat - 9.81",
+   "kind": "exact",
+   "label": "Saturated to submerged unit weight|من المشبع إلى المغمور",
+   "code": "Phase relationships",
+   "conditions": {
+    "en": [
+     "γw = 9.81 kN/m³",
+     "Below the water table"
+    ],
+    "ar": [
+     "γw = 9.81 كيلونيوتن/م³",
+     "أسفل منسوب المياه"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact with buoyancy.",
+    "ar": "دقيق مع قوة الطفو."
+   },
+   "refs": [
+    "γ' = γsat − γw."
+   ],
+   "ex": {
+    "in": 20,
+    "out": 10.19
+   }
+  },
+  {
+   "id": "soil.cu_to_qu",
+   "group": "soil",
+   "type": "formula",
+   "from": "cu",
+   "to": "qu",
+   "formula": "qu = 2 * cu",
+   "kind": "exact",
+   "label": "Undrained shear strength to unconfined strength|من مقاومة القص إلى الضغط غير المحصور",
+   "code": "Total stress, φu = 0",
+   "conditions": {
+    "en": [
+     "Saturated clay, φu = 0"
+    ],
+    "ar": [
+     "طين مشبع وφu = 0"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact within the φ = 0 idealisation.",
+    "ar": "دقيق داخل فرضية φ = 0."
+   },
+   "refs": [
+    "qu = 2cu."
+   ],
+   "ex": {
+    "in": 50,
+    "out": 100
+   }
+  },
+  {
+   "id": "struct.E_to_G",
+   "group": "structural",
+   "type": "formula",
+   "from": "E",
+   "to": "G",
+   "formula": "G = E / (2 * (1 + nu_s))",
+   "kind": "exact",
+   "label": "Shear modulus from elastic modulus|معامل القص من معامل المرونة",
+   "code": "Isotropic elasticity",
+   "consts": {
+    "nu_s": 0.3
+   },
+   "inputs": [
+    {
+     "id": "nu_s",
+     "label": "Poisson's ratio|معامل بواسون",
+     "default": 0.3
+    }
+   ],
+   "conditions": {
+    "en": [
+     "Isotropic, homogeneous, linear elastic material"
+    ],
+    "ar": [
+     "مادة متماثلة الخواص ومتجانسة ومرنة خطياً"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact within isotropic elasticity.",
+    "ar": "دقيق داخل المرونة المتماثلة."
+   },
+   "refs": [
+    "G = E/[2(1+ν)]."
+   ],
+   "ex": {
+    "in": 200,
+    "out": 76.92
+   }
+  },
+  {
+   "id": "struct.E_to_K",
+   "group": "structural",
+   "type": "formula",
+   "from": "E",
+   "to": "K",
+   "formula": "K = E / (3 * (1 - 2 * nu_s))",
+   "kind": "exact",
+   "label": "Bulk modulus from elastic modulus|معامل الحجم من معامل المرونة",
+   "code": "Isotropic elasticity",
+   "consts": {
+    "nu_s": 0.3
+   },
+   "inputs": [
+    {
+     "id": "nu_s",
+     "label": "Poisson's ratio|معامل بواسون",
+     "default": 0.3
+    }
+   ],
+   "conditions": {
+    "en": [
+     "Isotropic linear elastic material",
+     "ν < 0.5"
+    ],
+    "ar": [
+     "مادة مرنة خطية متماثلة الخواص",
+     "ν < 0.5"
+    ]
+   },
+   "uncertainty": {
+    "en": "Exact; becomes singular as ν approaches 0.5.",
+    "ar": "دقيق؛ يصبح مفرداً عند اقتراب ν من 0.5."
+   },
+   "refs": [
+    "K = E/[3(1−2ν)]."
+   ],
+   "ex": {
+    "in": 200,
+    "out": 166.67
+   }
+  }
+ ]
+}

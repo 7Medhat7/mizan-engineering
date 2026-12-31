@@ -1,0 +1,429 @@
+/* ============================================================================
+ * Universal unit engine — dimensional analysis, not per-pair factors.
+ * Every unit is expressed as (dimension vector, factor to SI base, offset).
+ * Compound expressions ("kN/m²", "kg·m/s²") are parsed into the same form,
+ * so any two compatible expressions convert against each other.
+ * ==========================================================================*/
+(function (root) {
+  'use strict';
+
+  var DIM_ORDER = ['L', 'M', 'T', 'I', 'Th', 'N', 'J', 'D'];
+
+  /* ---------- dimension vectors ---------- */
+  function parseDim(str) {
+    var d = {};
+    if (!str) return d;
+    String(str).trim().split(/\s+/).forEach(function (tok) {
+      if (!tok) return;
+      var m = /^([A-Za-z]+)(-?\d+(?:\.\d+)?)?$/.exec(tok);
+      if (!m) throw new Error('Bad dimension token: ' + tok);
+      d[m[1]] = (d[m[1]] || 0) + (m[2] === undefined ? 1 : parseFloat(m[2]));
+    });
+    return d;
+  }
+  function dimAdd(a, b, sign) {
+    var out = {}, k;
+    for (k in a) out[k] = a[k];
+    for (k in b) out[k] = (out[k] || 0) + sign * b[k];
+    for (k in out) if (Math.abs(out[k]) < 1e-12) delete out[k];
+    return out;
+  }
+  function dimScale(a, n) {
+    var out = {};
+    for (var k in a) if (Math.abs(a[k] * n) > 1e-12) out[k] = a[k] * n;
+    return out;
+  }
+  function dimKey(d) {
+    return DIM_ORDER.filter(function (k) { return d[k]; })
+      .map(function (k) { return k + '^' + d[k]; }).join(' ');
+  }
+  function dimIsEmpty(d) { return Object.keys(d).length === 0; }
+
+  /* Human-readable dimension, for error messages and the UI. */
+  var DIM_LABEL = {
+    'L^1': 'length', 'L^2': 'area', 'L^3': 'volume',
+    'M^1': 'mass', 'T^1': 'time', 'I^1': 'current', 'Th^1': 'temperature',
+    'N^1': 'amount of substance', 'J^1': 'luminous intensity', 'D^1': 'data',
+    'L^1 T^-1': 'velocity', 'L^1 T^-2': 'acceleration',
+    'L^1 M^1 T^-2': 'force', 'L^-1 M^1 T^-2': 'pressure / stress',
+    'L^2 M^1 T^-2': 'moment / energy / torque', 'L^2 M^1 T^-3': 'power',
+    'L^-3 M^1': 'density', 'L^-2 M^1 T^-2': 'unit weight',
+    'L^3 T^-1': 'volumetric flow', 'T^-1': 'frequency',
+    'L^2 M^1 T^-3 I^-1': 'voltage', 'L^2 M^1 T^-3 I^-2': 'electrical resistance',
+    'I^1 T^1': 'electric charge', 'L^-2 M^-1 T^4 I^2': 'capacitance',
+    'L^2 M^1 T^-2 I^-2': 'inductance', 'L^-1 M^1 T^-1': 'dynamic viscosity',
+    'L^2 T^-1': 'kinematic viscosity', 'L^1 M^1 T^-3 Th^-1': 'thermal conductivity',
+    'M^1 T^-3 Th^-1': 'heat transfer coefficient', 'L^2 T^-2 Th^-1': 'specific heat capacity',
+    'Th^-1': 'thermal expansion coefficient', 'M^1 T^-2': 'line load',
+    'M^1 L^-1': 'mass per unit length', 'M^1 T^-3 Th^-4': 'Stefan–Boltzmann',
+    'L^2 M^1 T^-2 Th^-1 N^-1': 'molar gas constant', 'M^1 T^-2': 'stiffness',
+    'L^2 M^1 T^-3 I^-1': 'voltage', 'L^-1 M^1': 'mass per unit area'
+  };
+  function dimLabel(d) {
+    if (dimIsEmpty(d)) return 'dimensionless';
+    var k = dimKey(d);
+    return DIM_LABEL[k] || k.replace(/\^/g, '^');
+  }
+
+  /* ---------- registry ---------- */
+  function Registry(data) {
+    this.categories = [];
+    this.byId = {};
+    this.symbols = [];          // longest-first symbol list for tokenising
+    this.custom = {};
+    if (data) this.load(data);
+  }
+
+  Registry.prototype.load = function (data) {
+    var self = this;
+    (data.categories || []).forEach(function (cat) {
+      var c = {
+        id: cat.id,
+        name: cat.name,
+        dim: parseDim(cat.dim),
+        base: cat.base,
+        units: []
+      };
+      cat.units.forEach(function (u) {
+        var unit = {
+          id: u[0], symbol: u[1],
+          name: { en: u[2], ar: u[3] },
+          factor: u[4],
+          exact: !!u[5],
+          offset: u.length > 6 ? u[6] : null,
+          dim: c.dim,
+          dimKey: dimKey(c.dim),
+          category: cat.id
+        };
+        if (self.byId[unit.id]) throw new Error('Duplicate unit id: ' + unit.id);
+        self.byId[unit.id] = unit;
+        c.units.push(unit);
+      });
+      self.categories.push(c);
+    });
+    this.rebuildSymbols();
+    return this;
+  };
+
+  var OPCHARS = /[\/\*\u00b7\u22c5\u00d7^()\s]/;
+  Registry.prototype.rebuildSymbols = function () {
+    var list = [], seen = {}, composite = {};
+    var push = function (s, unit) {
+      if (!s || seen[s]) return;
+      seen[s] = true;
+      if (OPCHARS.test(s)) {
+        // A unit whose own symbol contains operators ("kN·m", "m/s²") can only
+        // be recognised when it is the entire expression; otherwise "kg*m/s^2"
+        // would be swallowed by the velocity unit "m/s".
+        composite[normaliseExpr(s)] = unit;
+        return;
+      }
+      list.push({ s: s, unit: unit });
+    };
+    for (var id in this.byId) {
+      var u = this.byId[id];
+      push(u.symbol, u);
+      push(u.id, u);
+    }
+    list.sort(function (a, b) { return b.s.length - a.s.length; });
+    this.symbols = list;
+    this.compositeSymbols = composite;
+  };
+
+  Registry.prototype.addCustomUnit = function (def) {
+    // def: {id, symbol, name, factor, dim, category}
+    var unit = {
+      id: def.id, symbol: def.symbol || def.id,
+      name: { en: def.name || def.id, ar: def.name || def.id },
+      factor: def.factor, exact: !!def.exact, offset: null,
+      dim: parseDim(def.dim), dimKey: dimKey(parseDim(def.dim)),
+      category: def.category || 'custom', custom: true
+    };
+    if (this.byId[unit.id]) throw new Error('Unit id already exists: ' + unit.id);
+    this.byId[unit.id] = unit;
+    this.custom[unit.id] = unit;
+    var cat = this.categories.filter(function (c) { return c.id === unit.category; })[0];
+    if (!cat) {
+      cat = { id: 'custom', name: { en: 'Custom units', ar: 'وحدات مخصصة' }, dim: unit.dim, base: null, units: [] };
+      this.categories.push(cat);
+    }
+    cat.units.push(unit);
+    this.rebuildSymbols();
+    return unit;
+  };
+
+  Registry.prototype.get = function (id) {
+    return this.byId[id] || null;
+  };
+  Registry.prototype.unitBySymbol = function (sym) {
+    for (var i = 0; i < this.symbols.length; i++) if (this.symbols[i].s === sym) return this.symbols[i].unit;
+    return null;
+  };
+
+  /* ---------- compound expression parsing ---------- */
+  var SUP = { '²': '^2', '³': '^3', '⁻': '-', '¹': '^1', '⁰': '^0', '⁴': '^4', '⁵': '^5' };
+
+  function normaliseExpr(str) {
+    return String(str)
+      .replace(/[²³¹⁰⁴⁵⁶⁷⁸⁹]/g, function (c) { return SUP[c] || c; })
+      .replace(/[⋅·×*]/g, '*')
+      .replace(/÷/g, '/')
+      .replace(/\s+/g, '')
+      .replace(/\^⁻/g, '^-')
+      .replace(/\^−/g, '^-')
+      .replace(/−/g, '-');
+  }
+
+  /* Tokeniser: greedily matches the longest known unit symbol, so "kN/m²"
+     splits as kN / m ^2 and "kgf/cm²" as kgf / cm ^2. */
+  Registry.prototype.tokenise = function (expr) {
+    var s = normaliseExpr(expr), i = 0, out = [];
+    var whole = this.compositeSymbols && this.compositeSymbols[s];
+    if (whole) return [{ t: 'unit', unit: whole, raw: expr }];
+    var symbols = this.symbols;
+    outer:
+    while (i < s.length) {
+      var ch = s[i];
+      if (/[0-9.]/.test(ch)) {
+        var num = '';
+        while (i < s.length && /[0-9.eE+-]/.test(s[i])) {
+          // stop at + or - unless it follows an exponent marker
+          if ((s[i] === '+' || s[i] === '-') && !/[eE]/.test(s[i - 1])) break;
+          num += s[i]; i++;
+        }
+        out.push({ t: 'num', v: parseFloat(num) });
+        continue;
+      }
+      if (ch === '(' || ch === ')' || ch === '*' || ch === '/' || ch === '^') {
+        out.push({ t: ch }); i++; continue;
+      }
+      for (var k = 0; k < symbols.length; k++) {
+        var sym = symbols[k].s;
+        if (s.substr(i, sym.length) === sym) {
+          out.push({ t: 'unit', unit: symbols[k].unit, raw: sym });
+          i += sym.length;
+          continue outer;
+        }
+      }
+      throw new Error('Unknown unit "' + s.slice(i, i + 12) + '" in expression "' + expr + '"');
+    }
+    return out;
+  };
+
+  /* Recursive-descent evaluation of a unit expression.
+     Returns {dim, factor, offset|null, single:unit|null, tokens}. */
+  Registry.prototype.parseExpr = function (expr) {
+    var tokens = this.tokenise(expr);
+    if (!tokens.length) throw new Error('Empty unit expression');
+    var pos = 0, self = this;
+
+    function peek() { return tokens[pos]; }
+    function eat(t) { if (tokens[pos] && tokens[pos].t === t) { pos++; return true; } return false; }
+
+    function atom() {
+      var tk = peek();
+      if (!tk) throw new Error('Unexpected end of unit expression');
+      if (tk.t === 'num') { pos++; return { dim: {}, factor: tk.v, offset: null, count: 0, single: null }; }
+      if (tk.t === 'unit') {
+        pos++;
+        return { dim: tk.unit.dim, factor: tk.unit.factor, offset: tk.unit.offset, count: 1, single: tk.unit };
+      }
+      if (tk.t === '(') {
+        pos++;
+        var inner = expr1();
+        if (!eat(')')) throw new Error('Missing ")" in unit expression');
+        inner.count += 2;
+        return inner;
+      }
+      throw new Error('Unexpected token in unit expression: ' + tk.t);
+    }
+
+    function power() {
+      var base = atom();
+      if (eat('^')) {
+        var tk = peek();
+        var sign = 1;
+        if (tk && tk.t === 'num' && tk.v === '-' ) { /* not produced by tokeniser */ }
+        var n = 1;
+        if (tk && tk.t === 'num') { n = tk.v; pos++; }
+        else throw new Error('Exponent must be a number');
+        base.dim = dimScale(base.dim, n);
+        base.factor = Math.pow(base.factor, n);
+        base.offset = null;
+        base.count += 1;
+        base.single = null;
+      }
+      return base;
+    }
+
+    function term() {
+      var left = power();
+      while (true) {
+        var tk = peek();
+        if (!tk) break;
+        if (tk.t === '*') {
+          pos++;
+          var right = power();
+          left = {
+            dim: dimAdd(left.dim, right.dim, 1),
+            factor: left.factor * right.factor,
+            offset: null, count: left.count + right.count, single: null
+          };
+        } else if (tk.t === '/') {
+          pos++;
+          var den = power();
+          left = {
+            dim: dimAdd(left.dim, den.dim, -1),
+            factor: left.factor / den.factor,
+            offset: null, count: left.count + den.count, single: null
+          };
+        } else break;
+      }
+      return left;
+    }
+    function expr1() { return term(); }
+
+    var res = expr1();
+    if (pos !== tokens.length) throw new Error('Could not parse unit expression "' + expr + '"');
+    res.expr = expr;
+    res.isSingle = res.count === 1 && !!res.single;
+    return res;
+  };
+
+  /* ---------- conversion ---------- */
+  function isAffine(a, b) {
+    return a.isSingle && b.isSingle && a.offset !== null && b.offset !== null &&
+      dimKey(a.dim) === 'Th^1';
+  }
+
+  Registry.prototype.convert = function (value, fromExpr, toExpr) {
+    var v = typeof value === 'number' ? value : parseFloat(String(value).replace(/,/g, ''));
+    if (!isFinite(v)) throw new Error('Value is not a number');
+    var a = this.parseExpr(fromExpr);
+    var b = this.parseExpr(toExpr);
+    if (dimKey(a.dim) !== dimKey(b.dim)) {
+      var err = new Error(
+        'Incompatible dimensions: ' + dimLabel(a.dim) + ' cannot be converted to ' + dimLabel(b.dim));
+      err.code = 'DIM_MISMATCH';
+      err.fromDim = dimKey(a.dim); err.toDim = dimKey(b.dim);
+      throw err;
+    }
+    var affine = isAffine(a, b);
+    var out;
+    if (affine) {
+      var si = v * a.factor + a.offset;
+      out = (si - b.offset) / b.factor;
+    } else {
+      out = v * a.factor / b.factor;
+    }
+    return {
+      value: out,
+      from: fromExpr, to: toExpr,
+      factor: a.factor / b.factor,
+      affine: affine,
+      dim: dimKey(a.dim),
+      dimLabel: dimLabel(a.dim),
+      exact: !!(a.isSingle && b.isSingle && a.single.exact && b.single.exact && !a.single.custom && !b.single.custom),
+      steps: this.explain(v, a, b, out, affine)
+    };
+  };
+
+  Registry.prototype.explain = function (v, a, b, out, affine) {
+    var steps = [];
+    if (affine) {
+      steps.push({
+        label: 'To SI base (K)',
+        text: v + ' × ' + fmt(a.factor, 10) + ' + ' + a.offset + ' = ' + fmt(v * a.factor + a.offset, 10) + ' K'
+      });
+      steps.push({
+        label: 'From SI base to ' + b.expr,
+        text: '(' + fmt(v * a.factor + a.offset, 10) + ' − ' + b.offset + ') / ' + fmt(b.factor, 10) + ' = ' + fmt(out, 10)
+      });
+    } else {
+      steps.push({
+        label: 'Scale to SI base',
+        text: v + ' × ' + fmt(a.factor, 12) + ' = ' + fmt(v * a.factor, 12) + '  [' + dimLabel(a.dim) + ' in SI base units]'
+      });
+      steps.push({
+        label: 'Scale to target unit',
+        text: fmt(v * a.factor, 12) + ' / ' + fmt(b.factor, 12) + ' = ' + fmt(out, 12)
+      });
+    }
+    steps.push({
+      label: 'Conversion factor',
+      text: '1 ' + a.expr + ' = ' + fmt(1 * a.factor / b.factor, 12) + ' ' + b.expr
+    });
+    return steps;
+  };
+
+  /* All units compatible with a given expression (same dimension), useful for
+     the "equivalent values" table and for the swap control. */
+  Registry.prototype.compatible = function (expr) {
+    var p = this.parseExpr(expr);
+    var key = dimKey(p.dim);
+    var out = [];
+    this.categories.forEach(function (c) {
+      if (dimKey(c.dim) === key) out = out.concat(c.units);
+    });
+    // also include any unit whose dimension matches but sits in another category
+    for (var id in this.byId) {
+      var u = this.byId[id];
+      if (u.dimKey === key && out.indexOf(u) === -1) out.push(u);
+    }
+    return out;
+  };
+
+  Registry.prototype.unitsOfCategory = function (catId) {
+    var c = this.categories.filter(function (x) { return x.id === catId; })[0];
+    return c ? c.units : [];
+  };
+  Registry.prototype.categoryOfDim = function (dimKeyStr) {
+    return this.categories.filter(function (c) { return dimKey(c.dim) === dimKeyStr; })[0] || null;
+  };
+
+  /* ---------- number formatting ---------- */
+  function fmt(n, sig) {
+    if (n === null || n === undefined || !isFinite(n)) return String(n);
+    sig = sig || 6;
+    if (n === 0) return '0';
+    var abs = Math.abs(n);
+    if (abs >= 1e12 || abs < 1e-9) {
+      return trimExp(n.toExponential(Math.max(0, sig - 1)));
+    }
+    var digits = Math.max(0, sig - Math.floor(Math.log10(abs)) - 1);
+    var s = n.toFixed(Math.min(20, digits));
+    if (s.indexOf('.') > -1) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s;
+  }
+  function trimExp(s) {
+    return s.replace(/\.?0+e/, 'e').replace(/e\+?(-?)0*(\d)/, 'e$1$2');
+  }
+  function fmtSci(n, sig) {
+    if (!isFinite(n) || n === 0) return String(n);
+    return trimExp(n.toExponential((sig || 6) - 1));
+  }
+
+  /* Parse a user-typed number, allowing 1e6, 1.5E-3, thousands separators,
+     and simple fractions like 1/3. */
+  function parseNumber(input) {
+    if (typeof input === 'number') return input;
+    var s = String(input).trim().replace(/\s/g, '').replace(/,/g, '');
+    if (!s) return NaN;
+    if (/^[-+]?\d+(\.\d+)?\/[-+]?\d+(\.\d+)?$/.test(s)) {
+      var p = s.split('/');
+      return parseFloat(p[0]) / parseFloat(p[1]);
+    }
+    return parseFloat(s);
+  }
+
+  var API = {
+    Registry: Registry,
+    parseDim: parseDim, dimAdd: dimAdd, dimScale: dimScale, dimKey: dimKey,
+    dimLabel: dimLabel, dimIsEmpty: dimIsEmpty,
+    fmt: fmt, fmtSci: fmtSci, parseNumber: parseNumber, normaliseExpr: normaliseExpr
+  };
+
+  root.EC = root.EC || {};
+  root.EC.units = API;
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,42 @@
+{
+  "_schema": {"version": 1, "note": "Discipline tree. The UI reads names from here; adding a discipline needs no code change, only new equations that reference its id."},
+  "disciplines": [
+    {"id": "civil", "name": "Civil engineering|الهندسة المدنية", "subs": [
+      {"id": "structural", "name": "Structural|إنشائي"},
+      {"id": "concrete", "name": "Concrete technology|تكنولوجيا الخرسانة"},
+      {"id": "geotech", "name": "Geotechnical|جيوتقني"},
+      {"id": "hydraulics", "name": "Hydraulics|هيدروليكا"},
+      {"id": "construction", "name": "Construction and quantities|تنفيذ وكميات"},
+      {"id": "steel", "name": "Steel structures|منشآت معدنية"},
+      {"id": "surveying", "name": "Surveying|مساحة"},
+      {"id": "transport", "name": "Transportation|طرق ونقل"},
+      {"id": "environmental", "name": "Environmental|بيئية"}]},
+    {"id": "mechanical", "name": "Mechanical engineering|الهندسة الميكانيكية", "subs": [
+      {"id": "statics", "name": "Statics|استاتيكا"},
+      {"id": "dynamics", "name": "Dynamics|ديناميكا"},
+      {"id": "mechanics", "name": "Mechanics of materials|مقاومة المواد"},
+      {"id": "thermodynamics", "name": "Thermodynamics|ديناميكا حرارية"},
+      {"id": "heat_transfer", "name": "Heat transfer|انتقال حرارة"},
+      {"id": "machine_design", "name": "Machine design|تصميم آلات"},
+      {"id": "vibrations", "name": "Vibrations|اهتزازات"}]},
+    {"id": "electrical", "name": "Electrical engineering|الهندسة الكهربائية", "subs": [
+      {"id": "circuits", "name": "Circuits|دوائر"},
+      {"id": "power_systems", "name": "Power systems|أنظمة قدرة"},
+      {"id": "machines", "name": "Machines|آلات كهربائية"},
+      {"id": "electronics", "name": "Electronics|إلكترونيات"}]},
+    {"id": "chemical", "name": "Chemical engineering|الهندسة الكيميائية", "subs": [
+      {"id": "process", "name": "Process engineering|هندسة العمليات"},
+      {"id": "reactions", "name": "Reactions|تفاعلات"},
+      {"id": "mass_transfer", "name": "Mass transfer|انتقال كتلة"}]},
+    {"id": "physics", "name": "Physics|الفيزياء", "subs": [
+      {"id": "mechanics", "name": "Classical mechanics|ميكانيكا كلاسيكية"},
+      {"id": "quantum", "name": "Quantum physics|فيزياء الكم"},
+      {"id": "relativity", "name": "Relativity|النسبية"},
+      {"id": "electromagnetism", "name": "Electromagnetism|كهرومغناطيسية"}]},
+    {"id": "math", "name": "Mathematics|الرياضيات", "subs": [
+      {"id": "algebra", "name": "Algebra|جبر"},
+      {"id": "geometry", "name": "Geometry|هندسة"},
+      {"id": "calculus", "name": "Calculus|تفاضل وتكامل"},
+      {"id": "statistics", "name": "Statistics|إحصاء"}]}
+  ]
+}

@@ -1,0 +1,4433 @@
+{
+ "_schema": {
+  "version": 1,
+  "note": "Localised strings are written 'English|Arabic'. 'vars' maps each symbol to {n: name, u: default unit expression, d: dimension, note?}. 'status': verified = the shipped worked example was recomputed and matched a hand/source value; cited = standard published formula, dimensionally checked, not independently recomputed; unverified = included but not checked. 'kind' classifies the relationship. 'skipDim': true means the formula contains a coefficient that carries units (empirical), so a pure dimensional check does not apply; the note says which.",
+  "status_values": [
+   "verified",
+   "cited",
+   "unverified"
+  ],
+  "kind_values": [
+   "exact",
+   "code_dependent",
+   "empirical",
+   "approximate",
+   "definition"
+  ]
+ },
+ "equations": [
+  {
+   "id": "civil.struct.ss_beam_udl_moment",
+   "name": "Simply supported beam, uniform load: maximum moment|كمرة بسيطة الإسناد بحمل منتظم: أقصى عزم",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "M = w * L^2 / 8",
+   "vars": {
+    "M": {
+     "n": "maximum bending moment|أقصى عزم انحناء",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "w": {
+     "n": "uniformly distributed load|الحمل المنتظم",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Uniform load over the whole span",
+     "Simply supported, no end fixity",
+     "Linear elastic, small deflections"
+    ],
+    "ar": [
+     "حمل منتظم على كامل البحر",
+     "إسناد بسيط بدون تثبيت أطراف",
+     "مرونة خطية وترخيم صغير"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard beam theory: M(x) = wLx/2 − wx²/2, maximum at midspan."
+   ],
+   "ex": {
+    "in": {
+     "w": 20,
+     "L": 6
+    },
+    "out": 90,
+    "u": "kN·m"
+   }
+  },
+  {
+   "id": "civil.struct.ss_beam_udl_shear",
+   "name": "Simply supported beam, uniform load: maximum shear|كمرة بسيطة بحمل منتظم: أقصى قوة قص",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "V = w * L / 2",
+   "vars": {
+    "V": {
+     "n": "maximum shear force|أقصى قوة قص",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "w": {
+     "n": "uniformly distributed load|الحمل المنتظم",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Uniform load over the whole span",
+     "Simply supported"
+    ],
+    "ar": [
+     "حمل منتظم على كامل البحر",
+     "إسناد بسيط"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Statics: reactions are wL/2 each; shear at supports equals the reaction."
+   ],
+   "ex": {
+    "in": {
+     "w": 20,
+     "L": 6
+    },
+    "out": 60,
+    "u": "kN"
+   }
+  },
+  {
+   "id": "civil.struct.ss_beam_point_center_moment",
+   "name": "Simply supported beam, central point load: maximum moment|كمرة بسيطة بحمل مركّز في الوسط: أقصى عزم",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "M = P * L / 4",
+   "vars": {
+    "M": {
+     "n": "maximum bending moment|أقصى عزم انحناء",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "P": {
+     "n": "point load|الحمل المركّز",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Load applied at midspan",
+     "Simply supported, load applied on the axis"
+    ],
+    "ar": [
+     "الحمل في منتصف البحر",
+     "إسناد بسيط والحمل على المحور"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Reaction P/2, moment at load = (P/2)(L/2)."
+   ],
+   "ex": {
+    "in": {
+     "P": 100,
+     "L": 6
+    },
+    "out": 150,
+    "u": "kN·m"
+   }
+  },
+  {
+   "id": "civil.struct.ss_beam_point_offset_moment",
+   "name": "Simply supported beam, point load at distance a|كمرة بسيطة بحمل مركّز على مسافة a",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "M = P * a * b / L",
+   "vars": {
+    "M": {
+     "n": "bending moment under the load|العزم تحت الحمل",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "P": {
+     "n": "point load|الحمل المركّز",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "a": {
+     "n": "distance from left support|المسافة من الإسناد الأيسر",
+     "u": "m",
+     "d": "L"
+    },
+    "b": {
+     "n": "distance from right support|المسافة من الإسناد الأيمن",
+     "u": "m",
+     "d": "L"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "a + b = L",
+     "Simply supported"
+    ],
+    "ar": [
+     "a + b = L",
+     "إسناد بسيط"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "M = Pab/L for a simply supported beam with an eccentric point load."
+   ],
+   "ex": {
+    "in": {
+     "P": 100,
+     "a": 2,
+     "b": 4,
+     "L": 6
+    },
+    "out": 133.3333,
+    "u": "kN·m",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.cantilever_udl_moment",
+   "name": "Cantilever, uniform load: fixing moment|كابولي بحمل منتظم: عزم التثبيت",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "M = w * L^2 / 2",
+   "vars": {
+    "M": {
+     "n": "moment at the fixed end|العزم عند الطرف المثبت",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "w": {
+     "n": "uniformly distributed load|الحمل المنتظم",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "L": {
+     "n": "cantilever length|طول الكابولي",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Fixed at one end, free at the other",
+     "Uniform load over the full length"
+    ],
+    "ar": [
+     "مثبتة من طرف وحرّة من الطرف الآخر",
+     "حمل منتظم على كامل الطول"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Resultant wL acting at L/2 from the fixity."
+   ],
+   "ex": {
+    "in": {
+     "w": 10,
+     "L": 3
+    },
+    "out": 45,
+    "u": "kN·m"
+   }
+  },
+  {
+   "id": "civil.struct.cantilever_point_end_moment",
+   "name": "Cantilever, point load at the free end|كابولي بحمل مركّز عند الطرف الحر",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "M = P * L",
+   "vars": {
+    "M": {
+     "n": "moment at the fixed end|العزم عند التثبيت",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "P": {
+     "n": "point load|الحمل المركّز",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "L": {
+     "n": "cantilever length|طول الكابولي",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Load at the free end",
+     "Fixed support"
+    ],
+    "ar": [
+     "الحمل عند الطرف الحر",
+     "إسناد مثبت"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Statics."
+   ],
+   "ex": {
+    "in": {
+     "P": 50,
+     "L": 3
+    },
+    "out": 150,
+    "u": "kN·m"
+   }
+  },
+  {
+   "id": "civil.struct.bending_stress",
+   "name": "Bending stress in a section|إجهاد الانحناء في مقطع",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "sigma = M * c / I",
+   "vars": {
+    "sigma": {
+     "n": "bending stress at distance c from the neutral axis|إجهاد الانحناء على مسافة c من المحور المتعادل",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "M": {
+     "n": "bending moment|عزم الانحناء",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "c": {
+     "n": "distance from neutral axis to the fibre|المسافة من المحور المتعادل للألياف",
+     "u": "mm",
+     "d": "L"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Linear elastic material",
+     "Plane sections remain plane",
+     "Bending about a principal axis",
+     "Small deflections"
+    ],
+    "ar": [
+     "مادة مرنة خطية",
+     "المقاطع المستوية تبقى مستوية",
+     "الانحناء حول محور رئيسي",
+     "ترخيم صغير"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Euler–Bernoulli beam theory, σ = My/I."
+   ],
+   "ex": {
+    "in": {
+     "M": 90,
+     "c": 150,
+     "I": 675000000
+    },
+    "out": 20,
+    "u": "MPa",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.section_modulus_rect",
+   "name": "Section modulus, solid rectangle|معامل المقطع لمستطيل",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "Z = b * h^2 / 6",
+   "vars": {
+    "Z": {
+     "n": "elastic section modulus|معامل المقطع المرن",
+     "u": "mm^3",
+     "d": "L3"
+    },
+    "b": {
+     "n": "width|العرض",
+     "u": "mm",
+     "d": "L"
+    },
+    "h": {
+     "n": "overall depth|العمق الكلي",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Bending about the axis parallel to b"
+    ],
+    "ar": [
+     "الانحناء حول محور موازٍ للعرض b"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Z = I/y with I = bh³/12 and y = h/2."
+   ],
+   "ex": {
+    "in": {
+     "b": 300,
+     "h": 600
+    },
+    "out": 18000000,
+    "u": "mm^3"
+   }
+  },
+  {
+   "id": "civil.struct.inertia_rect",
+   "name": "Second moment of area, solid rectangle|عزم القصور الذاتي لمستطيل",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "I = b * h^3 / 12",
+   "vars": {
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    },
+    "b": {
+     "n": "width|العرض",
+     "u": "mm",
+     "d": "L"
+    },
+    "h": {
+     "n": "depth|العمق",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Centroidal axis parallel to b"
+    ],
+    "ar": [
+     "محور مارّ بالمركز الموازي للعرض b"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard section property."
+   ],
+   "ex": {
+    "in": {
+     "b": 300,
+     "h": 600
+    },
+    "out": 5400000000,
+    "u": "mm^4"
+   }
+  },
+  {
+   "id": "civil.struct.shear_stress_rect",
+   "name": "Maximum shear stress, solid rectangle|أقصى إجهاد قص لمستطيل",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "tau = 1.5 * V / A",
+   "vars": {
+    "tau": {
+     "n": "maximum shear stress (at the neutral axis)|أقصى إجهاد قص عند المحور المتعادل",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "V": {
+     "n": "shear force|قوة القص",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "A": {
+     "n": "cross-sectional area|مساحة المقطع",
+     "u": "mm^2",
+     "d": "L2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Solid rectangular section",
+     "Parabolic shear distribution, maximum at mid-depth"
+    ],
+    "ar": [
+     "مقطع مستطيل مصمت",
+     "توزيع قص مكافئ وأقصى قيمة عند منتصف العمق"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "τmax = 3V/(2A) for a rectangle."
+   ],
+   "ex": {
+    "in": {
+     "V": 60,
+     "A": 180000
+    },
+    "out": 0.5,
+    "u": "MPa",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.deflection_ss_udl",
+   "name": "Simply supported beam, uniform load: midspan deflection|كمرة بسيطة بحمل منتظم: الترخيم في الوسط",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "delta = 5 * w * L^4 / (384 * E * I)",
+   "vars": {
+    "delta": {
+     "n": "midspan deflection|الترخيم في منتصف البحر",
+     "u": "mm",
+     "d": "L"
+    },
+    "w": {
+     "n": "uniformly distributed load|الحمل المنتظم",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Linear elastic, prismatic section",
+     "Uniform load over the full span",
+     "Shear deformation ignored"
+    ],
+    "ar": [
+     "مرونة خطية ومقطع منتظم",
+     "حمل منتظم على كامل البحر",
+     "إهمال تشوه القص"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard beam deflection table: δ = 5wL⁴/(384EI)."
+   ],
+   "ex": {
+    "in": {
+     "w": 20,
+     "L": 6,
+     "E": 200,
+     "I": 5400000000
+    },
+    "out": 0.3125,
+    "u": "mm",
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "civil.struct.deflection_ss_point",
+   "name": "Simply supported beam, central point load: midspan deflection|كمرة بسيطة بحمل مركّز: الترخيم في الوسط",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "delta = P * L^3 / (48 * E * I)",
+   "vars": {
+    "delta": {
+     "n": "midspan deflection|الترخيم في منتصف البحر",
+     "u": "mm",
+     "d": "L"
+    },
+    "P": {
+     "n": "point load|الحمل المركّز",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "L": {
+     "n": "span|البحر",
+     "u": "m",
+     "d": "L"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Load at midspan",
+     "Linear elastic, prismatic section"
+    ],
+    "ar": [
+     "الحمل في منتصف البحر",
+     "مرونة خطية ومقطع منتظم"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard beam deflection table: δ = PL³/(48EI)."
+   ],
+   "ex": {
+    "in": {
+     "P": 100,
+     "L": 6,
+     "E": 200,
+     "I": 5400000000
+    },
+    "out": 0.416667,
+    "u": "mm",
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "civil.struct.deflection_cantilever_point",
+   "name": "Cantilever, point load at the free end: tip deflection|كابولي بحمل عند الطرف الحر: ترخيم الطرف",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "delta = P * L^3 / (3 * E * I)",
+   "vars": {
+    "delta": {
+     "n": "tip deflection|ترخيم الطرف",
+     "u": "mm",
+     "d": "L"
+    },
+    "P": {
+     "n": "point load|الحمل المركّز",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "L": {
+     "n": "cantilever length|طول الكابولي",
+     "u": "m",
+     "d": "L"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Fixed end fully restrained",
+     "Linear elastic"
+    ],
+    "ar": [
+     "الطرف المثبت مقيد تماماً",
+     "مرونة خطية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard beam deflection table: δ = PL³/(3EI)."
+   ],
+   "ex": {
+    "in": {
+     "P": 50,
+     "L": 3,
+     "E": 200,
+     "I": 5400000000
+    },
+    "out": 0.416667,
+    "u": "mm",
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "civil.struct.deflection_cantilever_udl",
+   "name": "Cantilever, uniform load: tip deflection|كابولي بحمل منتظم: ترخيم الطرف",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "delta = w * L^4 / (8 * E * I)",
+   "vars": {
+    "delta": {
+     "n": "tip deflection|ترخيم الطرف",
+     "u": "mm",
+     "d": "L"
+    },
+    "w": {
+     "n": "uniformly distributed load|الحمل المنتظم",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "L": {
+     "n": "cantilever length|طول الكابولي",
+     "u": "m",
+     "d": "L"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Fixed end fully restrained",
+     "Uniform load over the full length"
+    ],
+    "ar": [
+     "الطرف المثبت مقيد تماماً",
+     "حمل منتظم على كامل الطول"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Standard beam deflection table: δ = wL⁴/(8EI)."
+   ],
+   "ex": {
+    "in": {
+     "w": 10,
+     "L": 3,
+     "E": 200,
+     "I": 5400000000
+    },
+    "out": 0.09375,
+    "u": "mm",
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "civil.struct.axial_stress",
+   "name": "Axial stress|إجهاد محوري",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "sigma = P / A",
+   "vars": {
+    "sigma": {
+     "n": "axial stress|الإجهاد المحوري",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "P": {
+     "n": "axial force|القوة المحورية",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "A": {
+     "n": "cross-sectional area|مساحة المقطع",
+     "u": "mm^2",
+     "d": "L2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Force through the centroid",
+     "Uniform stress distribution"
+    ],
+    "ar": [
+     "القوة مارّة بالمركز",
+     "توزيع إجهاد منتظم"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Definition of normal stress."
+   ],
+   "ex": {
+    "in": {
+     "P": 500,
+     "A": 10000
+    },
+    "out": 50,
+    "u": "MPa",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.axial_deformation",
+   "name": "Axial deformation of a bar|التشوه المحوري لقضيب",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "delta = P * L / (A * E)",
+   "vars": {
+    "delta": {
+     "n": "elongation|الاستطالة",
+     "u": "mm",
+     "d": "L"
+    },
+    "P": {
+     "n": "axial force|القوة المحورية",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "L": {
+     "n": "length|الطول",
+     "u": "m",
+     "d": "L"
+    },
+    "A": {
+     "n": "cross-sectional area|مساحة المقطع",
+     "u": "mm^2",
+     "d": "L2"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Prismatic bar",
+     "Uniform axial force",
+     "Linear elastic"
+    ],
+    "ar": [
+     "قضيب منتظم المقطع",
+     "قوة محورية منتظمة",
+     "مرونة خطية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "δ = PL/AE."
+   ],
+   "ex": {
+    "in": {
+     "P": 100,
+     "L": 2,
+     "A": 500,
+     "E": 200
+    },
+    "out": 2,
+    "u": "mm",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.euler_buckling",
+   "name": "Euler buckling load|حمل انبعاج أويلر",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "Pcr = pi^2 * E * I / (K * L)^2",
+   "vars": {
+    "Pcr": {
+     "n": "elastic critical buckling load|حمل الانبعاج الحرج المرن",
+     "u": "kN",
+     "d": "M L T-2"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "I": {
+     "n": "second moment of area about the buckling axis|عزم القصور الذاتي حول محور الانبعاج",
+     "u": "mm^4",
+     "d": "L4"
+    },
+    "K": {
+     "n": "effective length factor|معامل الطول الفعّال",
+     "u": "",
+     "d": ""
+    },
+    "L": {
+     "n": "unsupported length|الطول غير المسنود",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Perfectly straight member",
+     "Centric load",
+     "Elastic behaviour",
+     "K = 1 for pinned-pinned, 0.5 fixed-fixed, 0.7 fixed-pinned, 2 fixed-free"
+    ],
+    "ar": [
+     "عنصر مستقيم تماماً",
+     "حمل مركزي",
+     "سلوك مرن",
+     "K = 1 للمفصلي، 0.5 للمثبت من الطرفين، 0.7 مثبت-مفصلي، 2 مثبت-حر"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Euler buckling: Pcr = π²EI/(KL)²."
+   ],
+   "ex": {
+    "in": {
+     "E": 200,
+     "I": 20000000,
+     "K": 1,
+     "L": 4
+    },
+    "out": 2467.401,
+    "u": "kN",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.torsion_stress",
+   "name": "Torsional shear stress (circular section)|إجهاد القص الالتوائي (مقطع دائري)",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "tau = T * r / J",
+   "vars": {
+    "tau": {
+     "n": "shear stress at radius r|إجهاد القص على نصف القطر r",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "T": {
+     "n": "torque|عزم اللي",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "r": {
+     "n": "radial distance|المسافة القطرية",
+     "u": "mm",
+     "d": "L"
+    },
+    "J": {
+     "n": "polar second moment of area|عزم القصور القطبي",
+     "u": "mm^4",
+     "d": "L4"
+    }
+   },
+   "assume": {
+    "en": [
+     "Circular or tubular circular section",
+     "St Venant torsion, elastic"
+    ],
+    "ar": [
+     "مقطع دائري أو حلقي دائري",
+     "التواء سان فينان المرن"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "τ = Tr/J."
+   ],
+   "ex": {
+    "in": {
+     "T": 10,
+     "r": 50,
+     "J": 9830000
+    },
+    "out": 50.864,
+    "u": "MPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.torsion_angle",
+   "name": "Angle of twist|زاوية اللي",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "theta = T * L / (J * G)",
+   "vars": {
+    "theta": {
+     "n": "angle of twist|زاوية اللي",
+     "u": "rad",
+     "d": ""
+    },
+    "T": {
+     "n": "torque|عزم اللي",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "L": {
+     "n": "length|الطول",
+     "u": "m",
+     "d": "L"
+    },
+    "J": {
+     "n": "polar second moment of area|عزم القصور القطبي",
+     "u": "mm^4",
+     "d": "L4"
+    },
+    "G": {
+     "n": "shear modulus|معامل القص",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Constant torque and section",
+     "Elastic"
+    ],
+    "ar": [
+     "عزم ومقطع ثابتان",
+     "مرن"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "θ = TL/JG."
+   ],
+   "ex": {
+    "in": {
+     "T": 10,
+     "L": 2,
+     "J": 9830000,
+     "G": 80
+    },
+    "out": 0.025432,
+    "u": "rad",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.radius_gyration",
+   "name": "Radius of gyration|نصف قطر الدوران",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "r = sqrt(I / A)",
+   "vars": {
+    "r": {
+     "n": "radius of gyration|نصف قطر الدوران",
+     "u": "mm",
+     "d": "L"
+    },
+    "I": {
+     "n": "second moment of area|عزم القصور الذاتي",
+     "u": "mm^4",
+     "d": "L4"
+    },
+    "A": {
+     "n": "cross-sectional area|مساحة المقطع",
+     "u": "mm^2",
+     "d": "L2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Section property, no material assumption"
+    ],
+    "ar": [
+     "خاصية مقطع بدون افتراض مادة"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "r = √(I/A)."
+   ],
+   "ex": {
+    "in": {
+     "I": 5400000000,
+     "A": 180000
+    },
+    "out": 173.205,
+    "u": "mm",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.shear_modulus",
+   "name": "Shear modulus from elastic modulus|معامل القص من معامل المرونة",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "G = E / (2 * (1 + nu))",
+   "vars": {
+    "G": {
+     "n": "shear modulus|معامل القص",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "nu": {
+     "n": "Poisson's ratio|معامل بواسون",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Isotropic, homogeneous, linear elastic material"
+    ],
+    "ar": [
+     "مادة متماثلة الخواص ومتجانسة ومرنة خطياً"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Isotropic elasticity: G = E/[2(1+ν)]."
+   ],
+   "ex": {
+    "in": {
+     "E": 200,
+     "nu": 0.3
+    },
+    "out": 76.923,
+    "u": "GPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.bulk_modulus",
+   "name": "Bulk modulus from elastic modulus|معامل الحجم من معامل المرونة",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "K = E / (3 * (1 - 2 * nu))",
+   "vars": {
+    "K": {
+     "n": "bulk modulus|معامل الحجم",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "E": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "nu": {
+     "n": "Poisson's ratio|معامل بواسون",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Isotropic linear elastic material",
+     "ν < 0.5"
+    ],
+    "ar": [
+     "مادة مرنة خطية متماثلة الخواص",
+     "ν < 0.5"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Isotropic elasticity: K = E/[3(1−2ν)]."
+   ],
+   "ex": {
+    "in": {
+     "E": 200,
+     "nu": 0.3
+    },
+    "out": 166.667,
+    "u": "GPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.struct.thermal_expansion",
+   "name": "Thermal expansion of a member|التمدد الحراري لعنصر",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "dL = alpha * L * dT",
+   "vars": {
+    "dL": {
+     "n": "change in length|التغير في الطول",
+     "u": "mm",
+     "d": "L"
+    },
+    "alpha": {
+     "n": "coefficient of thermal expansion|معامل التمدد الحراري",
+     "u": "10⁻⁶/°C",
+     "d": "Th-1"
+    },
+    "L": {
+     "n": "original length|الطول الأصلي",
+     "u": "m",
+     "d": "L"
+    },
+    "dT": {
+     "n": "temperature change|تغير درجة الحرارة",
+     "u": "K",
+     "d": "Th"
+    }
+   },
+   "assume": {
+    "en": [
+     "α constant over the temperature range",
+     "Member free to expand"
+    ],
+    "ar": [
+     "α ثابت خلال مدى الحرارة",
+     "العنصر حر في التمدد"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "ΔL = αLΔT."
+   ],
+   "ex": {
+    "in": {
+     "alpha": 12,
+     "L": 10,
+     "dT": 30
+    },
+    "out": 3.6,
+    "u": "mm",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.struct.strain",
+   "name": "Engineering strain|الانفعال الهندسي",
+   "discipline": "civil",
+   "sub": "structural",
+   "formula": "eps = dL / L",
+   "vars": {
+    "eps": {
+     "n": "strain|الانفعال",
+     "u": "",
+     "d": ""
+    },
+    "dL": {
+     "n": "change in length|التغير في الطول",
+     "u": "mm",
+     "d": "L"
+    },
+    "L": {
+     "n": "original length|الطول الأصلي",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Small strain, uniform over the gauge length"
+    ],
+    "ar": [
+     "انفعال صغير ومنتظم على طول القياس"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "ε = ΔL/L."
+   ],
+   "ex": {
+    "in": {
+     "dL": 0.5,
+     "L": 1000
+    },
+    "out": 0.0005,
+    "u": "",
+    "tol": 1e-09
+   }
+  },
+  {
+   "id": "civil.concrete.ec_aci",
+   "name": "Modulus of elasticity of concrete (ACI)|معامل مرونة الخرسانة (ACI)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "Ec = 4700 * sqrt(fc)",
+   "vars": {
+    "Ec": {
+     "n": "modulus of elasticity|معامل المرونة",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "fc": {
+     "n": "specified compressive strength f'c|مقاومة الضغط المحددة f'c",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Normal-weight concrete (≈2400 kg/m³)",
+     "f'c in MPa",
+     "Applies to the specified strength, not the tested cylinder strength"
+    ],
+    "ar": [
+     "خرسانة عادية الوزن (≈2400 كجم/م³)",
+     "f'c بالميجاباسكال",
+     "تطبق على المقاومة المحددة لا على مقاومة العينة المختبرة"
+    ]
+   },
+   "status": "cited",
+   "kind": "code_dependent",
+   "skipDim": true,
+   "dimNote": {
+    "en": "The coefficient 4700 carries units of √MPa, so a pure dimensional check does not apply.",
+    "ar": "المعامل 4700 يحمل وحدة √MPa، لذا لا ينطبق التحقق الأبعادي المجرد."
+   },
+   "refs": [
+    "ACI 318, Building Code Requirements for Structural Concrete — modulus of elasticity provisions for normal-weight concrete: Ec = 4700√f'c MPa."
+   ],
+   "ex": {
+    "in": {
+     "fc": 30
+    },
+    "out": 25742.96,
+    "u": "MPa",
+    "tol": 0.5
+   }
+  },
+  {
+   "id": "civil.concrete.ec_ec2",
+   "name": "Secant modulus of elasticity (EN 1992-1-1)|معامل المرونة القاطعي (يوروكود 2)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "Ecm = 22 * ((fcm / 10)^0.3)",
+   "vars": {
+    "Ecm": {
+     "n": "secant modulus (28 days)|معامل المرونة القاطعي (28 يوم)",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "fcm": {
+     "n": "mean compressive strength|متوسط مقاومة الضغط",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Quartzite aggregates",
+     "28-day strength",
+     "fcm in MPa, Ecm returned in GPa"
+    ],
+    "ar": [
+     "ركام كوارتزيتي",
+     "مقاومة 28 يوم",
+     "fcm بالميجاباسكال والنتيجة بالجيجاباسكال"
+    ]
+   },
+   "status": "cited",
+   "kind": "code_dependent",
+   "skipDim": true,
+   "dimNote": {
+    "en": "Coefficient 22 is in GPa and the expression is empirical.",
+    "ar": "المعامل 22 بالجيجاباسكال والتعبير تجريبي."
+   },
+   "refs": [
+    "EN 1992-1-1 (Eurocode 2), Table 3.1: Ecm = 22[(fcm)/10]^0.3 GPa for quartzite aggregates."
+   ],
+   "ex": {
+    "in": {
+     "fcm": 38
+    },
+    "out": 32.83,
+    "u": "GPa",
+    "tol": 0.05
+   }
+  },
+  {
+   "id": "civil.concrete.fcm_ec2",
+   "name": "Mean compressive strength from characteristic (EN 1992-1-1)|متوسط مقاومة الضغط من المميزة (يوروكود 2)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "fcm = fck + 8",
+   "vars": {
+    "fcm": {
+     "n": "mean compressive strength|متوسط مقاومة الضغط",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "fck": {
+     "n": "characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Strength classes up to C50/60",
+     "8 MPa margin for normal production control"
+    ],
+    "ar": [
+     "درجات حتى C50/60",
+     "هامش 8 ميجاباسكال لضبط إنتاج عادي"
+    ]
+   },
+   "status": "cited",
+   "kind": "code_dependent",
+   "skipDim": true,
+   "dimNote": {
+    "en": "The 8 is a stress (MPa), not a dimensionless number.",
+    "ar": "الرقم 8 إجهاد بالميجاباسكال وليس عدداً مجرداً."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1: fcm = fck + 8 MPa."
+   ],
+   "ex": {
+    "in": {
+     "fck": 30
+    },
+    "out": 38,
+    "u": "MPa",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.concrete.fctm_ec2",
+   "name": "Mean axial tensile strength (EN 1992-1-1)|متوسط مقاومة الشد المحوري (يوروكود 2)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "fctm = 0.3 * fck^(2/3)",
+   "vars": {
+    "fctm": {
+     "n": "mean axial tensile strength|متوسط مقاومة الشد المحوري",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "fck": {
+     "n": "characteristic cylinder strength|مقاومة الأسطوانة المميزة",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "fck ≤ 50 MPa (class C50/60 and below)",
+     "For higher classes use fctm = 2.12 ln(1 + (fcm/10))"
+    ],
+    "ar": [
+     "fck ≤ 50 ميجاباسكال (حتى C50/60)",
+     "للدرجات الأعلى استخدم fctm = 2.12 ln(1 + fcm/10)"
+    ]
+   },
+   "status": "cited",
+   "kind": "code_dependent",
+   "skipDim": true,
+   "dimNote": {
+    "en": "Empirical power law; 0.3 carries units of MPa^(1/3).",
+    "ar": "علاقة قوة تجريبية؛ المعامل 0.3 بوحدة MPa^(1/3)."
+   },
+   "refs": [
+    "EN 1992-1-1, Table 3.1: fctm = 0.30 fck^(2/3) for fck ≤ 50 MPa."
+   ],
+   "ex": {
+    "in": {
+     "fck": 30
+    },
+    "out": 2.896,
+    "u": "MPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.concrete.fr_aci",
+   "name": "Modulus of rupture of concrete (ACI)|معامل الكسر للخرسانة (ACI)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "fr = 0.62 * sqrt(fc)",
+   "vars": {
+    "fr": {
+     "n": "modulus of rupture|معامل الكسر",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "fc": {
+     "n": "specified compressive strength f'c|مقاومة الضغط المحددة",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Normal-weight concrete",
+     "λ = 1.0 (lightweight concrete uses λ < 1)",
+     "Flexural tension, not direct tension"
+    ],
+    "ar": [
+     "خرسانة عادية الوزن",
+     "λ = 1.0 (الخرسانة الخفيفة تستخدم λ < 1)",
+     "شد انحناء وليس شداً مباشراً"
+    ]
+   },
+   "status": "cited",
+   "kind": "code_dependent",
+   "skipDim": true,
+   "dimNote": {
+    "en": "Coefficient carries units of √MPa.",
+    "ar": "المعامل يحمل وحدة √MPa."
+   },
+   "refs": [
+    "ACI 318, modulus of rupture for normal-weight concrete: fr = 0.62√f'c MPa."
+   ],
+   "ex": {
+    "in": {
+     "fc": 30
+    },
+    "out": 3.396,
+    "u": "MPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.concrete.rc_flexural_steel",
+   "name": "Required flexural reinforcement (singly reinforced, rectangular)|تسليح الانحناء المطلوب (مقطع مستطيل مفرد التسليح)",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "As = M / (fy * 0.9 * d)",
+   "vars": {
+    "As": {
+     "n": "required tension reinforcement area|مساحة حديد الشد المطلوبة",
+     "u": "mm^2",
+     "d": "L2"
+    },
+    "M": {
+     "n": "design bending moment|عزم الانحناء التصميمي",
+     "u": "kN·m",
+     "d": "M L2 T-2"
+    },
+    "fy": {
+     "n": "reinforcement yield strength|إجهاد خضوع التسليح",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    },
+    "d": {
+     "n": "effective depth|العمق الفعّال",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Singly reinforced rectangular section",
+     "Lever arm taken as 0.9d (approximation for a singly reinforced section near balanced ratio)",
+     "Rectangular stress block, tension steel at yield",
+     "Not a substitute for a code-based design check",
+     "Evaluated in consistent SI units; the 0.9 factor is dimensionless"
+    ],
+    "ar": [
+     "مقطع مستطيل مفرد التسليح",
+     "ذراع العزم مأخوذ 0.9d (تقريب للمقطع المفرد القريب من النسبة المتوازنة)",
+     "بلوك إجهاد مستطيل والحديد في مرحلة الخضوع",
+     "لا يغني عن التحقق التصميمي بالكود"
+    ]
+   },
+   "status": "cited",
+   "kind": "approximate",
+   "refs": [
+    "Standard ultimate-strength approximation As ≈ M/(0.9 fy d); exact lever arm follows from the stress block of the governing code (ACI 318 or EN 1992-1-1)."
+   ],
+   "ex": {
+    "in": {
+     "M": 150,
+     "fy": 420,
+     "d": 460
+    },
+    "out": 862.66,
+    "u": "mm^2",
+    "tol": 1
+   }
+  },
+  {
+   "id": "civil.concrete.modular_ratio",
+   "name": "Modular ratio|نسبة المعاملات",
+   "discipline": "civil",
+   "sub": "concrete",
+   "formula": "n = Es / Ec",
+   "vars": {
+    "n": {
+     "n": "modular ratio|نسبة المعاملات",
+     "u": "",
+     "d": ""
+    },
+    "Es": {
+     "n": "modulus of elasticity of steel|معامل مرونة الحديد",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    },
+    "Ec": {
+     "n": "modulus of elasticity of concrete|معامل مرونة الخرسانة",
+     "u": "GPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Used for transformed-section analysis of reinforced concrete",
+     "Short-term (instantaneous) loading"
+    ],
+    "ar": [
+     "يستخدم لتحليل المقطع المكافئ للخرسانة المسلحة",
+     "تحميل قصير المدى"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "n = Es/Ec, transformed section method."
+   ],
+   "ex": {
+    "in": {
+     "Es": 200,
+     "Ec": 30
+    },
+    "out": 6.6667,
+    "u": "",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.geotech.rankine_ka",
+   "name": "Rankine active earth pressure coefficient|معامل ضغط التربة الفعّال (رانكين)",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Ka = (1 - sin(phi)) / (1 + sin(phi))",
+   "vars": {
+    "Ka": {
+     "n": "active earth pressure coefficient|معامل الضغط الفعّال",
+     "u": "",
+     "d": ""
+    },
+    "phi": {
+     "n": "angle of internal friction|زاوية الاحتكاك الداخلي",
+     "u": "deg",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Dry or moist cohesionless backfill",
+     "Vertical wall, horizontal ground surface",
+     "No wall friction",
+     "The angle is entered in degrees and converted to radians internally"
+    ],
+    "ar": [
+     "ردم غير متماسك جاف أو رطب",
+     "حائط رأسي وسطح أرضي أفقي",
+     "بدون احتكاك بين الحائط والتربة",
+     "تُدخل الزاوية بالدرجات وتُحوّل إلى راديان داخلياً"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Rankine earth pressure theory."
+   ],
+   "ex": {
+    "in": {
+     "phi": 30
+    },
+    "out": 0.3333,
+    "u": "",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.geotech.rankine_kp",
+   "name": "Rankine passive earth pressure coefficient|معامل ضغط التربة المقاوم (رانكين)",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Kp = (1 + sin(phi)) / (1 - sin(phi))",
+   "vars": {
+    "Kp": {
+     "n": "passive earth pressure coefficient|معامل الضغط المقاوم",
+     "u": "",
+     "d": ""
+    },
+    "phi": {
+     "n": "angle of internal friction|زاوية الاحتكاك الداخلي",
+     "u": "deg",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Cohesionless backfill",
+     "Vertical wall, horizontal ground",
+     "No wall friction",
+     "The angle is entered in degrees and converted to radians internally"
+    ],
+    "ar": [
+     "ردم غير متماسك",
+     "حائط رأسي وأرض أفقية",
+     "بدون احتكاك",
+     "تُدخل الزاوية بالدرجات وتُحوّل إلى راديان داخلياً"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Rankine theory: Kp = tan²(45+φ/2)."
+   ],
+   "ex": {
+    "in": {
+     "phi": 30
+    },
+    "out": 3,
+    "u": "",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.geotech.active_pressure_resultant",
+   "name": "Active earth pressure resultant|محصلة ضغط التربة الفعّال",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Pa = 0.5 * Ka * gamma * H^2",
+   "vars": {
+    "Pa": {
+     "n": "resultant active thrust per metre of wall|محصلة الدفع الفعّال لكل متر طول",
+     "u": "kN/m",
+     "d": "M T-2"
+    },
+    "Ka": {
+     "n": "active pressure coefficient|معامل الضغط الفعّال",
+     "u": "",
+     "d": ""
+    },
+    "gamma": {
+     "n": "unit weight of the backfill|الوزن النوعي للردم",
+     "u": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    "H": {
+     "n": "retained height|الارتفاع المحتجز",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Triangular pressure distribution",
+     "Dry cohesionless backfill",
+     "Acts at H/3 above the base"
+    ],
+    "ar": [
+     "توزيع ضغط مثلثي",
+     "ردم غير متماسك جاف",
+     "تؤثر على ارتفاع H/3 من القاعدة"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Pa = ½ Ka γ H²."
+   ],
+   "ex": {
+    "in": {
+     "Ka": 0.3333,
+     "gamma": 18,
+     "H": 4
+    },
+    "out": 47.995,
+    "u": "kN/m",
+    "tol": 0.05
+   }
+  },
+  {
+   "id": "civil.geotech.terzaghi_nq",
+   "name": "Terzaghi bearing capacity factor Nq|معامل قدرة التحمل Nq (تيرزاجي)",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Nq = exp(pi * tan(phi)) * (tan(pi / 4 + phi / 2))^2",
+   "vars": {
+    "Nq": {
+     "n": "bearing capacity factor Nq|معامل قدرة التحمل Nq",
+     "u": "",
+     "d": ""
+    },
+    "phi": {
+     "n": "angle of internal friction|زاوية الاحتكاك الداخلي",
+     "u": "deg",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Terzaghi (1943) formulation",
+     "General shear failure",
+     "The angle is entered in degrees and converted to radians internally"
+    ],
+    "ar": [
+     "صيغة تيرزاجي (1943)",
+     "انهيار قص عام",
+     "تُدخل الزاوية بالدرجات وتُحوّل إلى راديان داخلياً"
+    ]
+   },
+   "status": "verified",
+   "kind": "cited",
+   "refs": [
+    "Terzaghi, K. (1943) Theoretical Soil Mechanics."
+   ],
+   "ex": {
+    "in": {
+     "phi": 30
+    },
+    "out": 18.401,
+    "u": "",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.geotech.terzaghi_nc",
+   "name": "Terzaghi bearing capacity factor Nc|معامل قدرة التحمل Nc",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Nc = (Nq - 1) / tan(phi)",
+   "vars": {
+    "Nc": {
+     "n": "bearing capacity factor Nc|معامل Nc",
+     "u": "",
+     "d": ""
+    },
+    "Nq": {
+     "n": "bearing capacity factor Nq|المعامل Nq",
+     "u": "",
+     "d": ""
+    },
+    "phi": {
+     "n": "angle of internal friction|زاوية الاحتكاك الداخلي",
+     "u": "deg",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Terzaghi formulation",
+     "The angle is entered in degrees and converted to radians internally"
+    ],
+    "ar": [
+     "صيغة تيرزاجي",
+     "تُدخل الزاوية بالدرجات وتُحوّل إلى راديان داخلياً"
+    ]
+   },
+   "status": "verified",
+   "kind": "cited",
+   "refs": [
+    "Terzaghi (1943)."
+   ],
+   "ex": {
+    "in": {
+     "Nq": 18.401,
+     "phi": 30
+    },
+    "out": 30.14,
+    "u": "",
+    "tol": 0.05
+   }
+  },
+  {
+   "id": "civil.geotech.terzaghi_ngamma",
+   "name": "Terzaghi bearing capacity factor Nγ|معامل قدرة التحمل Nγ",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "Ngamma = 2 * (Nq + 1) * tan(phi)",
+   "vars": {
+    "Ngamma": {
+     "n": "bearing capacity factor Nγ|المعامل Nγ",
+     "u": "",
+     "d": ""
+    },
+    "Nq": {
+     "n": "bearing capacity factor Nq|المعامل Nq",
+     "u": "",
+     "d": ""
+    },
+    "phi": {
+     "n": "angle of internal friction|زاوية الاحتكاك الداخلي",
+     "u": "deg",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Terzaghi (1943) approximation for Nγ",
+     "The angle is entered in degrees and converted to radians internally"
+    ],
+    "ar": [
+     "تقريب تيرزاجي لـ Nγ",
+     "تُدخل الزاوية بالدرجات وتُحوّل إلى راديان داخلياً"
+    ]
+   },
+   "status": "cited",
+   "kind": "empirical",
+   "refs": [
+    "Terzaghi (1943): Nγ ≈ 2(Nq+1)tanφ."
+   ],
+   "ex": {
+    "in": {
+     "Nq": 18.401,
+     "phi": 30
+    },
+    "out": 22.39,
+    "u": "",
+    "tol": 0.05
+   }
+  },
+  {
+   "id": "civil.geotech.strip_footing_bearing",
+   "name": "Ultimate bearing capacity, strip footing (Terzaghi)|قدرة التحمل القصوى لشريط أساس (تيرزاجي)",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "qu = c * Nc + gamma * D * Nq + 0.5 * gamma * B * Ngamma",
+   "vars": {
+    "qu": {
+     "n": "ultimate bearing capacity|قدرة التحمل القصوى",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "c": {
+     "n": "soil cohesion|تماسك التربة",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "Nc": {
+     "n": "bearing capacity factor Nc|المعامل Nc",
+     "u": "",
+     "d": ""
+    },
+    "gamma": {
+     "n": "unit weight of soil above and below the base|الوزن النوعي",
+     "u": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    "D": {
+     "n": "embedment depth|عمق التأسيس",
+     "u": "m",
+     "d": "L"
+    },
+    "Nq": {
+     "n": "bearing capacity factor Nq|المعامل Nq",
+     "u": "",
+     "d": ""
+    },
+    "B": {
+     "n": "footing width|عرض الأساس",
+     "u": "m",
+     "d": "L"
+    },
+    "Ngamma": {
+     "n": "bearing capacity factor Nγ|المعامل Nγ",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Strip footing, general shear failure",
+     "Terzaghi factors (not Meyerhof or Eurocode 7 partial factors)",
+     "No inclination or eccentricity",
+     "Water table at or below the base"
+    ],
+    "ar": [
+     "أساس شريطي وانهيار قص عام",
+     "معاملات تيرزاجي (ليست مايرهوف ولا معاملات يوروكود 7)",
+     "بدون ميل أو لا مركزية",
+     "منسوب المياه عند القاعدة أو أسفلها"
+    ]
+   },
+   "status": "cited",
+   "kind": "empirical",
+   "refs": [
+    "Terzaghi (1943); Das, Principles of Foundation Engineering."
+   ],
+   "ex": {
+    "in": {
+     "c": 0,
+     "Nc": 30.14,
+     "gamma": 18,
+     "D": 1.5,
+     "Nq": 18.401,
+     "B": 2,
+     "Ngamma": 22.4
+    },
+    "out": 900.0,
+    "u": "kPa",
+    "tol": 1
+   }
+  },
+  {
+   "id": "civil.geotech.elastic_settlement",
+   "name": "Elastic settlement of a footing|الهبوط المرن لأساس",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "s = q * B * (1 - nu^2) * If / Es",
+   "vars": {
+    "s": {
+     "n": "immediate settlement|الهبوط الفوري",
+     "u": "mm",
+     "d": "L"
+    },
+    "q": {
+     "n": "applied bearing pressure|ضغط التلامس المطبق",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "B": {
+     "n": "footing width|عرض الأساس",
+     "u": "m",
+     "d": "L"
+    },
+    "nu": {
+     "n": "Poisson's ratio of the soil|معامل بواسون للتربة",
+     "u": "",
+     "d": ""
+    },
+    "If": {
+     "n": "shape and stiffness influence factor|معامل تأثير الشكل والصلابة",
+     "u": "",
+     "d": ""
+    },
+    "Es": {
+     "n": "modulus of elasticity of the soil|معامل مرونة التربة",
+     "u": "MPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Elastic half-space",
+     "Flexible footing",
+     "Uniform pressure",
+     "If from elastic theory tables (e.g. 0.82 for a rigid square footing)"
+    ],
+    "ar": [
+     "نصف فراغ مرن",
+     "أساس مرن",
+     "ضغط منتظم",
+     "If من جداول النظرية المرنة (مثال 0.82 لأساس مربع صلب)"
+    ]
+   },
+   "status": "cited",
+   "kind": "empirical",
+   "refs": [
+    "Bowles, Foundation Analysis and Design: immediate settlement by elastic theory."
+   ],
+   "ex": {
+    "in": {
+     "q": 150,
+     "B": 2,
+     "nu": 0.3,
+     "If": 1.12,
+     "Es": 30
+    },
+    "out": 10.192,
+    "u": "mm",
+    "tol": 0.05
+   }
+  },
+  {
+   "id": "civil.geotech.void_ratio",
+   "name": "Void ratio from bulk unit weight|نسبة الفراغات من الوزن الحجمي",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "e = Gs * gamma_w * (1 + w) / gamma - 1",
+   "vars": {
+    "e": {
+     "n": "void ratio|نسبة الفراغات",
+     "u": "",
+     "d": ""
+    },
+    "Gs": {
+     "n": "specific gravity of solids|الوزن النوعي للحبيبات",
+     "u": "",
+     "d": ""
+    },
+    "gamma_w": {
+     "n": "unit weight of water|الوزن النوعي للماء",
+     "u": "kN/m^3",
+     "d": "M L-2 T-2"
+    },
+    "w": {
+     "n": "water content (as a decimal)|محتوى الماء (كسر عشري)",
+     "u": "",
+     "d": ""
+    },
+    "gamma": {
+     "n": "bulk unit weight|الوزن الحجمي الكلي",
+     "u": "kN/m^3",
+     "d": "M L-2 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Water content entered as a decimal (0.15 = 15%)",
+     "Fully described three-phase soil"
+    ],
+    "ar": [
+     "محتوى الماء ككسر عشري (0.15 = 15%)",
+     "تربة ثلاثية الأطوار"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Phase relationships: γ = Gs γw (1+w)/(1+e)."
+   ],
+   "ex": {
+    "in": {
+     "Gs": 2.65,
+     "gamma_w": 9.81,
+     "w": 0.15,
+     "gamma": 19
+    },
+    "out": 0.573,
+    "u": "",
+    "tol": 0.005
+   }
+  },
+  {
+   "id": "civil.geotech.dry_density",
+   "name": "Dry density from bulk density and water content|الكثافة الجافة من الكثافة الكلية ومحتوى الماء",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "rho_d = rho / (1 + w)",
+   "vars": {
+    "rho_d": {
+     "n": "dry density|الكثافة الجافة",
+     "u": "kg/m^3",
+     "d": "M L-3"
+    },
+    "rho": {
+     "n": "bulk density|الكثافة الكلية",
+     "u": "kg/m^3",
+     "d": "M L-3"
+    },
+    "w": {
+     "n": "water content (as a decimal)|محتوى الماء ككسر عشري",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Water content as a decimal"
+    ],
+    "ar": [
+     "محتوى الماء ككسر عشري"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "ρd = ρ/(1+w)."
+   ],
+   "ex": {
+    "in": {
+     "rho": 2000,
+     "w": 0.12
+    },
+    "out": 1785.714,
+    "u": "kg/m^3",
+    "tol": 0.1
+   }
+  },
+  {
+   "id": "civil.geotech.porosity",
+   "name": "Porosity from void ratio|المسامية من نسبة الفراغات",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "n = e / (1 + e)",
+   "vars": {
+    "n": {
+     "n": "porosity|المسامية",
+     "u": "",
+     "d": ""
+    },
+    "e": {
+     "n": "void ratio|نسبة الفراغات",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Saturated or dry, two-phase description"
+    ],
+    "ar": [
+     "وصف ثنائي الطور"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "n = e/(1+e)."
+   ],
+   "ex": {
+    "in": {
+     "e": 0.6
+    },
+    "out": 0.375,
+    "u": "",
+    "tol": 0.0001
+   }
+  },
+  {
+   "id": "civil.geotech.plasticity_index",
+   "name": "Plasticity index|مؤشر اللدونة",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "PI = LL - PL",
+   "vars": {
+    "PI": {
+     "n": "plasticity index|مؤشر اللدونة",
+     "u": "",
+     "d": "",
+     "note": "Enter the percentage number (45, not 0.45)|أدخل الرقم المئوي (45 وليس 0.45)"
+    },
+    "LL": {
+     "n": "liquid limit|حد السيولة",
+     "u": "",
+     "d": "",
+     "note": "Enter the percentage number (45, not 0.45)|أدخل الرقم المئوي (45 وليس 0.45)"
+    },
+    "PL": {
+     "n": "plastic limit|حد اللدونة",
+     "u": "",
+     "d": "",
+     "note": "Enter the percentage number (45, not 0.45)|أدخل الرقم المئوي (45 وليس 0.45)"
+    }
+   },
+   "assume": {
+    "en": [
+     "Atterberg limits from the same sample and method"
+    ],
+    "ar": [
+     "حدود أتربرج من نفس العينة والطريقة"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "Atterberg limits definition."
+   ],
+   "ex": {
+    "in": {
+     "LL": 45,
+     "PL": 22
+    },
+    "out": 23,
+    "u": "%",
+    "tol": 1e-06
+   }
+  },
+  {
+   "id": "civil.geotech.unconfined_strength",
+   "name": "Unconfined compressive strength from undrained shear strength|مقاومة الضغط غير المحصور من مقاومة القص غير المصرفة",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "qu = 2 * cu",
+   "vars": {
+    "qu": {
+     "n": "unconfined compressive strength|مقاومة الضغط غير المحصور",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "cu": {
+     "n": "undrained shear strength|مقاومة القص غير المصرفة",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Saturated clay, φu = 0",
+     "Total stress analysis"
+    ],
+    "ar": [
+     "طين مشبع وφu = 0",
+     "تحليل إجهادات كلية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "qu = 2cu for φ = 0."
+   ],
+   "ex": {
+    "in": {
+     "cu": 50
+    },
+    "out": 100,
+    "u": "kPa",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.geotech.consolidation_settlement",
+   "name": "One-dimensional consolidation settlement|هبوط التصلد أحادي البعد",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "s = Cc * H / (1 + e0) * log10((p0 + dp) / p0)",
+   "vars": {
+    "s": {
+     "n": "consolidation settlement|هبوط التصلد",
+     "u": "mm",
+     "d": "L"
+    },
+    "Cc": {
+     "n": "compression index|مؤشر الانضغاط",
+     "u": "",
+     "d": ""
+    },
+    "H": {
+     "n": "thickness of the compressible layer|سماكة الطبقة القابلة للانضغاط",
+     "u": "m",
+     "d": "L"
+    },
+    "e0": {
+     "n": "initial void ratio|نسبة الفراغات الابتدائية",
+     "u": "",
+     "d": ""
+    },
+    "p0": {
+     "n": "initial effective overburden pressure|ضغط التغطية الفعّال الابتدائي",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "dp": {
+     "n": "net stress increase|الزيادة الصافية في الإجهاد",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Normally consolidated clay",
+     "Virgin compression line",
+     "One-dimensional drainage"
+    ],
+    "ar": [
+     "طين مطبّع طبيعياً",
+     "خط الانضغاط الابتدائي",
+     "صرف أحادي البعد"
+    ]
+   },
+   "status": "verified",
+   "kind": "empirical",
+   "refs": [
+    "Terzaghi one-dimensional consolidation theory."
+   ],
+   "ex": {
+    "in": {
+     "Cc": 0.3,
+     "H": 4,
+     "e0": 0.9,
+     "p0": 100,
+     "dp": 50
+    },
+    "out": 111.2,
+    "u": "mm",
+    "tol": 0.5
+   }
+  },
+  {
+   "id": "civil.geotech.spt_cu",
+   "name": "Undrained shear strength from SPT N (empirical)|مقاومة القص من عدد SPT (تجريبي)",
+   "discipline": "civil",
+   "sub": "geotech",
+   "formula": "cu = 6 * N",
+   "vars": {
+    "cu": {
+     "n": "undrained shear strength|مقاومة القص غير المصرفة",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "N": {
+     "n": "SPT blow count N60|عدد الضربات N60",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Cohesive soils only",
+     "Terzaghi–Peck correlation, very approximate (roughly ±50%)",
+     "N should be corrected to N60"
+    ],
+    "ar": [
+     "للتربة المتماسكة فقط",
+     "علاقة تيرزاجي-بيك تقريبية جداً (±50% تقريباً)",
+     "يجب تصحيح N إلى N60"
+    ]
+   },
+   "status": "cited",
+   "kind": "empirical",
+   "refs": [
+    "Terzaghi & Peck (1967) correlation cu ≈ 6N kPa."
+   ],
+   "ex": {
+    "in": {
+     "N": 10
+    },
+    "out": 60,
+    "u": "kPa",
+    "tol": 0.001
+   },
+   "skipDim": true,
+   "dimNote": {
+    "en": "Empirical relation with a dimensional coefficient; the unit set must be the one the equation is defined in.",
+    "ar": "علاقة تجريبية بمعامل ذي وحدة؛ يجب استخدام مجموعة الوحدات المعرّفة بها المعادلة."
+   }
+  },
+  {
+   "id": "civil.hydro.discharge",
+   "name": "Discharge from area and velocity|التصريف من المساحة والسرعة",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "Q = A * V",
+   "vars": {
+    "Q": {
+     "n": "discharge|التصريف",
+     "u": "m^3/s",
+     "d": "L3 T-1"
+    },
+    "A": {
+     "n": "flow area|مساحة التدفق",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "V": {
+     "n": "mean velocity|متوسط السرعة",
+     "u": "m/s",
+     "d": "L T-1"
+    }
+   },
+   "assume": {
+    "en": [
+     "Mean velocity over the section",
+     "Steady flow"
+    ],
+    "ar": [
+     "سرعة متوسطة على المقطع",
+     "سريان مستقر"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "Continuity: Q = AV."
+   ],
+   "ex": {
+    "in": {
+     "A": 0.05,
+     "V": 2
+    },
+    "out": 0.1,
+    "u": "m^3/s",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.hydro.reynolds",
+   "name": "Reynolds number (pipe)|رقم رينولدز (أنبوب)",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "Re = V * D / nu",
+   "vars": {
+    "Re": {
+     "n": "Reynolds number|رقم رينولدز",
+     "u": "",
+     "d": ""
+    },
+    "V": {
+     "n": "mean velocity|متوسط السرعة",
+     "u": "m/s",
+     "d": "L T-1"
+    },
+    "D": {
+     "n": "internal diameter|القطر الداخلي",
+     "u": "m",
+     "d": "L"
+    },
+    "nu": {
+     "n": "kinematic viscosity|اللزوجة الحركية",
+     "u": "m²/s",
+     "d": "L2 T-1"
+    }
+   },
+   "assume": {
+    "en": [
+     "Full pipe flow",
+     "Newtonian fluid",
+     "ν ≈ 1.0×10⁻⁶ m²/s for water at 20 °C"
+    ],
+    "ar": [
+     "سريان ممتلئ للأنبوب",
+     "مائع نيوتني",
+     "ν ≈ 1.0×10⁻⁶ م²/ث للماء عند 20 °م"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "Re = VD/ν."
+   ],
+   "ex": {
+    "in": {
+     "V": 2,
+     "D": 0.1,
+     "nu": 1e-06
+    },
+    "out": 200000,
+    "u": "",
+    "tol": 1
+   }
+  },
+  {
+   "id": "civil.hydro.froude",
+   "name": "Froude number|رقم فرود",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "Fr = V / sqrt(g * D)",
+   "vars": {
+    "Fr": {
+     "n": "Froude number|رقم فرود",
+     "u": "",
+     "d": ""
+    },
+    "V": {
+     "n": "mean velocity|متوسط السرعة",
+     "u": "m/s",
+     "d": "L T-1"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    },
+    "D": {
+     "n": "hydraulic depth (area / top width)|العمق الهيدروليكي",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Open channel flow",
+     "Fr < 1 subcritical, Fr > 1 supercritical"
+    ],
+    "ar": [
+     "سريان في قناة مفتوحة",
+     "Fr < 1 تحت الحرج، Fr > 1 فوق الحرج"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "Fr = V/√(gD)."
+   ],
+   "ex": {
+    "in": {
+     "V": 3,
+     "g": 9.81,
+     "D": 1
+    },
+    "out": 0.9578,
+    "u": "",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.hydro.darcy_weisbach",
+   "name": "Darcy–Weisbach head loss|فقد الاحتكاك دارسي-فايسباخ",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "hf = f * (L / D) * (V^2 / (2 * g))",
+   "vars": {
+    "hf": {
+     "n": "friction head loss|فقد الاحتكاك",
+     "u": "m",
+     "d": "L"
+    },
+    "f": {
+     "n": "Darcy friction factor|معامل احتكاك دارسي",
+     "u": "",
+     "d": ""
+    },
+    "L": {
+     "n": "pipe length|طول الأنبوب",
+     "u": "m",
+     "d": "L"
+    },
+    "D": {
+     "n": "internal diameter|القطر الداخلي",
+     "u": "m",
+     "d": "L"
+    },
+    "V": {
+     "n": "mean velocity|متوسط السرعة",
+     "u": "m/s",
+     "d": "L T-1"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Fully developed turbulent flow",
+     "Constant diameter",
+     "f from Colebrook, Swamee–Jain or the Moody chart"
+    ],
+    "ar": [
+     "سريان مضطرب متطور",
+     "قطر ثابت",
+     "f من كولبروك أو سوامي-جاين أو مخطط مودي"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Darcy–Weisbach equation."
+   ],
+   "ex": {
+    "in": {
+     "f": 0.02,
+     "L": 100,
+     "D": 0.1,
+     "V": 2,
+     "g": 9.81
+    },
+    "out": 4.077,
+    "u": "m",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.hydro.swamee_jain",
+   "name": "Friction factor, Swamee–Jain approximation|معامل الاحتكاك (تقريب سوامي-جاين)",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "f = 0.25 / (log10(k / (3.7 * D) + 5.74 / Re^0.9))^2",
+   "vars": {
+    "f": {
+     "n": "Darcy friction factor|معامل احتكاك دارسي",
+     "u": "",
+     "d": ""
+    },
+    "k": {
+     "n": "absolute roughness|الخشونة المطلقة",
+     "u": "mm",
+     "d": "L"
+    },
+    "D": {
+     "n": "internal diameter|القطر الداخلي",
+     "u": "mm",
+     "d": "L"
+    },
+    "Re": {
+     "n": "Reynolds number|رقم رينولدز",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Turbulent flow, 5000 < Re < 10⁸",
+     "10⁻⁶ < k/D < 10⁻²",
+     "Explicit approximation to Colebrook–White, within about 1%"
+    ],
+    "ar": [
+     "سريان مضطرب 5000 < Re < 10⁸",
+     "10⁻⁶ < k/D < 10⁻²",
+     "تقريب صريح لمعادلة كولبروك-وايت بخطأ نحو 1%"
+    ]
+   },
+   "status": "verified",
+   "kind": "approximate",
+   "refs": [
+    "Swamee & Jain (1976), explicit approximation of Colebrook–White."
+   ],
+   "ex": {
+    "in": {
+     "k": 0.15,
+     "D": 100,
+     "Re": 200000
+    },
+    "out": 0.02297,
+    "u": "",
+    "tol": 0.0005
+   }
+  },
+  {
+   "id": "civil.hydro.colebrook",
+   "name": "Colebrook–White friction factor (implicit)|معامل الاحتكاك كولبروك-وايت (ضمني)",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "1 / sqrt(f) = -2 * log10(k / (3.7 * D) + 2.51 / (Re * sqrt(f)))",
+   "vars": {
+    "f": {
+     "n": "Darcy friction factor|معامل احتكاك دارسي",
+     "u": "",
+     "d": ""
+    },
+    "k": {
+     "n": "absolute roughness|الخشونة المطلقة",
+     "u": "mm",
+     "d": "L"
+    },
+    "D": {
+     "n": "internal diameter|القطر الداخلي",
+     "u": "mm",
+     "d": "L"
+    },
+    "Re": {
+     "n": "Reynolds number|رقم رينولدز",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Turbulent flow in a circular pipe",
+     "Solved numerically because f appears on both sides"
+    ],
+    "ar": [
+     "سريان مضطرب في أنبوب دائري",
+     "تُحل عددياً لأن f في الطرفين"
+    ]
+   },
+   "status": "verified",
+   "kind": "empirical",
+   "refs": [
+    "Colebrook (1939); Colebrook & White (1937)."
+   ],
+   "ex": {
+    "in": {
+     "k": 0.15,
+     "D": 100,
+     "Re": 200000
+    },
+    "out": 0.02297,
+    "u": "",
+    "tol": 0.0005
+   }
+  },
+  {
+   "id": "civil.hydro.manning",
+   "name": "Manning velocity (SI)|سرعة مانينج (النظام الدولي)",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "V = (1 / n) * R^(2 / 3) * S^(1 / 2)",
+   "vars": {
+    "V": {
+     "n": "mean velocity|متوسط السرعة",
+     "u": "m/s",
+     "d": "L T-1"
+    },
+    "n": {
+     "n": "Manning roughness coefficient|معامل خشونة مانينج",
+     "u": "",
+     "d": ""
+    },
+    "R": {
+     "n": "hydraulic radius|نصف القطر الهيدروليكي",
+     "u": "m",
+     "d": "L"
+    },
+    "S": {
+     "n": "bed slope (m/m)|ميل القاع",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Fully rough turbulent open-channel flow",
+     "SI units (the 1.486 factor belongs to US customary units)",
+     "Uniform flow"
+    ],
+    "ar": [
+     "سريان مضطرب خشن في قناة مفتوحة",
+     "وحدات دولية (المعامل 1.486 للنظام الأمريكي)",
+     "سريان منتظم"
+    ]
+   },
+   "status": "verified",
+   "kind": "empirical",
+   "refs": [
+    "Manning (1891); Chow, Open-Channel Hydraulics."
+   ],
+   "ex": {
+    "in": {
+     "n": 0.013,
+     "R": 0.5,
+     "S": 0.001
+    },
+    "out": 1.5324,
+    "u": "m/s",
+    "tol": 0.001
+   },
+   "skipDim": true,
+   "dimNote": {
+    "en": "Empirical relation with a dimensional coefficient; the unit set must be the one the equation is defined in.",
+    "ar": "علاقة تجريبية بمعامل ذي وحدة؛ يجب استخدام مجموعة الوحدات المعرّفة بها المعادلة."
+   }
+  },
+  {
+   "id": "civil.hydro.hydraulic_radius",
+   "name": "Hydraulic radius|نصف القطر الهيدروليكي",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "R = A / P",
+   "vars": {
+    "R": {
+     "n": "hydraulic radius|نصف القطر الهيدروليكي",
+     "u": "m",
+     "d": "L"
+    },
+    "A": {
+     "n": "flow area|مساحة التدفق",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "P": {
+     "n": "wetted perimeter|المحيط المبلل",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Definition"
+    ],
+    "ar": [
+     "تعريف"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "R = A/P."
+   ],
+   "ex": {
+    "in": {
+     "A": 2,
+     "P": 4
+    },
+    "out": 0.5,
+    "u": "m",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.hydro.pump_power",
+   "name": "Pump shaft power|قدرة عمود المضخة",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "P = rho * g * Q * H / eta",
+   "vars": {
+    "P": {
+     "n": "shaft power|قدرة العمود",
+     "u": "kW",
+     "d": "M L2 T-3"
+    },
+    "rho": {
+     "n": "fluid density|كثافة المائع",
+     "u": "kg/m^3",
+     "d": "M L-3"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    },
+    "Q": {
+     "n": "discharge|التصريف",
+     "u": "m^3/s",
+     "d": "L3 T-1"
+    },
+    "H": {
+     "n": "total head|الرفع الكلي",
+     "u": "m",
+     "d": "L"
+    },
+    "eta": {
+     "n": "pump efficiency (0-1)|كفاءة المضخة (0-1)",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Steady flow",
+     "η as a decimal between 0 and 1",
+     "Water density 1000 kg/m³ at 4 °C, 998 at 20 °C"
+    ],
+    "ar": [
+     "سريان مستقر",
+     "الكفاءة ككسر بين 0 و1",
+     "كثافة الماء 1000 كجم/م³ عند 4 °م و998 عند 20 °م"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Hydraulic power = ρgQH; shaft power = hydraulic power / η."
+   ],
+   "ex": {
+    "in": {
+     "rho": 1000,
+     "g": 9.81,
+     "Q": 0.02,
+     "H": 30,
+     "eta": 0.7
+    },
+    "out": 8.409,
+    "u": "kW",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.hydro.hydrostatic_pressure",
+   "name": "Hydrostatic pressure|الضغط الهيدروستاتيكي",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "p = rho * g * h",
+   "vars": {
+    "p": {
+     "n": "pressure|الضغط",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "rho": {
+     "n": "fluid density|كثافة المائع",
+     "u": "kg/m^3",
+     "d": "M L-3"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    },
+    "h": {
+     "n": "depth below the free surface|العمق تحت السطح الحر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Static fluid",
+     "Gauge pressure (atmospheric pressure not included)"
+    ],
+    "ar": [
+     "مائع ساكن",
+     "ضغط نسبي (لا يشمل الضغط الجوي)"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "p = ρgh."
+   ],
+   "ex": {
+    "in": {
+     "rho": 1000,
+     "g": 9.81,
+     "h": 5
+    },
+    "out": 49.05,
+    "u": "kPa",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.hydro.orifice",
+   "name": "Orifice discharge|تصريف الفتحة",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "Q = Cd * A * sqrt(2 * g * H)",
+   "vars": {
+    "Q": {
+     "n": "discharge|التصريف",
+     "u": "m^3/s",
+     "d": "L3 T-1"
+    },
+    "Cd": {
+     "n": "discharge coefficient|معامل التصريف",
+     "u": "",
+     "d": ""
+    },
+    "A": {
+     "n": "orifice area|مساحة الفتحة",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    },
+    "H": {
+     "n": "head above the orifice centre|العمق فوق مركز الفتحة",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Sharp-edged orifice",
+     "Cd ≈ 0.60–0.65 (free discharge)",
+     "Steady flow"
+    ],
+    "ar": [
+     "فتحة حادة الحواف",
+     "Cd ≈ 0.60–0.65 للتصريف الحر",
+     "سريان مستقر"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Torricelli with a discharge coefficient."
+   ],
+   "ex": {
+    "in": {
+     "Cd": 0.62,
+     "A": 0.01,
+     "g": 9.81,
+     "H": 2
+    },
+    "out": 0.0388,
+    "u": "m^3/s",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "civil.hydro.weir_rect",
+   "name": "Rectangular sharp-crested weir|هدار مستطيل حاد الحرف",
+   "discipline": "civil",
+   "sub": "hydraulics",
+   "formula": "Q = (2 / 3) * Cd * b * sqrt(2 * g) * H^(3 / 2)",
+   "vars": {
+    "Q": {
+     "n": "discharge|التصريف",
+     "u": "m^3/s",
+     "d": "L3 T-1"
+    },
+    "Cd": {
+     "n": "coefficient of discharge|معامل التصريف",
+     "u": "",
+     "d": ""
+    },
+    "b": {
+     "n": "crest length|طول الحرف",
+     "u": "m",
+     "d": "L"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    },
+    "H": {
+     "n": "head over the crest|العمق فوق الحرف",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Sharp-crested weir without end contractions",
+     "Cd ≈ 0.60–0.62",
+     "Approach velocity neglected"
+    ],
+    "ar": [
+     "هدار حاد الحرف بدون انقباضات جانبية",
+     "Cd ≈ 0.60–0.62",
+     "إهمال سرعة الاقتراب"
+    ]
+   },
+   "status": "verified",
+   "kind": "empirical",
+   "refs": [
+    "Francis formula form; Chow, Open-Channel Hydraulics."
+   ],
+   "ex": {
+    "in": {
+     "Cd": 0.61,
+     "b": 2,
+     "g": 9.81,
+     "H": 0.3
+    },
+    "out": 0.592,
+    "u": "m^3/s",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "civil.construction.rebar_unit_weight",
+   "name": "Unit weight of a round bar|وزن المتر الطولي لسيخ دائري",
+   "discipline": "civil",
+   "sub": "construction",
+   "formula": "W = 0.006165 * d^2",
+   "vars": {
+    "W": {
+     "n": "unit weight|الوزن لكل متر",
+     "u": "kg/m",
+     "d": "M L-1"
+    },
+    "d": {
+     "n": "bar diameter|قطر السيخ",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Solid round bar",
+     "Steel density 7850 kg/m³",
+     "d in mm, W in kg/m"
+    ],
+    "ar": [
+     "سيخ دائري مصمت",
+     "كثافة الحديد 7850 كجم/م³",
+     "d بالمليمتر والنتيجة كجم/م"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "skipDim": true,
+   "dimNote": {
+    "en": "The coefficient is π/4 × 7850 × 10⁻⁶ kg/m per mm², so the formula is exact but unit-bound.",
+    "ar": "المعامل = π/4 × 7850 × 10⁻⁶ كجم/م لكل مم²، فالصيغة دقيقة لكنها مرتبطة بالوحدات."
+   },
+   "refs": [
+    "Derived from W = (πd²/4) × 7850 kg/m³ with d in mm."
+   ],
+   "ex": {
+    "in": {
+     "d": 16
+    },
+    "out": 1.578,
+    "u": "kg/m",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "mech.torque_power",
+   "name": "Power from torque and speed|القدرة من العزم والسرعة",
+   "discipline": "mechanical",
+   "sub": "machine_design",
+   "formula": "P = 2 * pi * N * T",
+   "vars": {
+    "P": {
+     "n": "power|القدرة",
+     "u": "kW",
+     "d": "M L2 T-3"
+    },
+    "N": {
+     "n": "rotational speed|سرعة الدوران",
+     "u": "rpm",
+     "d": "T-1"
+    },
+    "T": {
+     "n": "torque|العزم",
+     "u": "N·m",
+     "d": "M L2 T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Steady rotation",
+     "Shaft power",
+     "Speed may be entered in rpm; it is converted to revolutions per second internally, which is why no /60 appears in the formula"
+    ],
+    "ar": [
+     "دوران مستقر",
+     "قدرة عمود",
+     "يمكن إدخال السرعة بالدورة/دقيقة وتُحوّل داخلياً إلى دورة/ثانية، لذلك لا يظهر /60 في الصيغة"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "P = ωT with ω = 2πN/60."
+   ],
+   "ex": {
+    "in": {
+     "N": 1450,
+     "T": 100
+    },
+    "out": 15.184,
+    "u": "kW",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "mech.conduction_plane",
+   "name": "Heat conduction through a plane wall|التوصيل خلال حائط مستوٍ",
+   "discipline": "mechanical",
+   "sub": "heat_transfer",
+   "formula": "q = k * A * dT / L",
+   "vars": {
+    "q": {
+     "n": "heat transfer rate|معدل انتقال الحرارة",
+     "u": "W",
+     "d": "M L2 T-3"
+    },
+    "k": {
+     "n": "thermal conductivity|التوصيل الحراري",
+     "u": "W/(m·K)",
+     "d": "M L T-3 Th-1"
+    },
+    "A": {
+     "n": "area|المساحة",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "dT": {
+     "n": "temperature difference|فرق درجة الحرارة",
+     "u": "K",
+     "d": "Th"
+    },
+    "L": {
+     "n": "thickness|السماكة",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Steady state",
+     "One-dimensional",
+     "Constant k"
+    ],
+    "ar": [
+     "حالة مستقرة",
+     "أحادي البعد",
+     "k ثابت"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Fourier's law for a plane wall."
+   ],
+   "ex": {
+    "in": {
+     "k": 0.6,
+     "A": 10,
+     "dT": 20,
+     "L": 0.2
+    },
+    "out": 600,
+    "u": "W",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "mech.convection",
+   "name": "Convective heat transfer|انتقال الحرارة بالحمل",
+   "discipline": "mechanical",
+   "sub": "heat_transfer",
+   "formula": "q = h * A * dT",
+   "vars": {
+    "q": {
+     "n": "heat transfer rate|معدل انتقال الحرارة",
+     "u": "W",
+     "d": "M L2 T-3"
+    },
+    "h": {
+     "n": "heat transfer coefficient|معامل انتقال الحرارة",
+     "u": "W/(m²·K)",
+     "d": "M T-3 Th-1"
+    },
+    "A": {
+     "n": "area|المساحة",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "dT": {
+     "n": "temperature difference|فرق درجة الحرارة",
+     "u": "K",
+     "d": "Th"
+    }
+   },
+   "assume": {
+    "en": [
+     "Newton's law of cooling",
+     "h constant over the surface"
+    ],
+    "ar": [
+     "قانون نيوتن للتبريد",
+     "h ثابت على السطح"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "q = hAΔT."
+   ],
+   "ex": {
+    "in": {
+     "h": 25,
+     "A": 2,
+     "dT": 15
+    },
+    "out": 750,
+    "u": "W",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "mech.radiation",
+   "name": "Net radiation exchange (grey surfaces)|التبادل الإشعاعي الصافي",
+   "discipline": "mechanical",
+   "sub": "heat_transfer",
+   "formula": "q = eps * sigma * A * (T1^4 - T2^4)",
+   "vars": {
+    "q": {
+     "n": "net heat transfer rate|صافي معدل انتقال الحرارة",
+     "u": "W",
+     "d": "M L2 T-3"
+    },
+    "eps": {
+     "n": "emissivity|الانبعاثية",
+     "u": "",
+     "d": ""
+    },
+    "sigma": {
+     "n": "Stefan–Boltzmann constant|ثابت شتيفان-بولتزمان",
+     "u": "W/(m^2·K^4)",
+     "d": "M T-3 Th-4"
+    },
+    "A": {
+     "n": "area|المساحة",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "T1": {
+     "n": "surface temperature (absolute)|درجة حرارة السطح (مطلقة)",
+     "u": "K",
+     "d": "Th"
+    },
+    "T2": {
+     "n": "surrounding temperature (absolute)|درجة حرارة المحيط (مطلقة)",
+     "u": "K",
+     "d": "Th"
+    }
+   },
+   "assume": {
+    "en": [
+     "Small grey body in a large enclosure",
+     "Temperatures must be absolute (K)",
+     "ε constant"
+    ],
+    "ar": [
+     "جسم رمادي صغير داخل حيّز كبير",
+     "درجات الحرارة مطلقة بالكلفن",
+     "ε ثابت"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Stefan–Boltzmann law; σ = 5.670374419×10⁻⁸ W/(m²·K⁴)."
+   ],
+   "ex": {
+    "in": {
+     "eps": 0.9,
+     "sigma": 5.670374419e-08,
+     "A": 1,
+     "T1": 400,
+     "T2": 300
+    },
+    "out": 893.1,
+    "u": "W",
+    "tol": 1
+   }
+  },
+  {
+   "id": "mech.ideal_gas",
+   "name": "Ideal gas law|قانون الغاز المثالي",
+   "discipline": "mechanical",
+   "sub": "thermodynamics",
+   "formula": "P * V = n * R * T",
+   "vars": {
+    "P": {
+     "n": "absolute pressure|الضغط المطلق",
+     "u": "kPa",
+     "d": "M L-1 T-2"
+    },
+    "V": {
+     "n": "volume|الحجم",
+     "u": "m^3",
+     "d": "L3"
+    },
+    "n": {
+     "n": "amount of substance|عدد المولات",
+     "u": "mol",
+     "d": "N"
+    },
+    "R": {
+     "n": "universal gas constant|ثابت الغازات العام",
+     "u": "J/(mol·K)",
+     "d": "M L2 T-2 Th-1 N-1"
+    },
+    "T": {
+     "n": "absolute temperature|درجة الحرارة المطلقة",
+     "u": "K",
+     "d": "Th"
+    }
+   },
+   "assume": {
+    "en": [
+     "Ideal gas behaviour",
+     "Absolute temperature and pressure",
+     "R = 8.314462618 J/(mol·K)"
+    ],
+    "ar": [
+     "سلوك غاز مثالي",
+     "درجة حرارة وضغط مطلقان",
+     "R = 8.314462618 جول/(مول·كلفن)"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Ideal gas law; CODATA value of R."
+   ],
+   "ex": {
+    "in": {
+     "P": 101.325,
+     "V": 0.022414,
+     "n": 1,
+     "R": 8.314462618
+    },
+    "out": 273.15,
+    "u": "K",
+    "tol": 0.1
+   }
+  },
+  {
+   "id": "mech.heat_duty",
+   "name": "Sensible heat duty|الحمل الحراري المحسوس",
+   "discipline": "mechanical",
+   "sub": "thermodynamics",
+   "formula": "Q = m * Cp * dT",
+   "vars": {
+    "Q": {
+     "n": "heat duty|الحمل الحراري",
+     "u": "kW",
+     "d": "M L2 T-3"
+    },
+    "m": {
+     "n": "mass flow rate|معدل التدفق الكتلي",
+     "u": "kg/s",
+     "d": "M T-1"
+    },
+    "Cp": {
+     "n": "specific heat capacity|الحرارة النوعية",
+     "u": "kJ/(kg·K)",
+     "d": "L2 T-2 Th-1"
+    },
+    "dT": {
+     "n": "temperature change|تغير درجة الحرارة",
+     "u": "K",
+     "d": "Th"
+    }
+   },
+   "assume": {
+    "en": [
+     "No phase change",
+     "Cp constant over the range"
+    ],
+    "ar": [
+     "بدون تغير طور",
+     "Cp ثابت خلال المدى"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Q = ṁ Cp ΔT."
+   ],
+   "ex": {
+    "in": {
+     "m": 2,
+     "Cp": 4.18,
+     "dT": 10
+    },
+    "out": 83.6,
+    "u": "kW",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "mech.spring_force",
+   "name": "Spring force (Hooke's law)|قوة الزنبرك (قانون هوك)",
+   "discipline": "mechanical",
+   "sub": "machine_design",
+   "formula": "F = k * x",
+   "vars": {
+    "F": {
+     "n": "force|القوة",
+     "u": "N",
+     "d": "M L T-2"
+    },
+    "k": {
+     "n": "spring stiffness|صلابة الزنبرك",
+     "u": "N/mm",
+     "d": "M T-2"
+    },
+    "x": {
+     "n": "deflection|الاستطاعة",
+     "u": "mm",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Linear elastic spring",
+     "Within the elastic range"
+    ],
+    "ar": [
+     "زنبرك مرن خطي",
+     "داخل المدى المرن"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "F = kx."
+   ],
+   "ex": {
+    "in": {
+     "k": 50,
+     "x": 10
+    },
+    "out": 500,
+    "u": "N",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "mech.natural_frequency",
+   "name": "Undamped natural frequency|التردد الطبيعي غير المخمد",
+   "discipline": "mechanical",
+   "sub": "vibrations",
+   "formula": "fn = (1 / (2 * pi)) * sqrt(k / m)",
+   "vars": {
+    "fn": {
+     "n": "natural frequency|التردد الطبيعي",
+     "u": "Hz",
+     "d": "T-1"
+    },
+    "k": {
+     "n": "stiffness|الصلابة",
+     "u": "N/m",
+     "d": "M T-2"
+    },
+    "m": {
+     "n": "mass|الكتلة",
+     "u": "kg",
+     "d": "M"
+    }
+   },
+   "assume": {
+    "en": [
+     "Single degree of freedom",
+     "No damping",
+     "Linear stiffness"
+    ],
+    "ar": [
+     "درجة حرية واحدة",
+     "بدون تخميد",
+     "صلابة خطية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "fn = (1/2π)√(k/m)."
+   ],
+   "ex": {
+    "in": {
+     "k": 1000,
+     "m": 10
+    },
+    "out": 1.5915,
+    "u": "Hz",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.ohms_law",
+   "name": "Ohm's law|قانون أوم",
+   "discipline": "electrical",
+   "sub": "circuits",
+   "formula": "V = I * R",
+   "vars": {
+    "V": {
+     "n": "voltage|الجهد",
+     "u": "V",
+     "d": "M L2 T-3 I-1"
+    },
+    "I": {
+     "n": "current|التيار",
+     "u": "A",
+     "d": "I"
+    },
+    "R": {
+     "n": "resistance|المقاومة",
+     "u": "Ω",
+     "d": "M L2 T-3 I-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Linear resistive element",
+     "DC or instantaneous values"
+    ],
+    "ar": [
+     "عنصر مقاومي خطي",
+     "قيم مستمرة أو لحظية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Ohm's law."
+   ],
+   "ex": {
+    "in": {
+     "I": 2,
+     "R": 10
+    },
+    "out": 20,
+    "u": "V",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.power",
+   "name": "Electrical power|القدرة الكهربائية",
+   "discipline": "electrical",
+   "sub": "circuits",
+   "formula": "P = V * I",
+   "vars": {
+    "P": {
+     "n": "power|القدرة",
+     "u": "W",
+     "d": "M L2 T-3"
+    },
+    "V": {
+     "n": "voltage|الجهد",
+     "u": "V",
+     "d": "M L2 T-3 I-1"
+    },
+    "I": {
+     "n": "current|التيار",
+     "u": "A",
+     "d": "I"
+    }
+   },
+   "assume": {
+    "en": [
+     "DC or unity power factor",
+     "Instantaneous values for AC"
+    ],
+    "ar": [
+     "تيار مستمر أو معامل قدرة = 1",
+     "قيم لحظية في التيار المتردد"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "P = VI."
+   ],
+   "ex": {
+    "in": {
+     "V": 230,
+     "I": 10
+    },
+    "out": 2300,
+    "u": "W",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.power_i2r",
+   "name": "Power in a resistor|القدرة في مقاومة",
+   "discipline": "electrical",
+   "sub": "circuits",
+   "formula": "P = I^2 * R",
+   "vars": {
+    "P": {
+     "n": "power|القدرة",
+     "u": "W",
+     "d": "M L2 T-3"
+    },
+    "I": {
+     "n": "current|التيار",
+     "u": "A",
+     "d": "I"
+    },
+    "R": {
+     "n": "resistance|المقاومة",
+     "u": "Ω",
+     "d": "M L2 T-3 I-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Pure resistance"
+    ],
+    "ar": [
+     "مقاومة صرفة"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Joule heating."
+   ],
+   "ex": {
+    "in": {
+     "I": 5,
+     "R": 8
+    },
+    "out": 200,
+    "u": "W",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.resistance_wire",
+   "name": "Resistance of a conductor|مقاومة موصل",
+   "discipline": "electrical",
+   "sub": "circuits",
+   "formula": "R = rho * L / A",
+   "vars": {
+    "R": {
+     "n": "resistance|المقاومة",
+     "u": "Ω",
+     "d": "M L2 T-3 I-2"
+    },
+    "rho": {
+     "n": "resistivity|المقاومية",
+     "u": "Ω·mm^2/m",
+     "d": "M L3 T-3 I-2"
+    },
+    "L": {
+     "n": "length|الطول",
+     "u": "m",
+     "d": "L"
+    },
+    "A": {
+     "n": "cross-sectional area|مساحة المقطع",
+     "u": "mm^2",
+     "d": "L2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Uniform conductor",
+     "Constant temperature",
+     "ρ for copper ≈ 0.0172 Ω·mm²/m at 20 °C"
+    ],
+    "ar": [
+     "موصل منتظم",
+     "درجة حرارة ثابتة",
+     "ρ للنحاس ≈ 0.0172 أوم·مم²/م عند 20 °م"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "R = ρL/A."
+   ],
+   "ex": {
+    "in": {
+     "rho": 0.0172,
+     "L": 50,
+     "A": 2.5
+    },
+    "out": 0.344,
+    "u": "Ω",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.three_phase_power",
+   "name": "Three-phase active power|القدرة الفعالة ثلاثية الطور",
+   "discipline": "electrical",
+   "sub": "power_systems",
+   "formula": "P = sqrt(3) * V * I * pf",
+   "vars": {
+    "P": {
+     "n": "active power|القدرة الفعالة",
+     "u": "kW",
+     "d": "M L2 T-3"
+    },
+    "V": {
+     "n": "line-to-line voltage|جهد الخط",
+     "u": "V",
+     "d": "M L2 T-3 I-1"
+    },
+    "I": {
+     "n": "line current|تيار الخط",
+     "u": "A",
+     "d": "I"
+    },
+    "pf": {
+     "n": "power factor|معامل القدرة",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "Balanced three-phase load",
+     "Sinusoidal supply",
+     "V is line-to-line"
+    ],
+    "ar": [
+     "حمل ثلاثي الطور متوازن",
+     "تغذية جيبية",
+     "V بين خطين"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "P = √3 V I cos φ."
+   ],
+   "ex": {
+    "in": {
+     "V": 400,
+     "I": 50,
+     "pf": 0.85
+    },
+    "out": 29.445,
+    "u": "kW",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "elec.energy_consumption",
+   "name": "Electrical energy consumption|استهلاك الطاقة الكهربائية",
+   "discipline": "electrical",
+   "sub": "power_systems",
+   "formula": "E = P * t",
+   "vars": {
+    "E": {
+     "n": "energy|الطاقة",
+     "u": "kWh",
+     "d": "M L2 T-2"
+    },
+    "P": {
+     "n": "power|القدرة",
+     "u": "kW",
+     "d": "M L2 T-3"
+    },
+    "t": {
+     "n": "time|الزمن",
+     "u": "h",
+     "d": "T"
+    }
+   },
+   "assume": {
+    "en": [
+     "Constant load over the period"
+    ],
+    "ar": [
+     "حمل ثابت خلال الفترة"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "E = Pt."
+   ],
+   "ex": {
+    "in": {
+     "P": 2,
+     "t": 5
+    },
+    "out": 10,
+    "u": "kWh",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "elec.capacitive_reactance",
+   "name": "Capacitive reactance|المقاومة السعوية",
+   "discipline": "electrical",
+   "sub": "circuits",
+   "formula": "Xc = 1 / (2 * pi * f * C)",
+   "vars": {
+    "Xc": {
+     "n": "capacitive reactance|المقاومة السعوية",
+     "u": "Ω",
+     "d": "M L2 T-3 I-2"
+    },
+    "f": {
+     "n": "frequency|التردد",
+     "u": "Hz",
+     "d": "T-1"
+    },
+    "C": {
+     "n": "capacitance|السعة",
+     "u": "µF",
+     "d": "M-1 L-2 T4 I2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Ideal capacitor",
+     "Sinusoidal steady state"
+    ],
+    "ar": [
+     "مكثف مثالي",
+     "حالة مستقرة جيبية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Xc = 1/(2πfC)."
+   ],
+   "ex": {
+    "in": {
+     "f": 50,
+     "C": 100
+    },
+    "out": 31.83,
+    "u": "Ω",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "phys.newton_second",
+   "name": "Newton's second law|قانون نيوتن الثاني",
+   "discipline": "physics",
+   "sub": "mechanics",
+   "formula": "F = m * a",
+   "vars": {
+    "F": {
+     "n": "force|القوة",
+     "u": "N",
+     "d": "M L T-2"
+    },
+    "m": {
+     "n": "mass|الكتلة",
+     "u": "kg",
+     "d": "M"
+    },
+    "a": {
+     "n": "acceleration|التسارع",
+     "u": "m/s^2",
+     "d": "L T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Inertial reference frame",
+     "Constant mass"
+    ],
+    "ar": [
+     "إطار مرجعي قصوري",
+     "كتلة ثابتة"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Newton's second law."
+   ],
+   "ex": {
+    "in": {
+     "m": 10,
+     "a": 9.81
+    },
+    "out": 98.1,
+    "u": "N",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "phys.weight",
+   "name": "Weight|الوزن",
+   "discipline": "physics",
+   "sub": "mechanics",
+   "formula": "W = m * g",
+   "vars": {
+    "W": {
+     "n": "weight|الوزن",
+     "u": "N",
+     "d": "M L T-2"
+    },
+    "m": {
+     "n": "mass|الكتلة",
+     "u": "kg",
+     "d": "M"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Local g; standard gravity is 9.80665 m/s²"
+    ],
+    "ar": [
+     "g المحلي؛ الجاذبية القياسية 9.80665 م/ث²"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "W = mg."
+   ],
+   "ex": {
+    "in": {
+     "m": 75,
+     "g": 9.80665
+    },
+    "out": 735.499,
+    "u": "N",
+    "tol": 0.01
+   }
+  },
+  {
+   "id": "phys.photon_energy",
+   "name": "Photon energy|طاقة الفوتون",
+   "discipline": "physics",
+   "sub": "quantum",
+   "formula": "E = h * f",
+   "vars": {
+    "E": {
+     "n": "energy|الطاقة",
+     "u": "J",
+     "d": "M L2 T-2"
+    },
+    "h": {
+     "n": "Planck constant|ثابت بلانك",
+     "u": "J·s",
+     "d": "M L2 T-1"
+    },
+    "f": {
+     "n": "frequency|التردد",
+     "u": "Hz",
+     "d": "T-1"
+    }
+   },
+   "assume": {
+    "en": [
+     "Single photon",
+     "h = 6.62607015×10⁻³⁴ J·s (exact since 2019)"
+    ],
+    "ar": [
+     "فوتون واحد",
+     "h = 6.62607015×10⁻³⁴ جول·ث (قيمة مضبوطة منذ 2019)"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Planck relation; SI defining constant."
+   ],
+   "ex": {
+    "in": {
+     "h": 6.62607015e-34,
+     "f": 500000000000000.0
+    },
+    "out": 3.313e-19,
+    "u": "J",
+    "tol": 1e-22
+   }
+  },
+  {
+   "id": "phys.mass_energy",
+   "name": "Mass–energy equivalence|تكافؤ الكتلة والطاقة",
+   "discipline": "physics",
+   "sub": "relativity",
+   "formula": "E = m * c^2",
+   "vars": {
+    "E": {
+     "n": "energy|الطاقة",
+     "u": "J",
+     "d": "M L2 T-2"
+    },
+    "m": {
+     "n": "mass|الكتلة",
+     "u": "kg",
+     "d": "M"
+    },
+    "c": {
+     "n": "speed of light in vacuum|سرعة الضوء في الفراغ",
+     "u": "m/s",
+     "d": "L T-1"
+    }
+   },
+   "assume": {
+    "en": [
+     "Rest mass energy",
+     "c = 299 792 458 m/s (exact)"
+    ],
+    "ar": [
+     "طاقة الكتلة السكونية",
+     "c = 299 792 458 م/ث (قيمة مضبوطة)"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Einstein mass–energy relation."
+   ],
+   "ex": {
+    "in": {
+     "m": 1,
+     "c": 299792458
+    },
+    "out": 8.98755e+16,
+    "u": "J",
+    "tol": 1000000000000.0
+   }
+  },
+  {
+   "id": "phys.pendulum",
+   "name": "Simple pendulum period|دورة البندول البسيط",
+   "discipline": "physics",
+   "sub": "mechanics",
+   "formula": "T = 2 * pi * sqrt(L / g)",
+   "vars": {
+    "T": {
+     "n": "period|الدورة",
+     "u": "s",
+     "d": "T"
+    },
+    "L": {
+     "n": "length|الطول",
+     "u": "m",
+     "d": "L"
+    },
+    "g": {
+     "n": "gravitational acceleration|تسارع الجاذبية",
+     "u": "m/s^2",
+     "d": "L T-2"
+    }
+   },
+   "assume": {
+    "en": [
+     "Small oscillations (typically < 15°)",
+     "Massless string, point mass"
+    ],
+    "ar": [
+     "اهتزازات صغيرة (أقل من 15° عادة)",
+     "خيط عديم الكتلة وكتلة نقطية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Simple pendulum, small-angle approximation."
+   ],
+   "ex": {
+    "in": {
+     "L": 1,
+     "g": 9.81
+    },
+    "out": 2.0064,
+    "u": "s",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "math.quadratic_root",
+   "name": "Quadratic formula (positive root)|القانون التربيعي (الجذر الموجب)",
+   "discipline": "math",
+   "sub": "algebra",
+   "formula": "x = (-b + sqrt(b^2 - 4 * a * c)) / (2 * a)",
+   "vars": {
+    "x": {
+     "n": "root|الجذر",
+     "u": "",
+     "d": ""
+    },
+    "a": {
+     "n": "coefficient of x²|معامل x²",
+     "u": "",
+     "d": ""
+    },
+    "b": {
+     "n": "coefficient of x|معامل x",
+     "u": "",
+     "d": ""
+    },
+    "c": {
+     "n": "constant term|الحد الثابت",
+     "u": "",
+     "d": ""
+    }
+   },
+   "assume": {
+    "en": [
+     "a ≠ 0",
+     "Returns the root with the positive square root"
+    ],
+    "ar": [
+     "a ≠ 0",
+     "يعيد الجذر الموجب"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Quadratic formula."
+   ],
+   "ex": {
+    "in": {
+     "a": 1,
+     "b": -3,
+     "c": 2
+    },
+    "out": 2,
+    "u": "",
+    "tol": 1e-09
+   }
+  },
+  {
+   "id": "math.circle_area",
+   "name": "Area of a circle|مساحة الدائرة",
+   "discipline": "math",
+   "sub": "geometry",
+   "formula": "A = pi * r^2",
+   "vars": {
+    "A": {
+     "n": "area|المساحة",
+     "u": "m^2",
+     "d": "L2"
+    },
+    "r": {
+     "n": "radius|نصف القطر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Euclidean geometry"
+    ],
+    "ar": [
+     "هندسة إقليدية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Area of a circle."
+   ],
+   "ex": {
+    "in": {
+     "r": 2
+    },
+    "out": 12.566,
+    "u": "m^2",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "math.sphere_volume",
+   "name": "Volume of a sphere|حجم الكرة",
+   "discipline": "math",
+   "sub": "geometry",
+   "formula": "V = 4 / 3 * pi * r^3",
+   "vars": {
+    "V": {
+     "n": "volume|الحجم",
+     "u": "m^3",
+     "d": "L3"
+    },
+    "r": {
+     "n": "radius|نصف القطر",
+     "u": "m",
+     "d": "L"
+    }
+   },
+   "assume": {
+    "en": [
+     "Euclidean geometry"
+    ],
+    "ar": [
+     "هندسة إقليدية"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Volume of a sphere."
+   ],
+   "ex": {
+    "in": {
+     "r": 1
+    },
+    "out": 4.18879,
+    "u": "m^3",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "chem.dilution",
+   "name": "Dilution relation|علاقة التخفيف",
+   "discipline": "chemical",
+   "sub": "process",
+   "formula": "C1 * V1 = C2 * V2",
+   "vars": {
+    "C1": {
+     "n": "initial concentration|التركيز الابتدائي",
+     "u": "mol/L",
+     "d": "N L-3"
+    },
+    "V1": {
+     "n": "initial volume|الحجم الابتدائي",
+     "u": "L",
+     "d": "L3"
+    },
+    "C2": {
+     "n": "final concentration|التركيز النهائي",
+     "u": "mol/L",
+     "d": "N L-3"
+    },
+    "V2": {
+     "n": "final volume|الحجم النهائي",
+     "u": "L",
+     "d": "L3"
+    }
+   },
+   "assume": {
+    "en": [
+     "Conserved amount of solute",
+     "Complete mixing",
+     "No reaction"
+    ],
+    "ar": [
+     "كمية المذاب محفوظة",
+     "خلط كامل",
+     "بدون تفاعل"
+    ]
+   },
+   "status": "verified",
+   "kind": "exact",
+   "refs": [
+    "Mass balance for dilution."
+   ],
+   "ex": {
+    "in": {
+     "C1": 2,
+     "V1": 0.5,
+     "C2": 0.5
+    },
+    "out": 2,
+    "u": "L",
+    "tol": 0.001
+   }
+  },
+  {
+   "id": "chem.molarity",
+   "name": "Molar concentration|التركيز المولي",
+   "discipline": "chemical",
+   "sub": "process",
+   "formula": "C = n / V",
+   "vars": {
+    "C": {
+     "n": "concentration|التركيز",
+     "u": "mol/L",
+     "d": "N L-3"
+    },
+    "n": {
+     "n": "amount of solute|كمية المذاب",
+     "u": "mol",
+     "d": "N"
+    },
+    "V": {
+     "n": "solution volume|حجم المحلول",
+     "u": "L",
+     "d": "L3"
+    }
+   },
+   "assume": {
+    "en": [
+     "Solution volume, not solvent volume"
+    ],
+    "ar": [
+     "حجم المحلول وليس حجم المذيب"
+    ]
+   },
+   "status": "verified",
+   "kind": "definition",
+   "refs": [
+    "Definition of molarity."
+   ],
+   "ex": {
+    "in": {
+     "n": 0.5,
+     "V": 2
+    },
+    "out": 0.25,
+    "u": "mol/L",
+    "tol": 0.001
+   }
+  }
+ ]
+}
