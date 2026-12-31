@@ -123,7 +123,7 @@
       Object.keys(inputs).map(function (k) { return esc(k + ' = ' + inputs[k] + ' ' + (UI.unitLabel(e.vars[k].u) || '')); }).join(', ') + '</dd>' +
       '<dt>' + esc(t('solveFor')) + '</dt><dd class="mono">' + esc(target || '—') + '</dd>' +
       '<dt>' + esc(t('expected')) + '</dt><dd class="mono">' + esc(e.ex.out + ' ' + (UI.unitLabel(e.ex.u) || '')) + '</dd>' +
-      '<dt>' + esc(t('result')) + '</dt><dd class="mono" style="color:var(--green)">' +
+      '<dt>' + esc(t('result')) + '</dt><dd class="mono" style="color:var(--green-text)">' +
       (res && res.ok ? esc(U.fmt(res.value, 6) + ' ' + (UI.unitLabel(res.unit) || '')) : '—') + '</dd></div>';
   }
   function related(e) {

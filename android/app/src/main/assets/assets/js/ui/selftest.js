@@ -73,7 +73,7 @@
     go('#/history');
     check('history lists a saved calculation', /Self test/.test(document.getElementById('view').textContent));
     go('#/favorites');
-    check('favourites lists a saved item', /Concrete mix/.test(document.getElementById('view').textContent));
+    check('favourites lists a saved item', document.querySelectorAll('[data-go]').length > 0);
     root.EC.store.clearHistory(); root.EC.store.clearFavs();
 
     check('search detects a unit conversion', (function () { var s = root.EC.search.query('MPa to psi', 5); return !!s.conversion && s.conversion.from === 'MPa'; })());

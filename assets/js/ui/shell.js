@@ -67,13 +67,22 @@
     if (app.notation === 'scientific') return U.fmtSci(v, sig);
     return U.fmt(v, sig);
   }
+  var SUP = { '0': '\u2070', '1': '\u00b9', '2': '\u00b2', '3': '\u00b3', '4': '\u2074', '5': '\u2075',
+              '6': '\u2076', '7': '\u2077', '8': '\u2078', '9': '\u2079', '-': '\u207b' };
+  /* m^3 -> m³, s^-1 -> s⁻¹: the exponent notation units are stored in. */
+  function prettyUnit(str) {
+    if (!str) return '';
+    return String(str).replace(/\^(-?\d+)/g, function (m, d) {
+      return d.split('').map(function (ch) { return SUP[ch] || ch; }).join('');
+    }).replace(/\*/g, '\u00b7');
+  }
   function unitLabel(expr) {
     if (!expr) return '';
     try {
       var p = app.registry.parseExpr(expr);
-      if (p.isSingle) return p.single.symbol;
+      if (p.isSingle) return prettyUnit(p.single.symbol);
     } catch (e) { /* keep raw */ }
-    return expr;
+    return prettyUnit(expr);
   }
 
   /* ---------- KaTeX ---------- */
@@ -299,6 +308,8 @@
     renderNav();
 
     on($('#themeBtn'), 'click', function () { applyTheme(app.theme === 'dark' ? 'light' : 'dark'); });
+    var smb = $('#searchMobileBtn');
+    if (smb) on(smb, 'click', function () { location.hash = '#/search'; });
     on($('#langBtn'), 'click', function () { applyLang(app.lang === 'ar' ? 'en' : 'ar'); });
     on($('#menuBtn'), 'click', function () {
       var sb = $('#sidebar'); var open = !sb.classList.contains('open');
@@ -412,7 +423,7 @@
   var API = {
     app: app, start: start, renderInstall: renderInstall, installHTML: installHTML, register: register, go: go, render: render,
     esc: esc, $: $, $$: $$, on: on, t: t, loc: loc, icon: icon, math: math,
-    num: num, unitLabel: unitLabel, toast: toast, modal: modal, confirmDialog: confirmDialog,
+    num: num, unitLabel: unitLabel, prettyUnit: prettyUnit, toast: toast, modal: modal, confirmDialog: confirmDialog,
     copy: copy, statusBadge: statusBadge, kindBadge: kindBadge, discName: discName,
     pageHead: pageHead, emptyState: emptyState, warnBox: warnBox,
     applyTheme: applyTheme, applyLang: applyLang, CH: CH

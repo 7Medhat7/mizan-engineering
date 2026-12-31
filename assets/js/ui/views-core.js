@@ -234,10 +234,10 @@
         }
         last = { v: v, from: fEl.value, to: tEl.value, res: res };
         $('#cResult').innerHTML =
-          '<div class="result-hero"><div class="hint">' + esc(U.fmt(v, prec)) + ' ' + esc(UI.unitLabel(fEl.value)) + ' =</div>' +
+          '<div class="result-hero"><div class="hint"><bdi dir="ltr">' + esc(U.fmt(v, prec)) + ' ' + esc(UI.unitLabel(fEl.value)) + ' =</bdi></div>' +
           '<div class="result-value">' + U.fmt(res.value, prec) + ' <span class="u">' + esc(UI.unitLabel(tEl.value)) + '</span></div>' +
           '<div class="chips" style="margin-top:var(--s3)">' + (res.exact ? '<span class="badge badge-green">' + esc(t('exactConv')) + '</span>' : '<span class="badge badge-amber">' + esc(t('approxConv')) + '</span>') +
-          '<span class="badge badge-grey">' + esc(res.dimLabel) + '</span>' +
+          '<span class="badge badge-grey">' + esc(U.dimLabelIn ? U.dimLabelIn(res.dim, app.lang) : res.dimLabel) + '</span>' +
           '<button class="btn btn-sm btn-ghost" id="cCopy">' + UI.icon('copy', 14) + esc(t('copy')) + '</button></div></div>' +
           (res.affine ? '<div class="hint" style="margin-top:var(--s2)">' + esc(t('affineNote')) + '</div>' : '');
         on($('#cCopy'), 'click', function () { UI.copy(U.fmt(res.value, prec) + ' ' + UI.unitLabel(tEl.value)); });

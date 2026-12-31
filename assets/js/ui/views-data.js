@@ -91,9 +91,6 @@
           return e ? '<div class="list-row" data-go="#/equation/' + id + '"><div class="grow"><div class="title truncate">' + esc(loc(e.name)) + '</div></div></div>' : '';
         }).join('') + '</div>' : '') + '</section>';
     }).join('') + '</div>';
-    app.afterRender = function () {
-      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
-    };
     return html;
   }
 
@@ -218,13 +215,37 @@
   function searchView(q) {
     var term = q.q || '';
     var res = term ? root.EC.search.query(term, 20) : { groups: [], conversion: null, total: 0 };
-    var html = UI.pageHead({ title: t('search') + ': ' + term, sub: (res.total || 0) + ' ' + t('results'), crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('search') }] });
+    var html = UI.pageHead({ title: t('search') + (term ? ': ' + term : ''), sub: (res.total || 0) + ' ' + t('results'), crumbs: [{ label: t('dashboard'), route: '#/dashboard' }, { label: t('search') }] });
+    html += '<form class="card search-page" id="searchPageForm" role="search" style="margin-bottom:var(--s4)">' +
+      '<input id="pageSearch" type="search" autocomplete="off" value="' + esc(term) + '" placeholder="' + esc(t('searchPlaceholder')) + '" aria-label="' + esc(t('search')) + '">' +
+      '<button class="btn btn-primary" type="submit">' + esc(t('search')) + '</button></form>';
     if (res.conversion) {
       var c = app.registry.convert(res.conversion.value, res.conversion.from, res.conversion.to);
       html += '<div class="card" style="margin-bottom:var(--s4)"><div class="card-head"><h3>' + esc(t('conversionDetected')) + '</h3></div>' +
         '<div class="result-hero"><div class="result-value">' + U.fmt(c.value, 8) + ' <span class="u">' + esc(res.conversion.to) + '</span></div>' +
-        '<div class="hint">' + esc(res.conversion.value + ' ' + res.conversion.from + ' = ' + U.fmt(c.value, 8) + ' ' + res.conversion.to) + '</div></div></div>';
+        '<div class="hint"><bdi dir="ltr">' + esc(res.conversion.value + ' ' + res.conversion.from + ' = ' + U.fmt(c.value, 8) + ' ' + res.conversion.to) + '</bdi></div></div></div>';
     }
+    app.afterRender = function () {
+      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
+      var box = document.getElementById('pageSearch');
+      var form = document.getElementById('searchPageForm');
+      if (box) {
+        var timer = null;
+        on(box, 'input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            location.hash = '#/search' + (box.value.trim() ? '?q=' + encodeURIComponent(box.value.trim()) : '');
+          }, 220);
+        });
+        if (form) on(form, 'submit', function (e) {
+          e.preventDefault();
+          location.hash = '#/search' + (box.value.trim() ? '?q=' + encodeURIComponent(box.value.trim()) : '');
+        });
+        box.focus();
+        box.setSelectionRange(box.value.length, box.value.length);
+      }
+    };
+    if (!term) return html + UI.emptyState('search', t('emptySearch'), t('emptySearchSub'));
     if (!res.groups.length) return html + UI.emptyState('search', t('emptySearch'), t('emptySearchSub'));
     html += res.groups.map(function (g) {
       return '<section class="card" style="margin-bottom:var(--s4)"><div class="card-head"><h3>' + esc(t('kind_' + g.kind)) + '</h3><div class="spacer"></div><span class="hint">' + g.items.length + '</span></div><div class="list">' +
@@ -232,9 +253,6 @@
           return '<div class="list-row" data-go="' + esc(it.route) + '"><div class="grow"><div class="title truncate">' + esc(loc(it.title)) + '</div><div class="meta truncate">' + esc(it.sub || '') + '</div></div></div>';
         }).join('') + '</div></section>';
     }).join('');
-    app.afterRender = function () {
-      $$('[data-go]').forEach(function (el) { on(el, 'click', function () { location.hash = el.getAttribute('data-go').slice(1); }); });
-    };
     return html;
   }
 

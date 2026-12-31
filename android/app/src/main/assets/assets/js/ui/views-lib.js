@@ -82,7 +82,7 @@
       actions: '<a class="btn btn-sm btn-primary" href="#/solve/' + e.id + '">' + UI.icon('calculator', 15) + esc(t('openSolver')) + '</a>' +
         '<button class="btn btn-sm" id="dFav">' + UI.icon('star', 15) + esc(fav ? t('removeFav') : t('addFav')) + '</button>'
     });
-    html += '<div class="grid" style="grid-template-columns:1.5fr 1fr;align-items:start"><div>' +
+    html += '<div class="grid split-main"><div>' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('formula')) + '</h3><div class="spacer"></div>' + UI.kindBadge(e.kind) + UI.statusBadge(e.status) + '</div>' +
       '<div class="formula-box math">' + UI.math(texOf(e), true) + '</div>' +
       '<div class="mono" style="margin-top:var(--s3);color:var(--text-3)">' + esc(e.formula) + '</div>' +
@@ -144,7 +144,7 @@
       crumbs: [{ label: t('equations'), route: '#/equations' }, { label: loc(e.name), route: '#/equation/' + e.id }, { label: t('openSolver') }],
       actions: '<button class="btn btn-sm" id="sExample">' + esc(t('tryExample')) + '</button>'
     });
-    html += '<div class="grid" style="grid-template-columns:1fr 1.2fr;align-items:start">' +
+    html += '<div class="grid split-even">' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('inputs')) + '</h3></div>' +
       '<div class="formula-box math" style="margin-bottom:var(--s4)">' + UI.math(texOf(e), true) + '</div>' +
       '<div class="field" style="margin-bottom:var(--s3)"><label for="sTarget">' + esc(t('solveFor')) + '</label>' +
@@ -342,7 +342,7 @@
         '<button class="btn btn-sm" id="kPrint">' + UI.icon('print', 15) + esc(t('print')) + '</button>' +
         '<button class="btn btn-sm" id="kCsv">' + UI.icon('download', 15) + esc(t('exportCsv')) + '</button>'
     });
-    html += '<div class="grid" style="grid-template-columns:1fr 1.15fr;align-items:start">' +
+    html += '<div class="grid split-even">' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('inputs')) + '</h3></div><div id="kFields">' +
       c.fields.map(function (f) { return fieldHtml(f); }).join('') +
       '</div><div class="chips" style="margin-top:var(--s4)"><button class="btn btn-primary" id="kGo">' + esc(t('calculate')) + '</button>' +

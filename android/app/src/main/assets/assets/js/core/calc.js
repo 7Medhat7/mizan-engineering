@@ -211,7 +211,7 @@
       results: {
         dryVolume: r(dry, 'm^3'), cementVol: r(cementVol, 'm^3'), cementMass: r(cementMass, 'kg'),
         bags: r(cementMass / 50, ''), sandVol: r(dry * i.s / parts, 'm^3'), aggVol: r(dry * i.a / parts, 'm^3'),
-        water: r(cementMass * i.wc, 'L')
+        water: r(cementMass * i.wc / 1000, 'L')
       },
       steps: [
         { en: 'Dry volume = wet volume × dry factor', ar: 'الحجم الجاف = الحجم الرطب × معامل الحجم الجاف' },
@@ -285,7 +285,7 @@
   };
 
   C.painting = function (i) {
-    var litres = i.area * i.coats / i.coverage;
+    var litres = i.area * i.coats / i.coverage / 1000;   // m3
     return {
       results: { litres: r(litres, 'L'), litresWaste: r(litres * (1 + i.waste / 100), 'L') },
       steps: [{ en: 'Litres = area × coats / coverage', ar: 'اللترات = المساحة × عدد الأوجه / التغطية' }],
@@ -374,7 +374,7 @@
     var A = Math.PI * i.D * i.D / 4;
     var Q = A * i.V;
     return {
-      results: { A: r(A, 'm^2'), Q: r(Q, 'm^3/s'), Q_ls: r(Q * 1000, 'L/s') },
+      results: { A: r(A, 'm^2'), Q: r(Q, 'm^3/s'), Q_ls: r(Q, 'L/s') },
       steps: [{ en: 'Q = A V with A = πD²/4', ar: 'Q = A V مع A = πD²/4' }]
     };
   };
@@ -468,7 +468,7 @@
     var Rth = i.L / (i.k * i.A);
     var q = i.dT / Rth;
     return {
-      results: { q: r(q, 'W'), R: r(Rth, 'K/W'), flux: r(q / i.A, 'W/(m^2·K)') },
+      results: { q: r(q, 'W'), R: r(Rth, 'K/W'), flux: r(q / i.A, 'W/m^2') },
       steps: [{ en: 'R = L/(kA); q = ΔT/R', ar: 'R = L/(kA) و q = ΔT/R' }]
     };
   };
