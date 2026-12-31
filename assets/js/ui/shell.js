@@ -194,7 +194,8 @@
         { id: 'calculators', icon: 'calculator', label: 'calculators', route: '#/calculators' },
         { id: 'settings', icon: 'gear2', label: 'settings', route: '#/settings' }
       ].map(function (it) {
-        return '<button data-route="' + it.route + '" data-nav="' + it.id + '">' + icon(it.icon, 20) + '<span>' + esc(t(it.label)) + '</span></button>';
+        var short = t('navShort_' + it.id);
+        return '<button data-route="' + it.route + '" data-nav="' + it.id + '">' + icon(it.icon, 20) + '<span>' + esc(short && short.indexOf('navShort_') !== 0 ? short : t(it.label)) + '</span></button>';
       }).join('');
       $$('button', bottom).forEach(function (b) {
         on(b, 'click', function () { location.hash = b.getAttribute('data-route').slice(1); });

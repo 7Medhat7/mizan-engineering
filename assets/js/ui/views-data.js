@@ -82,10 +82,13 @@
     });
     html += '<div class="card" style="margin-bottom:var(--s4)">' + UI.warnBox(t('codesNote'), 'info') + '</div>';
     html += '<div class="grid grid-2">' + app.data.codes.codes.map(function (c) {
-      return '<section class="card"><div class="card-head"><div><h3>' + esc(c.id) + '</h3><div class="sub">' + esc(c.body) + '</div></div><div class="spacer"></div><span class="badge badge-grey">' + esc(c.region) + '</span></div>' +
+      return '<section class="card"><div class="card-head"><div><h3>' + esc(c.id) + '</h3><div class="sub">' + esc(c.body) + '</div></div><div class="spacer"></div><span class="badge badge-grey">' + esc(app.lang === 'ar' && c.region_ar ? c.region_ar : c.region) + '</span></div>' +
         '<p style="font-size:13px;color:var(--text-2)">' + esc(c.name) + '</p>' +
         '<p style="font-size:13px;margin-top:var(--s2)">' + esc(loc(c.scope)) + '</p>' +
-        '<div class="chips" style="margin-top:var(--s3)">' + c.topics.map(function (tp) { return '<span class="badge badge-blue">' + esc(tp) + '</span>'; }).join('') + '</div>' +
+        '<div class="chips" style="margin-top:var(--s3)">' + c.topics.map(function (tp, ti) {
+          var label = (app.lang === 'ar' && c.topics_ar && c.topics_ar[ti]) ? c.topics_ar[ti] : tp;
+          return '<span class="badge badge-blue">' + esc(label) + '</span>';
+        }).join('') + '</div>' +
         (c.equations && c.equations.length ? '<div class="section-title">' + esc(t('linkedEquations')) + '</div><div class="list">' + c.equations.map(function (id) {
           var e = app.data.equations.equations.filter(function (x) { return x.id === id; })[0];
           return e ? '<div class="list-row" data-go="#/equation/' + id + '"><div class="grow"><div class="title truncate">' + esc(loc(e.name)) + '</div></div></div>' : '';

@@ -541,10 +541,13 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
   .swap-btn { justify-self: center; margin: -4px 0; }
   .dash-grid-3 { grid-template-columns: 1fr; }
 }
-@media (max-width: 640px) {
-  :root { --topbar-h: 60px; }
+@media (max-width: 900px) {
   .searchbar { display: none; }
   .icon-btn.search-mobile { display: grid; }
+}
+@media (max-width: 640px) {
+  :root { --topbar-h: 60px; }
+
   .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .page-head h1 { font-size: var(--fs-xl); }

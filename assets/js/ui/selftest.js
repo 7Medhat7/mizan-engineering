@@ -105,6 +105,11 @@
           if (r.width > 0 && (r.right > vw + 1 || r.left < -1)) escaped.push((b.textContent || '').trim().slice(0, 10) + ':' + Math.round(r.left) + '-' + Math.round(r.right));
         });
         check('bottom nav fits the viewport: ' + name, escaped.length === 0, escaped.join(', ') + ' vw=' + vw);
+        var cut = [];
+        Array.prototype.forEach.call(nav.querySelectorAll('button span'), function (sp) {
+          if (sp.scrollWidth > sp.clientWidth + 1) cut.push((sp.textContent || '').trim() + ' ' + sp.scrollWidth + '>' + sp.clientWidth);
+        });
+        check('bottom nav labels are not truncated: ' + name, cut.length === 0, cut.join(', '));
       }
       // tap targets: nothing interactive smaller than 32px in either direction
       var small = [], matched = 0;
@@ -150,11 +155,11 @@
       UI.applyLang(was); go('#/convert?from=MPa&to=psi&value=25');
       return okBadge;
     })());
-    check('mobile search button shows only on narrow screens', (function () {
+    check('search collapses to a button below 900px', (function () {
       var btn = document.getElementById('searchMobileBtn');
       if (!btn) return false;
       var shown = getComputedStyle(btn).display !== 'none';
-      return shown === (root.innerWidth <= 640);
+      return shown === (root.innerWidth <= 900);
     })());
     go('#/search');
     check('search page offers its own input', !!document.getElementById('pageSearch'));
