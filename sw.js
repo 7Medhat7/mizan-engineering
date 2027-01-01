@@ -1,6 +1,6 @@
 /* Mizan service worker: precache the whole app so it runs with no network.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'mizan-v4';
+const CACHE_VERSION = 'mizan-v7';
 const PRECACHE = [
   './',
   './index.html',
