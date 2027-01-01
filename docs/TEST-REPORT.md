@@ -51,3 +51,17 @@ validation in both languages; and no uncaught JavaScript errors on any route.
 - Layout is checked at 320, 390, 768, 1024 and 1440 px. Tablets in landscape and foldables were
   not covered.
 - The APK is verified with `apksigner verify` and installed by hand; no instrumentation tests.
+
+## Deliverables built from this branch
+
+| Artefact | Path | SHA-256 |
+| --- | --- | --- |
+| Signed APK, rebuilt from commit `b7a35dc` with the hardened WebView | `/downloads/mizan-1.0.0-remediation.apk` | see the delivery message |
+| Source archive | `/downloads/mizan-remediation-source.zip` | see the delivery message |
+
+The APK was rebuilt in this order: `./sync-android.sh` (web build into Android assets),
+`javac` + `d8` against `android-34` for `MainActivity`, assets and `classes.dex` added to the
+base APK, `zipalign -f 4`, `apksigner sign`, then `apksigner verify`. Signature certificate:
+`CN=Mizan, OU=Engineering, O=AHMED MEDHAT, L=Alexandria, ST=Alexandria, C=EG`, SHA-256
+`f6fb2cdc3ed3befa66b4e003840f4615c0c91e6f7b5c6dd6c4f15d74e13a02ff`. The packaged assets were
+compared byte for byte with the web build (58 files, identical).
