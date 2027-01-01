@@ -56,7 +56,7 @@ validation in both languages; and no uncaught JavaScript errors on any route.
 
 | Artefact | Path | SHA-256 |
 | --- | --- | --- |
-| Signed APK, rebuilt from commit `9a3cbae` with the hardened WebView | `/downloads/mizan-1.0.0-remediation.apk` | `a0e0ee7b7965501e9dab2459efeedd53b636a627831e8097631d3e19d09fa61c` |
+| Signed APK, rebuilt from commit `b7a35dc` (the two later commits change documentation only) with the hardened WebView | `/downloads/mizan-1.0.0-remediation.apk` | `a0e0ee7b7965501e9dab2459efeedd53b636a627831e8097631d3e19d09fa61c` |
 | Source archive | `/downloads/mizan-remediation-source.zip` | `7279ab0649559f68c0cda1e086dbd65e53339133f6e979d5f4a7d09e81fc5221` |
 
 The APK was rebuilt in this order: `./sync-android.sh` (web build into Android assets),
