@@ -20,7 +20,7 @@ Verification status vocabulary used throughout, and shown in the interface:
 | `beam_ss`, `beam_cantilever`, `beam_point_offset` | `M = wL^2/8`, `PL/4`, cantilever `wL^2/2`; deflection `5wL^4/384EI` | exact | Closed-form values recomputed in tests |
 | `section_rect`, `section_circle`, `section_hollow_rect`, `section_ishape`, `section_tshape` | Parallel-axis theorem | exact | `I`, `Z`, `r` against hand values for each shape |
 | `bending_stress`, `shear_stress_rect` | `sigma = M/Z`, `tau = 1.5 V/A` | exact | Boundary values at the neutral axis and extreme fibre |
-| `euler_buckling` | `Pcr = pi^2 EI/(K L)^2` | cited | Slenderness limit reported with the result; no inelastic branch is claimed |
+| `euler_buckling` | `Pcr = pi^2 EI/(K L)^2`, `lambda = KL/r` | cited | `lambda` is reported with the result and a warning says the formula holds for elastic slender members and must be checked against the code limit; no inelastic branch is claimed |
 
 Euler buckling states that it is an elastic-buckling result and that it stops being valid below
 the transition slenderness. No code curve is drawn.
@@ -29,8 +29,8 @@ the transition slenderness. No code curve is drawn.
 
 | Calculator | Basis | Status | Check |
 | --- | --- | --- | --- |
-| `rc_beam_flexure` | Rectangular stress block, `As = M/(phi fy (d - a/2))` | cited (ACI 318 form) | Hand values; `phi` stated; tension-controlled assumption stated with the check |
-| `rc_column_axial` | `Pn = 0.85 fc (Ag - Ast) + fy Ast` | cited | Hand values; the 0.80/0.85 reduction is shown as an input, not baked in silently |
+| `rc_beam_flexure` | Singly reinforced lever-arm approximation `As = M/(0.9 fy d)` with `As,min = max(0.26 fctm/fy, 0.0013) b d` (EN 1992-1-1) | approximate + cited | Hand values; the calculator states in its result that the 0.9d lever arm is an approximation and that the section must be verified with the governing code. `rho > 4%` warns that the section is too small |
+| `rc_column_axial` | `Pn = 0.85 fc (Ag - As) + fy As`, `Pn,max = 0.80 Pn` (tied column, ACI form) | cited | Hand values; the result states that biaxial bending, slenderness and the strength-reduction factor are not included |
 | `footing_pressure` | `P/A +- M/Z` with middle-third limits | exact + cited | Four cases: concentric, uniaxial inside kern, uniaxial outside kern, overturning |
 
 `f'c` and cube strength are linked only through a stated empirical relationship (~0.8, spread
@@ -59,8 +59,8 @@ than add factors that cannot be tied to one published formulation per method. It
 calculator and in the audit.
 
 `settlement_elastic`, `earth_pressure`, `consolidation` are labelled by kind: elastic settlement is
-approximate (it ignores layering), earth pressure is cited (Rankine/Coulomb), consolidation is
-cited (Terzaghi one-dimensional).
+approximate (it ignores layering), `earth_pressure` is Rankine with dry cohesionless backfill and
+no wall friction, and says so, and consolidation is the Terzaghi one-dimensional form.
 
 ## Hydraulics
 
@@ -72,7 +72,7 @@ cited (Terzaghi one-dimensional).
 | `open_channel` | Manning `Q = (1/n) A R^(2/3) S^(1/2)` | cited |
 | `orifice` | `Q = Cd A sqrt(2 g H)` | cited |
 
-Colebrook is solved, not approximated by Swamee-Jain, and the residual is reported.
+Colebrook-White is solved iteratively rather than replaced by the Swamee-Jain explicit approximation, and a Reynolds number below 4000 raises the transitional-range warning. The residual of the iteration is not printed; only the resulting `f` is reported.
 
 ## Construction quantities
 

@@ -18,9 +18,11 @@ The browser self test walks every route, drives the real controls and prints a J
 | Suite | Result |
 | --- | --- |
 | `node tests/run-tests.js` | 2331 passed, 0 failed |
-| Browser self test, 390 px, Arabic, dark | 479 checks, 0 failures |
-| Browser self test, 1440 px, English, light | 383 checks, 0 failures |
-| Browser self test, 320 px and 768 px | 479 checks each, 0 failures (run earlier in this branch, before the validation rules; the rules add no layout) |
+| Browser self test, 390 px, Arabic, dark | 485 checks, 0 failures |
+| Browser self test, 320 px, English, light | 485 checks, 0 failures |
+| Browser self test, 768 px, English, light | 485 checks, 0 failures |
+| Browser self test, 1440 px, English, light | 389 checks, 0 failures |
+| Browser self test, 1024 px, English, dark | 389 checks, 0 failures |
 
 ## What the engine suite covers
 
