@@ -29,6 +29,11 @@
 
   --sidebar-w: 258px;
   --topbar-h: 68px;
+  /* the bottom bar's real rendered height is written here by the shell; the
+     fallback is only used before the first measurement */
+  --bottomnav-h: 64px;
+  --bottomnav-measured: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --ease: cubic-bezier(.4, .1, .2, 1);
 }
 
@@ -528,7 +533,10 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
   .bottomnav {
     position: fixed; inset-block-end: 0; inset-inline: 0; z-index: 30;
     display: flex; justify-content: space-around; align-items: center;
-    height: 64px; padding-block: 6px;
+    /* the height is a floor, not a cap: if a label wraps or the platform asks
+       for a taller target the bar grows and the page padding follows it */
+    min-height: var(--bottomnav-h);
+    padding-block: 6px calc(6px + var(--safe-bottom));
     background: color-mix(in srgb, var(--surface) 92%, transparent);
     border-top: 1px solid var(--border); backdrop-filter: blur(14px);
   }
@@ -586,7 +594,7 @@ html[dir="rtl"] .section-title { letter-spacing: 0; }
 }
 .app-footer p { max-width: 92ch; }
 @media (max-width: 900px) {
-  .app-footer { padding-inline: var(--s4); padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + var(--s4)); }
+  .app-footer { padding-inline: var(--s4); padding-bottom: calc(var(--bottomnav-measured) + var(--safe-bottom) + var(--s4)); }
 }
 @media (max-width: 1100px) {
   /* a wide table becomes one stacked block per row: nothing may be clipped */

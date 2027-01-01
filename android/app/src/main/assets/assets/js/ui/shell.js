@@ -217,6 +217,37 @@
       $$('button', bottom).forEach(function (b) {
         on(b, 'click', function () { location.hash = b.getAttribute('data-route').slice(1); });
       });
+      watchBottomNav();
+    }
+  }
+
+  /* The page must never end underneath the fixed bottom bar. Its height is not a
+     constant: a wrapped label, a larger text setting or a phone's safe-area inset
+     all change it, so the bar is measured and its real height published as
+     --bottomnav-measured for the footer's padding to use. */
+  function syncBottomNavHeight() {
+    var bar = $('#bottomnav');
+    var root = document.documentElement;
+    if (!bar) { root.style.removeProperty('--bottomnav-measured'); return 0; }
+    var shown = getComputedStyle(bar).display !== 'none';
+    var h = shown ? Math.ceil(bar.getBoundingClientRect().height) : 0;
+    if (shown && h > 0) root.style.setProperty('--bottomnav-measured', h + 'px');
+    else root.style.removeProperty('--bottomnav-measured');
+    return h;
+  }
+
+  function watchBottomNav() {
+    syncBottomNavHeight();
+    var bar = $('#bottomnav');
+    if (bar && root.ResizeObserver) {
+      if (root.__navObserver) root.__navObserver.disconnect();
+      root.__navObserver = new ResizeObserver(function () { syncBottomNavHeight(); });
+      root.__navObserver.observe(bar);
+    }
+    if (!root.__navWired) {
+      root.__navWired = true;
+      root.addEventListener('resize', syncBottomNavHeight);
+      root.addEventListener('orientationchange', function () { setTimeout(syncBottomNavHeight, 120); });
     }
   }
 
@@ -283,6 +314,7 @@
     if (location.hash.indexOf('?') === -1) view.scrollIntoView({ block: 'start' });
     root.scrollTo(0, 0);
     labelTables(view);
+    watchBottomNav();
     if (app.afterRender) { app.afterRender(); app.afterRender = null; }
   }
 

@@ -432,6 +432,45 @@
       go('#/calc/bearing_capacity');
     })();
 
+    /* the fixed bottom bar must never cover the end of a page, including after
+       a calculation grows the page under it */
+    (function () {
+      go('#/calc/bearing_capacity');
+      var bar = document.getElementById('bottomnav');
+      var shown = bar && getComputedStyle(bar).display !== 'none' && bar.getBoundingClientRect().height > 0;
+      if (!shown) {
+        check('bottom bar is hidden on a wide viewport, so nothing can be covered', true);
+        return;
+      }
+      var measured = getComputedStyle(document.documentElement).getPropertyValue('--bottomnav-measured').trim();
+      function lastBottom() {
+        var nodes = document.querySelectorAll('#view *');
+        for (var i = nodes.length - 1; i >= 0; i--) {
+          var el = nodes[i], cs = getComputedStyle(el);
+          if (cs.display === 'none' || cs.visibility === 'hidden' || cs.position === 'fixed') continue;
+          var r = el.getBoundingClientRect();
+          if (r.height < 1 || r.width < 1) continue;
+          return r.bottom;
+        }
+        return null;
+      }
+      function gapNow() {
+        window.scrollTo(0, document.documentElement.scrollHeight);
+        var b = bar.getBoundingClientRect();
+        var lb = lastBottom();
+        return { gap: lb === null ? null : Math.round(b.top - lb), navH: Math.round(b.height) };
+      }
+      var first = gapNow();
+      check('bottom bar publishes its measured height', measured !== '' && Math.abs(parseFloat(measured) - first.navH) <= 1, measured + ' vs ' + first.navH);
+      check('page end clears the bottom bar', first.gap !== null && first.gap >= 0, first.gap);
+      var field = document.querySelector('[data-field="B"]');
+      if (field) { field.value = '2.5'; field.dispatchEvent(new Event('input', { bubbles: true })); }
+      var grown = gapNow();
+      check('page end still clears the bar after the result grows', grown.gap !== null && grown.gap >= 0, grown.gap);
+      go('#/dashboard');
+      window.scrollTo(0, 0);
+    })();
+
     check('no uncaught JavaScript errors', jsErrors.length === 0, jsErrors.slice(0, 3).join(' | '));
 
     var pre = document.createElement('pre');

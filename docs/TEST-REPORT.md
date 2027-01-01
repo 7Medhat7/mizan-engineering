@@ -44,6 +44,14 @@ the effective background per text node; RTL and LTR both render; the search find
 Arabic terms; history save, reopen and delete; JSON export; the unit-conversion paths; field
 validation in both languages; and no uncaught JavaScript errors on any route.
 
+## Bottom navigation
+
+`node tests/nav-cdp.js <base> <langs> <themes> <widths>` measures the gap between the
+last content line and the fixed bottom bar on every route, after a calculation grows
+the page, and with the bar forced taller. See `docs/LAYOUT-NAV-FIX.md` for the
+before-and-after numbers. The in-page self test also asserts the gap at whatever
+width it runs.
+
 ## Known gaps
 
 - No automated test asserts against a live site; the deployed page is checked by hand after a

@@ -1,6 +1,6 @@
 /* Mizan service worker: precache the whole app so it runs with no network.
    Bump CACHE_VERSION whenever any precached file changes. */
-const CACHE_VERSION = 'mizan-v7';
+const CACHE_VERSION = 'mizan-v8';
 const PRECACHE = [
   './',
   './index.html',
@@ -66,27 +66,42 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // navigations: serve the cached shell first, then refresh in the background
-  if (req.mode === 'navigate') {
+  // The shell - the page, its CSS, its scripts and its data - goes to the network
+  // first and falls back to the cache. Serving the shell cache-first meant a
+  // returning visitor kept an old build until a second load, which is how a layout
+  // bug that was already fixed still reached a phone. Images and fonts stay
+  // cache-first: they never change without a new filename.
+  const isShell = req.mode === 'navigate' ||
+    req.destination === 'style' || req.destination === 'script' ||
+    /\.(css|js|json|webmanifest)$/.test(url.pathname);
+
+  function withTimeout(promise, ms) {
+    return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), ms))]);
+  }
+
+  if (isShell) {
     event.respondWith((async () => {
-      const cached = await caches.match('./index.html');
-      const network = fetch(req).then((res) => {
-        if (res && res.ok) caches.open(CACHE_VERSION).then((c) => c.put('./index.html', res.clone()));
-        return res;
-      }).catch(() => null);
-      return cached || (await network) || new Response('Offline and not cached yet.', { status: 503 });
+      const cache = await caches.open(CACHE_VERSION);
+      try {
+        const res = await withTimeout(fetch(req, { cache: 'no-cache' }), 4000);
+        if (res && res.ok) { cache.put(req, res.clone()); return res; }
+        throw new Error('bad response');
+      } catch (e) {
+        const hit = await caches.match(req, { ignoreSearch: true });
+        if (hit) return hit;
+        if (req.mode === 'navigate') {
+          const shell = await caches.match('./index.html');
+          if (shell) return shell;
+        }
+        return new Response('Offline and not cached yet.', { status: 503 });
+      }
     })());
     return;
   }
 
   event.respondWith((async () => {
     const cached = await caches.match(req, { ignoreSearch: true });
-    if (cached) {
-      fetch(req).then((res) => {
-        if (res && res.ok) caches.open(CACHE_VERSION).then((c) => c.put(req, res.clone()));
-      }).catch(() => {});
-      return cached;
-    }
+    if (cached) return cached;
     try {
       const res = await fetch(req);
       if (res && res.ok) {
