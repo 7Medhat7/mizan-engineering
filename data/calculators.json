@@ -574,11 +574,14 @@
     }
    ],
    "outputs": {
-    "A": "Footing area|مساحة الأساس",
+    "A": "Area|المساحة",
+    "ex": "Eccentricity, x|اللامركزية في اتجاه x",
+    "ey": "Eccentricity, y|اللامركزية في اتجاه y",
+    "contact": "Contact length|طول التلامس",
     "qavg": "Average pressure|متوسط الضغط",
     "qmax": "Maximum pressure|أقصى ضغط",
     "qmin": "Minimum pressure|أدنى ضغط",
-    "util": "Utilisation against allowable|نسبة الاستخدام"
+    "util": "Utilisation|نسبة الاستغلال"
    }
   },
   {
@@ -741,10 +744,12 @@
     }
    ],
    "outputs": {
-    "V": "Excavation volume|حجم الحفر",
-    "topL": "Top length|طول القمة",
-    "topW": "Top width|عرض القمة",
-    "A_top": "Top area|مساحة القمة"
+    "V": "Volume|الحجم",
+    "topL": "Top length|الطول العلوي",
+    "topW": "Top width|العرض العلوي",
+    "A_top": "Top area|مساحة السطح العلوي",
+    "A_mid": "Mid-depth area|مساحة منتصف العمق",
+    "similar": "Similar-section value|قيمة الهرم الناقص"
    }
   },
   {

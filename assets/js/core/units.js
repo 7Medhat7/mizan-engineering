@@ -398,7 +398,10 @@
       errK.fromKind = a.single.kind; errK.toKind = b.single.kind;
       throw errK;
     }
-    var affine = isAffine(a, b);
+    // A temperature difference has no origin, so the offsets must not be applied to it:
+    // 10 degC of difference is 18 degF of difference, not 50.
+    var difference = !!(opts && opts.difference);
+    var affine = isAffine(a, b) && !difference;
     var out;
     if (affine) {
       var si = v * a.factor + a.offset;
@@ -411,6 +414,7 @@
       from: fromExpr, to: toExpr,
       factor: a.factor / b.factor,
       affine: affine,
+      difference: difference,
       dim: dimKey(a.dim),
       dimLabel: dimLabel(a.dim),
       exact: !!(a.isSingle && b.isSingle && a.single.exact && b.single.exact && !a.single.custom && !b.single.custom),

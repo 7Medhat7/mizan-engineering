@@ -175,18 +175,65 @@
 
   C.footing_pressure = function (i) {
     var A = i.B * i.L;
+    // ex is the eccentricity along L (caused by My), ey along B (caused by Mx)
+    var ex = i.My / i.P, ey = i.Mx / i.P;
     var qavg = i.P / A;
-    var qx = 6 * i.Mx / (i.B * i.L * i.L);
-    var qy = 6 * i.My / (i.L * i.B * i.B);
-    var qmax = qavg + qx + qy, qmin = qavg - qx - qy;
+    var warnList = [];
+    var qmax, qmin, contact = i.L, note = '';
+
+    var kernX = i.L / 6, kernY = i.B / 6;
+    if (Math.abs(ex) <= kernX + 1e-12 && Math.abs(ey) <= kernY + 1e-12) {
+      // within the kern: the whole base is in compression and the elastic formula holds
+      var qx = 6 * i.Mx / (i.L * i.B * i.B);      // varies across B
+      var qy = 6 * i.My / (i.B * i.L * i.L);      // varies across L
+      qmax = qavg + qx + qy;
+      qmin = qavg - qx - qy;
+    } else if (Math.abs(ey) <= 1e-12) {
+      // uniaxial eccentricity along L outside the kern: contact length shortens, no tension
+      var e = Math.abs(ex);
+      contact = 3 * (i.L / 2 - e);
+      if (contact <= 0) {
+        qmax = Infinity; qmin = 0;
+        warnList.push(warn('danger', 'The eccentricity exceeds half the footing length: the footing would overturn. No valid soil pressure exists.',
+          'اللامركزية تتجاوز نصف طول الأساس: الأساس سينقلب. ولا يوجد ضغط تربة صالح.'));
+      } else {
+        qmax = 2 * i.P / (i.B * contact);
+        qmin = 0;
+        warnList.push(warn('warn', 'The load is outside the middle third: contact is lost over part of the base and the soil takes no tension. The peak pressure is computed on the reduced contact length ' + contact.toFixed(3) + ' m, not on the full length.',
+          'الحمل خارج الثلث الأوسط: يُفقد التلامس على جزء من القاعدة ولا تتحمل التربة شدًا. تُحسب ذروة الضغط على طول التلامس المنخفض ' + contact.toFixed(3) + ' م، لا على الطول الكامل.'));
+      }
+    } else {
+      // biaxial outside the kern: no closed-form exact solution in general
+      var qx2 = 6 * i.Mx / (i.L * i.B * i.B);
+      var qy2 = 6 * i.My / (i.B * i.L * i.L);
+      qmax = qavg + qx2 + qy2;
+      qmin = qavg - qx2 - qy2;
+      contact = i.L;
+      warnList.push(warn('warn', 'Biaxial eccentricity outside the middle third: the values shown are the elastic full-contact formula and therefore overstate the compressed area. A reduced-area analysis or a soil-structure model is required for design.',
+        'لامركزية في الاتجاهين خارج الثلث الأوسط: القيم المعروضة من صيغة المرونة بكامل القاعدة، وهي تبالغ في مساحة التلامس. يلزم تحليل بمساحة منخفضة أو نموذج تربة-منشأ للتصميم.'));
+    }
+
+    if (qmin < -1e-9 && contact === i.L) {
+      warnList.push(warn('warn', 'The minimum pressure is negative: part of the footing would lift off the soil.',
+        'أدنى ضغط سالب: جزء من الأساس سينفصل عن التربة.'));
+    }
+    if (i.qall && qmax > i.qall) {
+      warnList.push(warn('warn', 'The maximum pressure exceeds the allowable bearing pressure.',
+        'أقصى ضغط يتجاوز ضغط التحمل المسموح.'));
+    }
+
     return {
-      results: { A: r(A, 'm^2'), qavg: r(qavg, 'kPa'), qmax: r(qmax, 'kPa'), qmin: r(qmin, 'kPa'), util: r(i.qall ? qmax / i.qall : NaN, '') },
+      results: {
+        A: r(A, 'm^2'), ex: r(ex, 'm'), ey: r(ey, 'm'), contact: r(contact, 'm'),
+        qavg: r(qavg, 'kPa'), qmax: r(qmax, 'kPa'), qmin: r(qmin, 'kPa'),
+        util: r(i.qall ? qmax / i.qall : NaN, '')
+      },
       steps: [
-        { en: 'q = P/A ± 6Mx/(B L²) ± 6My/(L B²)', ar: 'q = P/A ± 6Mx/(B L²) ± 6My/(L B²)' }
+        { en: 'e = M/P about each axis; the middle third is L/6 and B/6', ar: 'e = M/P حول كل محور؛ والثلث الأوسط هو L/6 و B/6' },
+        { en: 'Inside the kern: q = P/A ± 6Mx/(B L²) ± 6My/(L B²)', ar: 'داخل القلب: q = P/A ± 6Mx/(B L²) ± 6My/(L B²)' },
+        { en: 'Outside the kern (uniaxial): contact length = 3(L/2 − e), qmax = 2P/(B · contact), qmin = 0', ar: 'خارج القلب (أحادي المحور): طول التلامس = 3(L/2 − e)، و qmax = 2P/(B × طول التلامس)، و qmin = 0' }
       ],
-      warnings: (qmin < 0 ? [warn('warn', 'The minimum pressure is negative: part of the footing would lift off the soil. Increase the footing size.',
-        'أدنى ضغط سالب: جزء من الأساس سينفصل عن التربة. زد أبعاد الأساس.')] : [])
-        .concat(i.qall && qmax > i.qall ? [warn('warn', 'The maximum pressure exceeds the allowable bearing pressure.', 'أقصى ضغط يتجاوز ضغط التحمل المسموح.')] : [])
+      warnings: warnList
     };
   };
 
@@ -235,12 +282,22 @@
   C.excavation = function (i) {
     var topL = i.L + 2 * i.slope * i.D, topW = i.W + 2 * i.slope * i.D;
     var A1 = i.L * i.W, A2 = topL * topW;
-    var V = i.D / 3 * (A1 + A2 + Math.sqrt(A1 * A2));
+    // The top and bottom rectangles are not similar when L and W differ, so the
+    // similar-section formula D/3(A1+A2+sqrt(A1A2)) is not exact here. The prismoidal
+    // rule D/6(A1 + A2 + 4Am) is exact for a linear batter, which is what a uniform
+    // slope produces, and Am is the section at mid-depth.
+    var midL = i.L + i.slope * i.D, midW = i.W + i.slope * i.D;
+    var Am = midL * midW;
+    var V = i.D / 6 * (A1 + A2 + 4 * Am);
+    var similar = i.D / 3 * (A1 + A2 + Math.sqrt(A1 * A2));
     return {
-      results: { V: r(V, 'm^3'), topL: r(topL, 'm'), topW: r(topW, 'm'), A_top: r(A2, 'm^2') },
-      steps: [{ en: 'Frustum volume: V = D/3 (A₁ + A₂ + √(A₁A₂))', ar: 'حجم الهرم الناقص: V = D/3 (A₁ + A₂ + √(A₁A₂))' }],
-      warnings: [warn('info', 'The frustum formula assumes the sides batter uniformly and the top and bottom rectangles stay similar.',
-        'صيغة الهرم الناقص تفترض ميلاً منتظماً وتشابهاً بين المستطيلين.')]
+      results: { V: r(V, 'm^3'), topL: r(topL, 'm'), topW: r(topW, 'm'), A_top: r(A2, 'm^2'), A_mid: r(Am, 'm^2'), similar: r(similar, 'm^3') },
+      steps: [
+        { en: 'Am = (L + sD)(W + sD) at mid-depth', ar: 'Am = (L + sD)(W + sD) عند منتصف العمق' },
+        { en: 'Prismoidal volume: V = D/6 (A1 + A2 + 4Am)', ar: 'حجم المنشور: V = D/6 (A1 + A2 + 4Am)' }
+      ],
+      warnings: [warn('info', 'Prismoidal volume for a level top, flat bottom and a uniform batter on all four sides. It is exact for that shape. The similar-section frustum value is shown beside it for comparison, and differs whenever the base is not square.',
+        'حجم المنشور لسطح مستوٍ وقاع مستوٍ وميل منتظم من الجهات الأربع، وهو دقيق لهذا الشكل. وتُعرض قيمة الهرم الناقص للمقارنة، وتختلف كلما كانت القاعدة غير مربعة.')]
     };
   };
 

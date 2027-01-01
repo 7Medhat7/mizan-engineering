@@ -277,6 +277,35 @@ ok('water table reduces capacity', d.qu < 900 && d.qu > 400, d.qu);
 });
 ok('unicode superscripts match ascii exponents', Math.abs(R.convert(1, 'm²', 'm^2').value - 1) < 1e-12);
 ok('kgf/cm2 still converts exactly', Math.abs(R.convert(1, 'kgf/cm^2', 'kPa').value - 98.0665) < 1e-6);
+/* Absolute temperature versus temperature difference. */
+ok('absolute 10 degC is 50 degF', Math.abs(R.convert(10, 'degC', 'degF').value - 50) < 1e-9);
+ok('a 10 degC difference is 18 degF', Math.abs(R.convert(10, 'degC', 'degF', 'en', { difference: true }).value - 18) < 1e-9);
+ok('a 10 K difference is 10 K', Math.abs(R.convert(10, 'K', 'K', 'en', { difference: true }).value - 10) < 1e-12);
+ok('difference mode is reported', R.convert(10, 'degC', 'degF', 'en', { difference: true }).difference === true);
+
+/* Footing pressure with eccentricity: inside the kern, outside the kern, overturning. */
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 0, B: 2, L: 3, qall: 200e3 });
+near('footing concentric 133.3 kPa', d.qavg, 133.333, 0.01);
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 400e3, B: 2, L: 3, qall: 400e3 });
+near('inside the kern qmin reaches zero at the boundary', d.qmin, 0, 0.01);
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 200e3, B: 2, L: 3, qall: 400e3 });
+near('well inside the kern qmin stays positive', d.qmin, 66.667, 0.01);
+near('well inside the kern qmax 200 kPa', d.qmax, 200, 0.01);
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 500e3, B: 2, L: 3, qall: 400e3 });
+near('outside the kern contact length 2.625 m', d.contact, 2.625, 1e-9);
+near('outside the kern qmax 304.8 kPa', d.qmax, 304.762, 0.01);
+near('outside the kern qmin is zero, never tensile', d.qmin, 0, 1e-9);
+d = runCalc('footing_pressure', { P: 800e3, Mx: 0, My: 1600e3, B: 2, L: 3, qall: 400e3 });
+ok('overturning returns no valid pressure', !isFinite(d.qmax) || d.qmax > 1e6, d.qmax);
+
+/* Excavation: prismoidal volume is exact for a uniform batter, similar-section is not. */
+d = runCalc('excavation', { L: 4, W: 2, D: 2, slope: 0.5 });
+near('prismoidal volume 30.667 m3', d.V, 30.667, 0.001);
+near('similar-section value 30.571 m3', d.similar, 30.571, 0.001);
+ok('the two methods differ for a non-square base', Math.abs(d.V - d.similar) > 0.05, d.V - d.similar);
+d = runCalc('excavation', { L: 3, W: 3, D: 2, slope: 0.5 });
+near('square base: both methods agree', d.V, d.similar, 0.02);
+
 /* Quantity kind sits above dimension: matching dimension vectors are not enough. */
 ok('rad resolves to the angle by context', R.convert(1, 'rad', 'deg').value.toFixed(3) === '57.296', R.convert(1, 'rad', 'deg').value);
 ok('rad in a dose context resolves to the absorbed dose', R.convert(1, 'rad', 'Gy').value.toFixed(5) === '0.01000', R.convert(1, 'rad', 'Gy').value);

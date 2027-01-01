@@ -204,6 +204,8 @@
       '</div>' +
       '<div class="input-group" style="margin-top:var(--s3);max-width:260px"><span class="label" style="align-self:center">' + esc(t('precision')) + '</span>' +
       '<select class="select" id="cPrec">' + [3, 4, 5, 6, 8, 10].map(function (p) { return '<option' + (p === precision ? ' selected' : '') + '>' + p + '</option>'; }).join('') + '</select></div>' +
+      '<label id="cDiffWrap" hidden style="display:flex;gap:8px;align-items:center;margin-top:var(--s3);font-size:12.5px">' +
+        '<input type="checkbox" id="cDiff"> <span>' + esc(t('tempDifference')) + '</span></label>' +
       '<div id="cResult"></div>' +
       '</section>' +
       '<section class="card"><div class="card-head"><h3>' + esc(t('equivalents')) + '</h3></div><div id="cEquiv"></div></section>' +
@@ -213,7 +215,7 @@
     UI.app.afterRender = function () {
       var vEl = $('#cVal'), fEl = $('#cFrom'), tEl = $('#cTo'), pEl = $('#cPrec');
       var last = null;
-      var allowCrossKind = false;
+      var allowCrossKind = false, tempDiff = false;
       function run(push) {
         var raw = vEl.value;
         var v = U.parseNumber(raw);
@@ -225,9 +227,13 @@
         }
         vEl.removeAttribute('aria-invalid');
         var prec = parseInt(pEl.value, 10);
+        // the difference switch only exists for a temperature scale with an origin
+        var fromUnit = app.registry.get(fEl.value);
+        var diffWrap = $('#cDiffWrap');
+        if (diffWrap) diffWrap.hidden = !(fromUnit && fromUnit.category === 'temperature');
         var res;
         try {
-          res = app.registry.convert(v, fEl.value, tEl.value, app.lang, { allowCrossKind: allowCrossKind });
+          res = app.registry.convert(v, fEl.value, tEl.value, app.lang, { allowCrossKind: allowCrossKind, difference: tempDiff });
         } catch (e) {
           if (e.code === 'KIND_MISMATCH') {
             $('#cResult').innerHTML = '<div class="warn-box danger" style="margin-top:var(--s4)">' + UI.icon('alert', 16) + '<div>' +
@@ -249,6 +255,7 @@
           '<span class="badge badge-grey">' + esc(U.dimLabelIn ? U.dimLabelIn(res.dim, app.lang) : res.dimLabel) + '</span>' +
           '<button class="btn btn-sm btn-ghost" id="cCopy">' + UI.icon('copy', 14) + esc(t('copy')) + '</button></div></div>' +
           (res.affine ? '<div class="hint" style="margin-top:var(--s2)">' + esc(t('affineNote')) + '</div>' : '') +
+          (res.difference ? '<div class="hint" style="margin-top:var(--s2)">' + esc(t('differenceNote')) + '</div>' : '') +
           (allowCrossKind ? '<div class="warn-box danger" style="margin-top:var(--s2)">' + esc(t('crossKindWarning')) + '</div>' : '');
         on($('#cCopy'), 'click', function () { UI.copy(U.fmt(res.value, prec) + ' ' + UI.unitLabel(tEl.value)); });
 
@@ -279,6 +286,8 @@
       on(fEl, 'change', function () { run(false); });
       on(tEl, 'change', function () { run(false); });
       on(pEl, 'change', function () { STORE.set('precision', parseInt(pEl.value, 10)); app.precision = parseInt(pEl.value, 10); run(false); });
+      var diffBox = $('#cDiff');
+      if (diffBox) on(diffBox, 'change', function () { tempDiff = this.checked; run(false); });
       function swap() {
         var a = fEl.value, b = tEl.value;
         fEl.value = b; tEl.value = a;

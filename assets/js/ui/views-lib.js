@@ -350,7 +350,7 @@
       '<section class="card" id="kResult"></section></div>';
 
     app.afterRender = function () {
-      var lastResult = null, lastInputs = null;
+      var lastResult = null, lastInputs = null, lastValid = false;
 
       /* Concrete strength context: whatever strength the calculator takes, the other
          convention is shown beside it with the relationship named and classified. */
@@ -409,14 +409,20 @@
       function run(save) {
         var g = gather();
         renderStrength(g);
-        if (g.bad) { $('#kResult').innerHTML = UI.warnBox(t('invalidNumber') + ': ' + g.bad, 'danger'); return; }
+        if (g.bad) {
+          lastResult = null; lastValid = false; lastInputs = null;
+          var badField = c.fields.filter(function (f) { return f.id === g.bad; })[0];
+          $('#kResult').innerHTML = '<div class="card-head"><h3>' + esc(t('outputs')) + '</h3></div>' +
+            UI.warnBox(t('invalidField') + ' ' + (badField ? loc(badField.label) : g.bad) + '. ' + t('staleCleared'), 'danger');
+          return;
+        }
         var out = root.EC.calc.compute[c.id](g.si, app.registry);
         lastInputs = g.display;
         if (out.error) {
           $('#kResult').innerHTML = '<div class="card-head"><h3>' + esc(t('outputs')) + '</h3></div>' + UI.warnBox(loc(out.error), 'danger');
           return;
         }
-        lastResult = out;
+        lastResult = out; lastValid = true;
         var rows = Object.keys(out.results).map(function (k) {
           var v = out.results[k];
           var label = c.outputs[k] ? loc(c.outputs[k]) : k;
@@ -439,8 +445,11 @@
           var firstKey = Object.keys(out.results)[0];
           var fv = out.results[firstKey];
           var txt = fv.text ? loc(fv.text) : U.fmt(fv.v, app.precision) + ' ' + (UI.unitLabel(fv.u) || '');
+          // the stored route carries the inputs, so Reopen restores the calculation itself
+          var qs = Object.keys(lastInputs).filter(function (k) { return lastInputs[k] !== '' && lastInputs[k] !== null; })
+            .map(function (k) { return 'v_' + encodeURIComponent(k) + '=' + encodeURIComponent(lastInputs[k]); }).join('&');
           STORE.addHistory({
-            kind: 'calculator', title: loc(c.name), route: '#/calc/' + c.id,
+            kind: 'calculator', title: loc(c.name), route: '#/calc/' + c.id + (qs ? '?' + qs : ''),
             resultText: txt, inputs: lastInputs, output: fv.v
           });
           UI.toast(t('saveHistory'), 'success');
@@ -451,21 +460,40 @@
       on($('#kFav'), 'click', function () { STORE.toggleFav('calculator', c.id, c.name); UI.toast(fav ? t('removeFav') : t('addFav'), 'success'); UI.render(); });
       on($('#kPrint'), 'click', function () { root.print(); });
       on($('#kCsv'), 'click', function () {
-        if (!lastResult) { UI.toast(t('calculate') + ' ' + t('required'), 'warn'); return; }
-        var rows = [[t('disclaimer')], [''], ['input', 'value']].concat(Object.keys(lastInputs).map(function (k) { return [k, lastInputs[k]]; }))
-          .concat([[''], ['output', 'value']])
-          .concat(Object.keys(lastResult.results).map(function (k) {
-            var v = lastResult.results[k];
-            return [c.outputs[k] ? loc(c.outputs[k]) : k, v.text ? loc(v.text) : v.v];
-          }));
+        if (!lastResult || !lastValid) { UI.toast(t('calculate') + ' ' + t('required'), 'warn'); return; }
+        var stamp = new Date().toISOString();
+        var head = [t('csvCalculator'), t('csvParameter'), t('csvValue'), t('csvUnit'), t('csvSi'), t('csvDirection'), t('csvTimestamp')];
+        var rows = [[t('disclaimer')], [''], head, [c.id, loc(c.name), '', '', '', '', stamp]];
+        c.fields.forEach(function (f) {
+          if (f.type === 'select') return;
+          var shown = lastInputs[f.id];
+          if (shown === undefined || shown === '') return;
+          var si = null;
+          try { si = f.unit ? shown * app.registry.parseExpr(f.unit).factor : shown; } catch (e) { si = null; }
+          rows.push([c.id, loc(f.label), shown, f.unit ? UI.unitLabel(f.unit) : t('dimensionless'), si === null ? '' : si, t('csvInput'), stamp]);
+        });
+        Object.keys(lastResult.results).forEach(function (k) {
+          var v = lastResult.results[k];
+          if (v.v === undefined) { rows.push([c.id, c.outputs[k] ? loc(c.outputs[k]) : k, v.text ? loc(v.text) : '', '', '', t('csvOutput'), stamp]); return; }
+          rows.push([c.id, c.outputs[k] ? loc(c.outputs[k]) : k, v.v, v.u ? UI.unitLabel(v.u) : t('dimensionless'), v.v, t('csvOutput'), stamp]);
+        });
         var csv = rows.map(function (r) { return r.map(function (x) { return '"' + String(x === undefined ? '' : x).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
         var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
         var a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = c.id + '.csv'; a.click();
         URL.revokeObjectURL(a.href);
       });
+      // a reopened history entry carries its inputs as v_<field> in the URL
+      var prefilled = 0;
+      c.fields.forEach(function (f) {
+        var raw = params['v_' + f.id];
+        if (raw === undefined || raw === '') return;
+        var inp = $('[data-field="' + f.id + '"]');
+        if (inp) { inp.value = raw; prefilled++; }
+      });
       $$('[data-field]').forEach(function (el) { on(el, 'input', function () { if (lastResult) run(false); }); });
       run(false);
+      if (prefilled) UI.toast(t('inputsRestored'), 'info');
     };
     return html;
   }

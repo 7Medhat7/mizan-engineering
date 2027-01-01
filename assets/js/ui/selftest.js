@@ -258,6 +258,27 @@
       go('#/derived?group=concrete&from=fcu&value=30');
       check('no path chains two empirical steps (fcu)', empiricalChains(app.lastDerived).length === 0, JSON.stringify((app.lastDerived && app.lastDerived.results || []).map(function (r) { return r.id + ':' + r.kinds.join('>'); }).slice(0, 3)));
     })();
+    go('#/convert?from=degC&to=degF&value=10');
+    check('absolute 10 degC converts to 50 degF', /50(\.0+)?\b/.test(document.getElementById('cResult').textContent), document.getElementById('cResult').textContent.slice(0, 40));
+    (function () {
+      var wrap = document.getElementById('cDiffWrap'), box = document.getElementById('cDiff');
+      check('temperature difference switch appears for a temperature scale', !!wrap && !wrap.hidden);
+      if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      check('difference mode converts 10 degC to 18 degF', /18(\.0+)?\b/.test(document.getElementById('cResult').textContent), document.getElementById('cResult').textContent.slice(0, 40));
+      check('difference mode says what it did', /difference|فرق/.test(document.getElementById('cResult').textContent));
+    })();
+    go('#/calc/footing_pressure');
+    (function () {
+      var p = document.getElementById('k_P'), m = document.getElementById('k_My');
+      if (p) { p.value = '800'; p.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (m) { m.value = '500'; m.dispatchEvent(new Event('input', { bubbles: true })); }
+      var txt = document.getElementById('kResult').textContent;
+      check('footing reports eccentricity and contact length', /contact|التلامس/.test(txt), txt.slice(0, 60));
+      check('footing refuses tensile soil pressure outside the kern', !/qmin[^\n]*-/.test(txt));
+      var bad = document.getElementById('k_P');
+      if (bad) { bad.value = 'abc'; bad.dispatchEvent(new Event('input', { bubbles: true })); }
+      check('an invalid field clears the result', /not a number|ليست رقمًا/.test(document.getElementById('kResult').textContent), document.getElementById('kResult').textContent.slice(0, 60));
+    })();
     go('#/calc/rc_beam_flexure');
     (function () {
       var strip = document.getElementById('kStrength');
