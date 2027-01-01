@@ -258,6 +258,27 @@
       go('#/derived?group=concrete&from=fcu&value=30');
       check('no path chains two empirical steps (fcu)', empiricalChains(app.lastDerived).length === 0, JSON.stringify((app.lastDerived && app.lastDerived.results || []).map(function (r) { return r.id + ':' + r.kinds.join('>'); }).slice(0, 3)));
     })();
+    go('#/convert?from=degC&to=degF&value=10');
+    check('absolute 10 degC converts to 50 degF', /50(\.0+)?\b/.test(document.getElementById('cResult').textContent), document.getElementById('cResult').textContent.slice(0, 40));
+    (function () {
+      var wrap = document.getElementById('cDiffWrap'), box = document.getElementById('cDiff');
+      check('temperature difference switch appears for a temperature scale', !!wrap && !wrap.hidden);
+      if (box) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      check('difference mode converts 10 degC to 18 degF', /18(\.0+)?\b/.test(document.getElementById('cResult').textContent), document.getElementById('cResult').textContent.slice(0, 40));
+      check('difference mode says what it did', /difference|فرق/.test(document.getElementById('cResult').textContent));
+    })();
+    go('#/calc/footing_pressure');
+    (function () {
+      var p = document.getElementById('k_P'), m = document.getElementById('k_My');
+      if (p) { p.value = '800'; p.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (m) { m.value = '500'; m.dispatchEvent(new Event('input', { bubbles: true })); }
+      var txt = document.getElementById('kResult').textContent;
+      check('footing reports eccentricity and contact length', /contact|التلامس/.test(txt), txt.slice(0, 60));
+      check('footing refuses tensile soil pressure outside the kern', !/qmin[^\n]*-/.test(txt));
+      var bad = document.getElementById('k_P');
+      if (bad) { bad.value = 'abc'; bad.dispatchEvent(new Event('input', { bubbles: true })); }
+      check('an invalid field clears the result', /not a number|ليست رقمًا/.test(document.getElementById('kResult').textContent), document.getElementById('kResult').textContent.slice(0, 60));
+    })();
     go('#/calc/rc_beam_flexure');
     (function () {
       var strip = document.getElementById('kStrength');
@@ -392,6 +413,24 @@
     UI.applyTheme('light');
     check('light theme applied', document.documentElement.getAttribute('data-theme') === 'light');
     UI.applyTheme('dark');
+
+    /* field validation: a specific message per field, in the active language */
+    (function () {
+      var msgs = { en: 'Footing width must be greater than zero.', ar: '\u0639\u0631\u0636 \u0627\u0644\u0623\u0633\u0627\u0633' };
+      ['en', 'ar'].forEach(function (lang) {
+        UI.applyLang(lang);
+        go('#/calc/bearing_capacity');
+        var el = document.querySelector('[data-field="B"]');
+        el.value = '0';
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        var body = txt('kResult');
+        check('validation shows the field-specific message (' + lang + ')', body.indexOf(msgs[lang]) >= 0, body.slice(0, 100));
+        check('validation marks the offending field (' + lang + ')', el.getAttribute('aria-invalid') === 'true');
+        check('validation drops the previous result (' + lang + ')', body.indexOf('NaN') < 0 && !document.querySelector('#kResult table'));
+      });
+      UI.applyLang('en');
+      go('#/calc/bearing_capacity');
+    })();
 
     check('no uncaught JavaScript errors', jsErrors.length === 0, jsErrors.slice(0, 3).join(' | '));
 

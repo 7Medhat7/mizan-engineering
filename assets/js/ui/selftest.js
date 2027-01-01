@@ -414,6 +414,24 @@
     check('light theme applied', document.documentElement.getAttribute('data-theme') === 'light');
     UI.applyTheme('dark');
 
+    /* field validation: a specific message per field, in the active language */
+    (function () {
+      var msgs = { en: 'Footing width must be greater than zero.', ar: '\u0639\u0631\u0636 \u0627\u0644\u0623\u0633\u0627\u0633' };
+      ['en', 'ar'].forEach(function (lang) {
+        UI.applyLang(lang);
+        go('#/calc/bearing_capacity');
+        var el = document.querySelector('[data-field="B"]');
+        el.value = '0';
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        var body = txt('kResult');
+        check('validation shows the field-specific message (' + lang + ')', body.indexOf(msgs[lang]) >= 0, body.slice(0, 100));
+        check('validation marks the offending field (' + lang + ')', el.getAttribute('aria-invalid') === 'true');
+        check('validation drops the previous result (' + lang + ')', body.indexOf('NaN') < 0 && !document.querySelector('#kResult table'));
+      });
+      UI.applyLang('en');
+      go('#/calc/bearing_capacity');
+    })();
+
     check('no uncaught JavaScript errors', jsErrors.length === 0, jsErrors.slice(0, 3).join(' | '));
 
     var pre = document.createElement('pre');

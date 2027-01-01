@@ -306,6 +306,53 @@ ok('the two methods differ for a non-square base', Math.abs(d.V - d.similar) > 0
 d = runCalc('excavation', { L: 3, W: 3, D: 2, slope: 0.5 });
 near('square base: both methods agree', d.V, d.similar, 0.02);
 
+/* One source of truth: the Android asset copy must match the web build byte for byte. */
+(function () {
+  const A = path.join(ROOT, 'android/app/src/main/assets');
+  const walk = (dir, base) => {
+    const out = [];
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    entries.forEach((e) => {
+      const full = path.join(dir, e.name);
+      const rel = path.join(base, e.name);
+      if (e.isDirectory()) out.push(...walk(full, rel)); else out.push(rel);
+    });
+    return out;
+  };
+  const roots = ['assets', 'data', 'vendor', 'index.html', 'manifest.webmanifest'];
+  let compared = 0, drifted = [];
+  roots.forEach((r) => {
+    const src = path.join(ROOT, r), dst = path.join(A, r);
+    if (!fs.existsSync(dst)) { drifted.push(r + ' (missing)'); return; }
+    const files = fs.statSync(src).isDirectory() ? walk(src, '') : [''];
+    files.forEach((f) => {
+      const sp = f ? path.join(src, f) : src, dp = f ? path.join(dst, f) : dst;
+      if (!fs.existsSync(dp)) { drifted.push(r + '/' + f + ' (missing)'); return; }
+      if (!fs.readFileSync(sp).equals(fs.readFileSync(dp))) drifted.push(r + '/' + f);
+      compared++;
+    });
+  });
+  ok('android assets match the web build (' + compared + ' files)', drifted.length === 0, drifted.slice(0, 5).join(', '));
+  ok('android keystore is not in the tree', !fs.existsSync(path.join(ROOT, 'android/mizan-release.jks')));
+  const dep = fs.readFileSync(path.join(ROOT, 'deploy.sh'), 'utf8');
+  ok('deploy.sh never takes a token as an argument', !/TOKEN="\$1"/.test(dep) && !/x-access-token:\$\{TOKEN\}@/.test(dep));
+  ok('deploy.sh does not force push', !/push[^\n]*--force/.test(dep));
+  const act = fs.readFileSync(path.join(ROOT, 'android/app/src/main/java/com/medhat/mizan/MainActivity.java'), 'utf8');
+  ok('webview does not allow universal access from file URLs', /setAllowUniversalAccessFromFileURLs\(false\)/.test(act));
+  ok('webview does not allow file access from file URLs', /setAllowFileAccessFromFileURLs\(false\)/.test(act));
+})();
+/* Central validation: specific, per field, in both languages. */
+const V = EC.calc.validate;
+ok('validation catches a zero footing width', (V('bearing_capacity', { B: 0, D: 1, phi: 0.5, c: 0, gamma: 18000, FS: 3 }) || {}).field === 'B');
+ok('validation catches a friction angle above 45 deg', (V('bearing_capacity', { B: 2, D: 1, phi: 1.0, c: 0, gamma: 18000, FS: 3 }) || {}).field === 'phi');
+ok('validation catches a factor of safety at 1', (V('bearing_capacity', { B: 2, D: 1, phi: 0.5, c: 0, gamma: 18000, FS: 1 }) || {}).field === 'FS');
+ok('validation catches efficiency above 1', (V('pump_power', { Q: 0.02, H: 30, eta: 1.2, rho: 1000 }) || {}).field === 'eta');
+ok('validation catches a water/cement ratio above 1', (V('concrete_mix', { V: 1, wc: 1.4 }) || {}).field === 'wc');
+ok('validation passes a valid input set', V('bearing_capacity', { B: 2, D: 1.5, phi: Math.PI / 6, c: 0, gamma: 18000, FS: 3 }) === null);
+ok('validation messages are bilingual', (function () {
+  const r = V('pump_power', { Q: 0.02, H: 30, eta: 2, rho: 1000 });
+  return !!(r && r.en && r.ar && /[\u0600-\u06FF]/.test(r.ar));
+})());
 /* Quantity kind sits above dimension: matching dimension vectors are not enough. */
 ok('rad resolves to the angle by context', R.convert(1, 'rad', 'deg').value.toFixed(3) === '57.296', R.convert(1, 'rad', 'deg').value);
 ok('rad in a dose context resolves to the absorbed dose', R.convert(1, 'rad', 'Gy').value.toFixed(5) === '0.01000', R.convert(1, 'rad', 'Gy').value);

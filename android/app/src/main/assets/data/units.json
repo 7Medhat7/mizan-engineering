@@ -1,433 +1,2145 @@
 {
-  "_schema": {
-    "version": 1,
-    "note": "Unit records are tuples: [id, symbol, name_en, name_ar, factor_to_SI_base, exact, offset]. 'factor' converts to the SI base product for the unit's dimension (e.g. mm -> 0.001 m). 'offset' is used only for affine (temperature) scales: SI_value = value*factor + offset. exact=1 means the factor is exact by definition or by international agreement; exact=0 means it is a measured or conventional value.",
-    "dimensions": "Dimension strings use tokens L (length), M (mass), T (time), I (current), Th (temperature), N (amount), J (luminous intensity), D (data). Examples: 'L' length, 'L2' area, 'M L-1 T-2' pressure, 'M L2 T-3' power."
+ "_schema": {
+  "version": 1,
+  "note": "Unit records are tuples: [id, symbol, name_en, name_ar, factor_to_SI_base, exact, offset]. 'factor' converts to the SI base product for the unit's dimension (e.g. mm -> 0.001 m). 'offset' is used only for affine (temperature) scales: SI_value = value*factor + offset. exact=1 means the factor is exact by definition or by international agreement; exact=0 means it is a measured or conventional value.",
+  "dimensions": "Dimension strings use tokens L (length), M (mass), T (time), I (current), Th (temperature), N (amount), J (luminous intensity), D (data). Examples: 'L' length, 'L2' area, 'M L-1 T-2' pressure, 'M L2 T-3' power."
+ },
+ "categories": [
+  {
+   "id": "length",
+   "dim": "L",
+   "base": "m",
+   "name": {
+    "en": "Length",
+    "ar": "الطول"
+   },
+   "units": [
+    [
+     "m",
+     "m",
+     "metre",
+     "متر",
+     1,
+     1
+    ],
+    [
+     "mm",
+     "mm",
+     "millimetre",
+     "ملليمتر",
+     0.001,
+     1
+    ],
+    [
+     "cm",
+     "cm",
+     "centimetre",
+     "سنتيمتر",
+     0.01,
+     1
+    ],
+    [
+     "km",
+     "km",
+     "kilometre",
+     "كيلومتر",
+     1000,
+     1
+    ],
+    [
+     "um",
+     "µm",
+     "micrometre",
+     "ميكرومتر",
+     1e-06,
+     1
+    ],
+    [
+     "nm",
+     "nm",
+     "nanometre",
+     "نانومتر",
+     1e-09,
+     1
+    ],
+    [
+     "in",
+     "in",
+     "inch",
+     "بوصة",
+     0.0254,
+     1
+    ],
+    [
+     "ft",
+     "ft",
+     "foot",
+     "قدم",
+     0.3048,
+     1
+    ],
+    [
+     "yd",
+     "yd",
+     "yard",
+     "ياردة",
+     0.9144,
+     1
+    ],
+    [
+     "mile",
+     "mi",
+     "mile",
+     "ميل",
+     1609.344,
+     1
+    ],
+    [
+     "nmi",
+     "nmi",
+     "nautical mile",
+     "ميل بحري",
+     1852,
+     1
+    ],
+    [
+     "mil",
+     "mil",
+     "thou (mil)",
+     "ميل (ألف بوصة)",
+     2.54e-05,
+     1
+    ],
+    [
+     "fathom",
+     "ftm",
+     "fathom",
+     "قامة",
+     1.8288,
+     1
+    ],
+    [
+     "angstrom",
+     "Å",
+     "ångström",
+     "أنجستروم",
+     1e-10,
+     1
+    ],
+    [
+     "au",
+     "AU",
+     "astronomical unit",
+     "وحدة فلكية",
+     149597870700,
+     1
+    ],
+    [
+     "ly",
+     "ly",
+     "light year",
+     "سنة ضوئية",
+     9460730472580800,
+     1
+    ],
+    [
+     "pc",
+     "pc",
+     "parsec",
+     "فرسخ فلكي",
+     3.085677581491367e+16,
+     0
+    ]
+   ],
+   "kind": "length"
   },
-  "categories": [
-    {
-      "id": "length", "dim": "L", "base": "m",
-      "name": {"en": "Length", "ar": "الطول"},
-      "units": [
-        ["m", "m", "metre", "متر", 1, 1],
-        ["mm", "mm", "millimetre", "ملليمتر", 0.001, 1],
-        ["cm", "cm", "centimetre", "سنتيمتر", 0.01, 1],
-        ["km", "km", "kilometre", "كيلومتر", 1000, 1],
-        ["um", "µm", "micrometre", "ميكرومتر", 1e-6, 1],
-        ["nm", "nm", "nanometre", "نانومتر", 1e-9, 1],
-        ["in", "in", "inch", "بوصة", 0.0254, 1],
-        ["ft", "ft", "foot", "قدم", 0.3048, 1],
-        ["yd", "yd", "yard", "ياردة", 0.9144, 1],
-        ["mile", "mi", "mile", "ميل", 1609.344, 1],
-        ["nmi", "nmi", "nautical mile", "ميل بحري", 1852, 1],
-        ["mil", "mil", "thou (mil)", "ميل (ألف بوصة)", 2.54e-5, 1],
-        ["fathom", "ftm", "fathom", "قامة", 1.8288, 1],
-        ["angstrom", "Å", "ångström", "أنجستروم", 1e-10, 1],
-        ["au", "AU", "astronomical unit", "وحدة فلكية", 149597870700, 1],
-        ["ly", "ly", "light year", "سنة ضوئية", 9460730472580800, 1],
-        ["pc", "pc", "parsec", "فرسخ فلكي", 3.0856775814913673e16, 0]
-      ]
-    },
-    {
-      "id": "area", "dim": "L2", "base": "m2",
-      "name": {"en": "Area", "ar": "المساحة"},
-      "units": [
-        ["m2", "m²", "square metre", "متر مربع", 1, 1],
-        ["mm2", "mm²", "square millimetre", "ملليمتر مربع", 1e-6, 1],
-        ["cm2", "cm²", "square centimetre", "سنتيمتر مربع", 1e-4, 1],
-        ["km2", "km²", "square kilometre", "كيلومتر مربع", 1e6, 1],
-        ["in2", "in²", "square inch", "بوصة مربعة", 0.00064516, 1],
-        ["ft2", "ft²", "square foot", "قدم مربع", 0.09290304, 1],
-        ["yd2", "yd²", "square yard", "ياردة مربعة", 0.83612736, 1],
-        ["ha", "ha", "hectare", "هكتار", 10000, 1],
-        ["acre", "ac", "acre", "أكر", 4046.8564224, 1],
-        ["mile2", "mi²", "square mile", "ميل مربع", 2589988.110336, 1]
-      ]
-    },
-    {
-      "id": "volume", "dim": "L3", "base": "m3",
-      "name": {"en": "Volume", "ar": "الحجم"},
-      "units": [
-        ["m3", "m³", "cubic metre", "متر مكعب", 1, 1],
-        ["mm3", "mm³", "cubic millimetre", "ملليمتر مكعب", 1e-9, 1],
-        ["cm3", "cm³", "cubic centimetre", "سنتيمتر مكعب", 1e-6, 1],
-        ["L", "L", "litre", "لتر", 0.001, 1],
-        ["mL", "mL", "millilitre", "ملليلتر", 1e-6, 1],
-        ["gal_us", "gal (US)", "US gallon", "جالون أمريكي", 0.003785411784, 1],
-        ["gal_uk", "gal (UK)", "imperial gallon", "جالون بريطاني", 0.00454609, 1],
-        ["ft3", "ft³", "cubic foot", "قدم مكعب", 0.028316846592, 1],
-        ["in3", "in³", "cubic inch", "بوصة مكعبة", 1.6387064e-5, 1],
-        ["yd3", "yd³", "cubic yard", "ياردة مكعبة", 0.764554857984, 1],
-        ["bbl", "bbl", "barrel (oil)", "برميل نفط", 0.158987294928, 1],
-        ["floz_us", "fl oz", "US fluid ounce", "أونصة سائلة أمريكية", 2.95735295625e-5, 1]
-      ]
-    },
-    {
-      "id": "mass", "dim": "M", "base": "kg",
-      "name": {"en": "Mass", "ar": "الكتلة"},
-      "units": [
-        ["kg", "kg", "kilogram", "كيلوجرام", 1, 1],
-        ["g", "g", "gram", "جرام", 0.001, 1],
-        ["mg", "mg", "milligram", "ملليجرام", 1e-6, 1],
-        ["t", "t", "tonne", "طن متري", 1000, 1],
-        ["lb", "lb", "pound", "باوند", 0.45359237, 1],
-        ["oz", "oz", "ounce", "أونصة", 0.028349523125, 1],
-        ["slug", "slug", "slug", "سلَج", 14.5939029372, 0],
-        ["ton_us", "ton (US)", "US short ton", "طن أمريكي قصير", 907.18474, 1],
-        ["ton_uk", "ton (UK)", "imperial long ton", "طن بريطاني طويل", 1016.0469088, 1],
-        ["ct", "ct", "carat", "قيراط", 0.0002, 1]
-      ]
-    },
-    {
-      "id": "force", "dim": "M L T-2", "base": "N",
-      "name": {"en": "Force", "ar": "القوة"},
-      "units": [
-        ["N", "N", "newton", "نيوتن", 1, 1],
-        ["kN", "kN", "kilonewton", "كيلونيوتن", 1000, 1],
-        ["MN", "MN", "meganewton", "ميجانيوتن", 1e6, 1],
-        ["kgf", "kgf", "kilogram-force", "كيلوجرام قوة", 9.80665, 1],
-        ["gf", "gf", "gram-force", "جرام قوة", 0.00980665, 1],
-        ["tf", "tf", "tonne-force", "طن قوة", 9806.65, 1],
-        ["lbf", "lbf", "pound-force", "باوند قوة", 4.4482216152605, 1],
-        ["kip", "kip", "kip (1000 lbf)", "كيب", 4448.2216152605, 1],
-        ["dyn", "dyn", "dyne", "داين", 1e-5, 1]
-      ]
-    },
-    {
-      "id": "pressure", "dim": "M L-1 T-2", "base": "Pa",
-      "name": {"en": "Pressure and stress", "ar": "الضغط والإجهاد"},
-      "units": [
-        ["Pa", "Pa", "pascal", "باسكال", 1, 1],
-        ["kPa", "kPa", "kilopascal", "كيلوباسكال", 1000, 1],
-        ["MPa", "MPa", "megapascal", "ميجاباسكال", 1e6, 1],
-        ["GPa", "GPa", "gigapascal", "جيجاباسكال", 1e9, 1],
-        ["Nmm2", "N/mm²", "newton per square millimetre", "نيوتن/ملليمتر مربع", 1e6, 1],
-        ["bar", "bar", "bar", "بار", 100000, 1],
-        ["mbar", "mbar", "millibar", "ملليبار", 100, 1],
-        ["atm", "atm", "standard atmosphere", "ضغط جوي قياسي", 101325, 1],
-        ["psi", "psi", "pound-force per square inch", "باوند/بوصة مربعة", 6894.757293168361, 1],
-        ["ksi", "ksi", "kip per square inch", "كيب/بوصة مربعة", 6894757.293168361, 1],
-        ["kgfcm2", "kgf/cm²", "kilogram-force per square centimetre", "كجم قوة/سم²", 98066.5, 1],
-        ["tfm2", "tf/m²", "tonne-force per square metre", "طن قوة/م²", 9806.65, 1],
-        ["mmHg", "mmHg", "millimetre of mercury", "ملليمتر زئبق", 133.322387415, 0],
-        ["torr", "Torr", "torr", "تور", 133.32236842105263, 1],
-        ["inHg", "inHg", "inch of mercury", "بوصة زئبق", 3386.388640341, 0],
-        ["mH2O", "m H₂O", "metre of water", "متر ماء", 9806.65, 1],
-        ["ftH2O", "ft H₂O", "foot of water", "قدم ماء", 2989.06692, 1]
-      ]
-    },
-    {
-      "id": "moment", "dim": "M L2 T-2", "base": "Nm",
-      "name": {"en": "Moment and torque", "ar": "العزم"},
-      "units": [
-        ["Nm", "N·m", "newton metre", "نيوتن متر", 1, 1],
-        ["kNm", "kN·m", "kilonewton metre", "كيلونيوتن متر", 1000, 1],
-        ["MNm", "MN·m", "meganewton metre", "ميجانيوتن متر", 1e6, 1],
-        ["Nmm", "N·mm", "newton millimetre", "نيوتن ملليمتر", 0.001, 1],
-        ["kNmm", "kN·mm", "kilonewton millimetre", "كيلونيوتن ملليمتر", 1, 1],
-        ["kgfm", "kgf·m", "kilogram-force metre", "كجم قوة متر", 9.80665, 1],
-        ["lbfft", "lbf·ft", "pound-force foot", "باوند قدم", 1.3558179483314004, 1],
-        ["lbfin", "lbf·in", "pound-force inch", "باوند بوصة", 0.11298482902761668, 1]
-      ]
-    },
-    {
-      "id": "density", "dim": "M L-3", "base": "kgm3",
-      "name": {"en": "Density", "ar": "الكثافة"},
-      "units": [
-        ["kgm3", "kg/m³", "kilogram per cubic metre", "كجم/م³", 1, 1],
-        ["gcm3", "g/cm³", "gram per cubic centimetre", "جم/سم³", 1000, 1],
-        ["tm3", "t/m³", "tonne per cubic metre", "طن/م³", 1000, 1],
-        ["kgL", "kg/L", "kilogram per litre", "كجم/لتر", 1000, 1],
-        ["lbft3", "lb/ft³", "pound per cubic foot", "باوند/قدم³", 16.018463373960138, 1],
-        ["lbin3", "lb/in³", "pound per cubic inch", "باوند/بوصة³", 27679.904710203, 1]
-      ]
-    },
-    {
-      "id": "temperature", "dim": "Th", "base": "K",
-      "name": {"en": "Temperature", "ar": "درجة الحرارة"},
-      "units": [
-        ["K", "K", "kelvin", "كلفن", 1, 1, 0],
-        ["degC", "°C", "degree Celsius", "درجة مئوية", 1, 1, 273.15],
-        ["degF", "°F", "degree Fahrenheit", "درجة فهرنهايت", 0.5555555555555556, 1, 255.3722222222222],
-        ["degR", "°R", "degree Rankine", "درجة رانكين", 0.5555555555555556, 1, 0]
-      ]
-    },
-    {
-      "id": "energy", "dim": "M L2 T-2", "base": "J",
-      "name": {"en": "Energy", "ar": "الطاقة"},
-      "units": [
-        ["J", "J", "joule", "جول", 1, 1],
-        ["kJ", "kJ", "kilojoule", "كيلوجول", 1000, 1],
-        ["MJ", "MJ", "megajoule", "ميجاجول", 1e6, 1],
-        ["cal", "cal", "calorie (thermochemical)", "كالوري", 4.184, 1],
-        ["kcal", "kcal", "kilocalorie", "كيلوكالوري", 4184, 1],
-        ["Wh", "Wh", "watt hour", "واط ساعة", 3600, 1],
-        ["kWh", "kWh", "kilowatt hour", "كيلوواط ساعة", 3600000, 1],
-        ["MWh", "MWh", "megawatt hour", "ميجاواط ساعة", 3600000000, 1],
-        ["BTU", "BTU", "British thermal unit (IT)", "وحدة حرارية بريطانية", 1055.05585262, 1],
-        ["ftlbf", "ft·lbf", "foot pound-force", "قدم باوند", 1.3558179483314004, 1],
-        ["eV", "eV", "electronvolt", "إلكترون فولت", 1.602176634e-19, 1]
-      ]
-    },
-    {
-      "id": "power", "dim": "M L2 T-3", "base": "W",
-      "name": {"en": "Power", "ar": "القدرة"},
-      "units": [
-        ["W", "W", "watt", "واط", 1, 1],
-        ["kW", "kW", "kilowatt", "كيلوواط", 1000, 1],
-        ["MW", "MW", "megawatt", "ميجاواط", 1e6, 1],
-        ["GW", "GW", "gigawatt", "جيجاواط", 1e9, 1],
-        ["hp", "hp", "horsepower (mechanical)", "حصان ميكانيكي", 745.6998715822702, 1],
-        ["hp_metric", "PS", "horsepower (metric)", "حصان متري", 735.49875, 1],
-        ["BTUh", "BTU/h", "BTU per hour", "وحدة حرارية/ساعة", 0.2930710701722222, 1],
-        ["cals", "cal/s", "calorie per second", "كالوري/ثانية", 4.184, 1],
-        ["ftlbfs", "ft·lbf/s", "foot pound-force per second", "قدم باوند/ثانية", 1.3558179483314004, 1],
-        ["TR", "TR", "ton of refrigeration", "طن تبريد", 3516.8528420667, 1]
-      ]
-    },
-    {
-      "id": "velocity", "dim": "L T-1", "base": "ms",
-      "name": {"en": "Velocity", "ar": "السرعة"},
-      "units": [
-        ["mps", "m/s", "metre per second", "متر/ثانية", 1, 1],
-        ["kmh", "km/h", "kilometre per hour", "كم/ساعة", 0.2777777777777778, 1],
-        ["mph", "mph", "mile per hour", "ميل/ساعة", 0.44704, 1],
-        ["fts", "ft/s", "foot per second", "قدم/ثانية", 0.3048, 1],
-        ["knot", "kn", "knot", "عقدة", 0.5144444444444445, 1]
-      ]
-    },
-    {
-      "id": "acceleration", "dim": "L T-2", "base": "ms2",
-      "name": {"en": "Acceleration", "ar": "التسارع"},
-      "units": [
-        ["mps2", "m/s²", "metre per second squared", "متر/ثانية²", 1, 1],
-        ["fts2", "ft/s²", "foot per second squared", "قدم/ثانية²", 0.3048, 1],
-        ["g0", "g₀", "standard gravity", "الجاذبية القياسية", 9.80665, 1],
-        ["Gal", "Gal", "galileo", "جال", 0.01, 1]
-      ]
-    },
-    {
-      "id": "flow", "dim": "L3 T-1", "base": "m3s",
-      "name": {"en": "Volumetric flow rate", "ar": "معدل التدفق"},
-      "units": [
-        ["m3ps", "m³/s", "cubic metre per second", "م³/ثانية", 1, 1],
-        ["m3h", "m³/h", "cubic metre per hour", "م³/ساعة", 0.0002777777777777778, 1],
-        ["m3min", "m³/min", "cubic metre per minute", "م³/دقيقة", 0.016666666666666666, 1],
-        ["Ls", "L/s", "litre per second", "لتر/ثانية", 0.001, 1],
-        ["Lmin", "L/min", "litre per minute", "لتر/دقيقة", 1.6666666666666667e-5, 1],
-        ["CFM", "CFM", "cubic foot per minute", "قدم³/دقيقة", 0.0004719474432, 1],
-        ["GPM", "GPM", "US gallon per minute", "جالون/دقيقة", 6.30901964e-5, 1],
-        ["MGD", "MGD", "million US gallons per day", "مليون جالون/يوم", 0.04381263638888889, 1]
-      ]
-    },
-    {
-      "id": "time", "dim": "T", "base": "s",
-      "name": {"en": "Time", "ar": "الزمن"},
-      "units": [
-        ["s", "s", "second", "ثانية", 1, 1],
-        ["ms", "ms", "millisecond", "مللي ثانية", 0.001, 1],
-        ["min", "min", "minute", "دقيقة", 60, 1],
-        ["h", "h", "hour", "ساعة", 3600, 1],
-        ["day", "d", "day", "يوم", 86400, 1],
-        ["week", "wk", "week", "أسبوع", 604800, 1],
-        ["month", "mo", "month (average)", "شهر (متوسط)", 2629800, 0],
-        ["year", "yr", "year (Julian)", "سنة (يوليوسية)", 31557600, 1]
-      ]
-    },
-    {
-      "id": "angle", "dim": "", "base": "rad",
-      "name": {"en": "Angle", "ar": "الزاوية"},
-      "units": [
-        ["rad", "rad", "radian", "راديان", 1, 1],
-        ["deg", "°", "degree", "درجة", 0.017453292519943295, 1],
-        ["grad", "gon", "gradian", "جراديان", 0.015707963267948967, 1],
-        ["arcmin", "′", "arcminute", "دقيقة قوسية", 0.0002908882086657216, 1],
-        ["arcsec", "″", "arcsecond", "ثانية قوسية", 4.84813681109536e-6, 1],
-        ["rev", "rev", "revolution", "دورة", 6.283185307179586, 1]
-      ]
-    },
-    {
-      "id": "frequency", "dim": "T-1", "base": "Hz",
-      "name": {"en": "Frequency", "ar": "التردد"},
-      "units": [
-        ["Hz", "Hz", "hertz", "هرتز", 1, 1],
-        ["kHz", "kHz", "kilohertz", "كيلوهرتز", 1000, 1],
-        ["MHz", "MHz", "megahertz", "ميجاهرتز", 1e6, 1],
-        ["GHz", "GHz", "gigahertz", "جيجاهرتز", 1e9, 1],
-        ["rpm", "rpm", "revolution per minute", "دورة/دقيقة", 0.016666666666666666, 1]
-      ]
-    },
-    {
-      "id": "voltage", "dim": "M L2 T-3 I-1", "base": "V",
-      "name": {"en": "Voltage", "ar": "الجهد"},
-      "units": [
-        ["V", "V", "volt", "فولت", 1, 1],
-        ["mV", "mV", "millivolt", "مللي فولت", 0.001, 1],
-        ["kV", "kV", "kilovolt", "كيلو فولت", 1000, 1]
-      ]
-    },
-    {
-      "id": "current", "dim": "I", "base": "A",
-      "name": {"en": "Electric current", "ar": "التيار الكهربائي"},
-      "units": [
-        ["A", "A", "ampere", "أمبير", 1, 1],
-        ["mA", "mA", "milliampere", "مللي أمبير", 0.001, 1],
-        ["uA", "µA", "microampere", "ميكروأمبير", 1e-6, 1]
-      ]
-    },
-    {
-      "id": "resistance", "dim": "M L2 T-3 I-2", "base": "ohm",
-      "name": {"en": "Electrical resistance", "ar": "المقاومة الكهربائية"},
-      "units": [
-        ["ohm", "Ω", "ohm", "أوم", 1, 1],
-        ["kohm", "kΩ", "kiloohm", "كيلو أوم", 1000, 1],
-        ["Mohm", "MΩ", "megaohm", "ميجا أوم", 1e6, 1]
-      ]
-    },
-    {
-      "id": "charge", "dim": "I T", "base": "C",
-      "name": {"en": "Electric charge", "ar": "الشحنة الكهربائية"},
-      "units": [
-        ["C", "C", "coulomb", "كولوم", 1, 1],
-        ["Ah", "Ah", "ampere hour", "أمبير ساعة", 3600, 1],
-        ["mAh", "mAh", "milliampere hour", "مللي أمبير ساعة", 3.6, 1]
-      ]
-    },
-    {
-      "id": "capacitance", "dim": "M-1 L-2 T4 I2", "base": "F",
-      "name": {"en": "Capacitance", "ar": "السعة الكهربائية"},
-      "units": [
-        ["F", "F", "farad", "فاراد", 1, 1],
-        ["mF", "mF", "millifarad", "مللي فاراد", 0.001, 1],
-        ["uF", "µF", "microfarad", "ميكرو فاراد", 1e-6, 1],
-        ["nF", "nF", "nanofarad", "نانو فاراد", 1e-9, 1],
-        ["pF", "pF", "picofarad", "بيكو فاراد", 1e-12, 1]
-      ]
-    },
-    {
-      "id": "inductance", "dim": "M L2 T-2 I-2", "base": "H",
-      "name": {"en": "Inductance", "ar": "المحاثة"},
-      "units": [
-        ["H", "H", "henry", "هنري", 1, 1],
-        ["mH", "mH", "millihenry", "مللي هنري", 0.001, 1],
-        ["uH", "µH", "microhenry", "ميكرو هنري", 1e-6, 1]
-      ]
-    },
-    {
-      "id": "magnetic_flux", "dim": "M L2 T-2 I-1", "base": "Wb",
-      "name": {"en": "Magnetic flux", "ar": "الفيض المغناطيسي"},
-      "units": [
-        ["Wb", "Wb", "weber", "ويبر", 1, 1],
-        ["Mx", "Mx", "maxwell", "ماكسويل", 1e-8, 1]
-      ]
-    },
-    {
-      "id": "magnetic_flux_density", "dim": "M T-2 I-1", "base": "T",
-      "name": {"en": "Magnetic flux density", "ar": "كثافة الفيض المغناطيسي"},
-      "units": [
-        ["T", "T", "tesla", "تسلا", 1, 1],
-        ["G", "G", "gauss", "جاوس", 1e-4, 1]
-      ]
-    },
-    {
-      "id": "viscosity", "dim": "M L-1 T-1", "base": "Pas",
-      "name": {"en": "Dynamic viscosity", "ar": "اللزوجة الديناميكية"},
-      "units": [
-        ["Pas", "Pa·s", "pascal second", "باسكال ثانية", 1, 1],
-        ["P", "P", "poise", "بويز", 0.1, 1],
-        ["cP", "cP", "centipoise", "سنتيبويز", 0.001, 1],
-        ["mPas", "mPa·s", "millipascal second", "مللي باسكال ثانية", 0.001, 1]
-      ]
-    },
-    {
-      "id": "kinematic_viscosity", "dim": "L2 T-1", "base": "m2s",
-      "name": {"en": "Kinematic viscosity", "ar": "اللزوجة الحركية"},
-      "units": [
-        ["m2ps", "m²/s", "square metre per second", "م²/ثانية", 1, 1],
-        ["cSt", "cSt", "centistokes", "سنتيستوكس", 1e-6, 1],
-        ["St", "St", "stokes", "ستوكس", 1e-4, 1]
-      ]
-    },
-    {
-      "id": "thermal_conductivity", "dim": "M L T-3 Th-1", "base": "WmK",
-      "name": {"en": "Thermal conductivity", "ar": "التوصيل الحراري"},
-      "units": [
-        ["WmK", "W/(m·K)", "watt per metre kelvin", "واط/(متر·كلفن)", 1, 1],
-        ["BTUhrftF", "BTU/(h·ft·°F)", "BTU per hour foot fahrenheit", "BTU/(ساعة·قدم·°ف)", 1.73073466637, 0],
-        ["kcalkg", "kcal/(h·m·°C)", "kilocalorie per hour metre celsius", "كيلوكالوري/(ساعة·م·°م)", 1.163, 1]
-      ]
-    },
-    {
-      "id": "heat_transfer_coefficient", "dim": "M T-3 Th-1", "base": "Wm2K",
-      "name": {"en": "Heat transfer coefficient", "ar": "معامل انتقال الحرارة"},
-      "units": [
-        ["Wm2K", "W/(m²·K)", "watt per square metre kelvin", "واط/(م²·كلفن)", 1, 1],
-        ["BTUhrft2F", "BTU/(h·ft²·°F)", "BTU per hour square foot fahrenheit", "BTU/(ساعة·قدم²·°ف)", 5.67826334111, 0],
-        ["kcalkg2", "kcal/(h·m²·°C)", "kilocalorie per hour square metre celsius", "كيلوكالوري/(ساعة·م²·°م)", 1.163, 1]
-      ]
-    },
-    {
-      "id": "specific_heat", "dim": "L2 T-2 Th-1", "base": "JkgK",
-      "name": {"en": "Specific heat capacity", "ar": "الحرارة النوعية"},
-      "units": [
-        ["JkgK", "J/(kg·K)", "joule per kilogram kelvin", "جول/(كجم·كلفن)", 1, 1],
-        ["kJkgK", "kJ/(kg·K)", "kilojoule per kilogram kelvin", "كيلوجول/(كجم·كلفن)", 1000, 1],
-        ["calgC", "cal/(g·°C)", "calorie per gram celsius", "كالوري/(جم·°م)", 4184, 1],
-        ["BTUlbF", "BTU/(lb·°F)", "BTU per pound fahrenheit", "BTU/(باوند·°ف)", 4186.8, 1]
-      ]
-    },
-    {
-      "id": "thermal_expansion", "dim": "Th-1", "base": "perK",
-      "name": {"en": "Thermal expansion coefficient", "ar": "معامل التمدد الحراري"},
-      "units": [
-        ["perK", "1/K", "per kelvin", "1/كلفن", 1, 1],
-        ["perC", "1/°C", "per degree Celsius", "1/درجة مئوية", 1, 1],
-        ["microC", "10⁻⁶/°C", "microstrain per degree Celsius", "10⁻⁶/درجة مئوية", 1e-6, 1],
-        ["microF", "µin/(in·°F)", "microinch per inch fahrenheit", "ميكروبوصة/(بوصة·°ف)", 1.8e-6, 1]
-      ]
-    },
-    {
-      "id": "amount", "dim": "N", "base": "mol",
-      "name": {"en": "Amount of substance", "ar": "كمية المادة"},
-      "units": [
-        ["mol", "mol", "mole", "مول", 1, 1],
-        ["kmol", "kmol", "kilomole", "كيلومول", 1000, 1],
-        ["mmol", "mmol", "millimole", "مليمول", 0.001, 1]
-      ]
-    },
-    {
-      "id": "radioactivity", "dim": "T-1", "base": "Bq",
-      "name": {"en": "Radioactivity", "ar": "النشاط الإشعاعي"},
-      "units": [
-        ["Bq", "Bq", "becquerel", "بيكريل", 1, 1],
-        ["kBq", "kBq", "kilobecquerel", "كيلوبيكريل", 1000, 1],
-        ["MBq", "MBq", "megabecquerel", "ميجابيكريل", 1e6, 1],
-        ["Ci", "Ci", "curie", "كوري", 3.7e10, 1]
-      ]
-    },
-    {
-      "id": "radiation_dose", "dim": "L2 T-2", "base": "Gy",
-      "name": {"en": "Absorbed radiation dose", "ar": "جرعة الإشعاع الممتصة"},
-      "units": [
-        ["Gy", "Gy", "gray", "جراي", 1, 1],
-        ["mGy", "mGy", "milligray", "مللي جراي", 0.001, 1],
-        ["rad_dose", "rad", "rad", "راد", 0.01, 1]
-      ]
-    },
-    {
-      "id": "data", "dim": "D", "base": "byte",
-      "name": {"en": "Data storage", "ar": "تخزين البيانات"},
-      "units": [
-        ["bit", "bit", "bit", "بت", 0.125, 1],
-        ["byte", "B", "byte", "بايت", 1, 1],
-        ["kB", "kB", "kilobyte (1000 B)", "كيلوبايت", 1000, 1],
-        ["MB", "MB", "megabyte (10⁶ B)", "ميجابايت", 1e6, 1],
-        ["GB", "GB", "gigabyte (10⁹ B)", "جيجابايت", 1e9, 1],
-        ["TB", "TB", "terabyte (10¹² B)", "تيرابايت", 1e12, 1],
-        ["KiB", "KiB", "kibibyte (1024 B)", "كيبي بايت", 1024, 1],
-        ["MiB", "MiB", "mebibyte (1024² B)", "ميبي بايت", 1048576, 1],
-        ["GiB", "GiB", "gibibyte (1024³ B)", "جيبي بايت", 1073741824, 1]
-      ]
-    }
-  ]
+  {
+   "id": "area",
+   "dim": "L2",
+   "base": "m2",
+   "name": {
+    "en": "Area",
+    "ar": "المساحة"
+   },
+   "units": [
+    [
+     "m2",
+     "m²",
+     "square metre",
+     "متر مربع",
+     1,
+     1
+    ],
+    [
+     "mm2",
+     "mm²",
+     "square millimetre",
+     "ملليمتر مربع",
+     1e-06,
+     1
+    ],
+    [
+     "cm2",
+     "cm²",
+     "square centimetre",
+     "سنتيمتر مربع",
+     0.0001,
+     1
+    ],
+    [
+     "km2",
+     "km²",
+     "square kilometre",
+     "كيلومتر مربع",
+     1000000.0,
+     1
+    ],
+    [
+     "in2",
+     "in²",
+     "square inch",
+     "بوصة مربعة",
+     0.00064516,
+     1
+    ],
+    [
+     "ft2",
+     "ft²",
+     "square foot",
+     "قدم مربع",
+     0.09290304,
+     1
+    ],
+    [
+     "yd2",
+     "yd²",
+     "square yard",
+     "ياردة مربعة",
+     0.83612736,
+     1
+    ],
+    [
+     "ha",
+     "ha",
+     "hectare",
+     "هكتار",
+     10000,
+     1
+    ],
+    [
+     "acre",
+     "ac",
+     "acre",
+     "أكر",
+     4046.8564224,
+     1
+    ],
+    [
+     "mile2",
+     "mi²",
+     "square mile",
+     "ميل مربع",
+     2589988.110336,
+     1
+    ]
+   ],
+   "kind": "area"
+  },
+  {
+   "id": "volume",
+   "dim": "L3",
+   "base": "m3",
+   "name": {
+    "en": "Volume",
+    "ar": "الحجم"
+   },
+   "units": [
+    [
+     "m3",
+     "m³",
+     "cubic metre",
+     "متر مكعب",
+     1,
+     1
+    ],
+    [
+     "mm3",
+     "mm³",
+     "cubic millimetre",
+     "ملليمتر مكعب",
+     1e-09,
+     1
+    ],
+    [
+     "cm3",
+     "cm³",
+     "cubic centimetre",
+     "سنتيمتر مكعب",
+     1e-06,
+     1
+    ],
+    [
+     "L",
+     "L",
+     "litre",
+     "لتر",
+     0.001,
+     1
+    ],
+    [
+     "mL",
+     "mL",
+     "millilitre",
+     "ملليلتر",
+     1e-06,
+     1
+    ],
+    [
+     "gal_us",
+     "gal (US)",
+     "US gallon",
+     "جالون أمريكي",
+     0.003785411784,
+     1
+    ],
+    [
+     "gal_uk",
+     "gal (UK)",
+     "imperial gallon",
+     "جالون بريطاني",
+     0.00454609,
+     1
+    ],
+    [
+     "ft3",
+     "ft³",
+     "cubic foot",
+     "قدم مكعب",
+     0.028316846592,
+     1
+    ],
+    [
+     "in3",
+     "in³",
+     "cubic inch",
+     "بوصة مكعبة",
+     1.6387064e-05,
+     1
+    ],
+    [
+     "yd3",
+     "yd³",
+     "cubic yard",
+     "ياردة مكعبة",
+     0.764554857984,
+     1
+    ],
+    [
+     "bbl",
+     "bbl",
+     "barrel (oil)",
+     "برميل نفط",
+     0.158987294928,
+     1
+    ],
+    [
+     "floz_us",
+     "fl oz",
+     "US fluid ounce",
+     "أونصة سائلة أمريكية",
+     2.95735295625e-05,
+     1
+    ]
+   ],
+   "kind": "volume"
+  },
+  {
+   "id": "mass",
+   "dim": "M",
+   "base": "kg",
+   "name": {
+    "en": "Mass",
+    "ar": "الكتلة"
+   },
+   "units": [
+    [
+     "kg",
+     "kg",
+     "kilogram",
+     "كيلوجرام",
+     1,
+     1
+    ],
+    [
+     "g",
+     "g",
+     "gram",
+     "جرام",
+     0.001,
+     1
+    ],
+    [
+     "mg",
+     "mg",
+     "milligram",
+     "ملليجرام",
+     1e-06,
+     1
+    ],
+    [
+     "t",
+     "t",
+     "tonne",
+     "طن متري",
+     1000,
+     1
+    ],
+    [
+     "lb",
+     "lb",
+     "pound",
+     "باوند",
+     0.45359237,
+     1
+    ],
+    [
+     "oz",
+     "oz",
+     "ounce",
+     "أونصة",
+     0.028349523125,
+     1
+    ],
+    [
+     "slug",
+     "slug",
+     "slug",
+     "سلَج",
+     14.5939029372,
+     0
+    ],
+    [
+     "ton_us",
+     "ton (US)",
+     "US short ton",
+     "طن أمريكي قصير",
+     907.18474,
+     1
+    ],
+    [
+     "ton_uk",
+     "ton (UK)",
+     "imperial long ton",
+     "طن بريطاني طويل",
+     1016.0469088,
+     1
+    ],
+    [
+     "ct",
+     "ct",
+     "carat",
+     "قيراط",
+     0.0002,
+     1
+    ]
+   ],
+   "kind": "mass"
+  },
+  {
+   "id": "force",
+   "dim": "M L T-2",
+   "base": "N",
+   "name": {
+    "en": "Force",
+    "ar": "القوة"
+   },
+   "units": [
+    [
+     "N",
+     "N",
+     "newton",
+     "نيوتن",
+     1,
+     1
+    ],
+    [
+     "kN",
+     "kN",
+     "kilonewton",
+     "كيلونيوتن",
+     1000,
+     1
+    ],
+    [
+     "MN",
+     "MN",
+     "meganewton",
+     "ميجانيوتن",
+     1000000.0,
+     1
+    ],
+    [
+     "kgf",
+     "kgf",
+     "kilogram-force",
+     "كيلوجرام قوة",
+     9.80665,
+     1
+    ],
+    [
+     "gf",
+     "gf",
+     "gram-force",
+     "جرام قوة",
+     0.00980665,
+     1
+    ],
+    [
+     "tf",
+     "tf",
+     "tonne-force",
+     "طن قوة",
+     9806.65,
+     1
+    ],
+    [
+     "lbf",
+     "lbf",
+     "pound-force",
+     "باوند قوة",
+     4.4482216152605,
+     1
+    ],
+    [
+     "kip",
+     "kip",
+     "kip (1000 lbf)",
+     "كيب",
+     4448.2216152605,
+     1
+    ],
+    [
+     "dyn",
+     "dyn",
+     "dyne",
+     "داين",
+     1e-05,
+     1
+    ]
+   ],
+   "kind": "force"
+  },
+  {
+   "id": "pressure",
+   "dim": "M L-1 T-2",
+   "base": "Pa",
+   "name": {
+    "en": "Pressure and stress",
+    "ar": "الضغط والإجهاد"
+   },
+   "units": [
+    [
+     "Pa",
+     "Pa",
+     "pascal",
+     "باسكال",
+     1,
+     1
+    ],
+    [
+     "kPa",
+     "kPa",
+     "kilopascal",
+     "كيلوباسكال",
+     1000,
+     1
+    ],
+    [
+     "MPa",
+     "MPa",
+     "megapascal",
+     "ميجاباسكال",
+     1000000.0,
+     1
+    ],
+    [
+     "GPa",
+     "GPa",
+     "gigapascal",
+     "جيجاباسكال",
+     1000000000.0,
+     1
+    ],
+    [
+     "Nmm2",
+     "N/mm²",
+     "newton per square millimetre",
+     "نيوتن/ملليمتر مربع",
+     1000000.0,
+     1
+    ],
+    [
+     "bar",
+     "bar",
+     "bar",
+     "بار",
+     100000,
+     1
+    ],
+    [
+     "mbar",
+     "mbar",
+     "millibar",
+     "ملليبار",
+     100,
+     1
+    ],
+    [
+     "atm",
+     "atm",
+     "standard atmosphere",
+     "ضغط جوي قياسي",
+     101325,
+     1
+    ],
+    [
+     "psi",
+     "psi",
+     "pound-force per square inch",
+     "باوند/بوصة مربعة",
+     6894.757293168361,
+     1
+    ],
+    [
+     "ksi",
+     "ksi",
+     "kip per square inch",
+     "كيب/بوصة مربعة",
+     6894757.293168361,
+     1
+    ],
+    [
+     "kgfcm2",
+     "kgf/cm²",
+     "kilogram-force per square centimetre",
+     "كجم قوة/سم²",
+     98066.5,
+     1
+    ],
+    [
+     "tfm2",
+     "tf/m²",
+     "tonne-force per square metre",
+     "طن قوة/م²",
+     9806.65,
+     1
+    ],
+    [
+     "mmHg",
+     "mmHg",
+     "millimetre of mercury",
+     "ملليمتر زئبق",
+     133.322387415,
+     0
+    ],
+    [
+     "torr",
+     "Torr",
+     "torr",
+     "تور",
+     133.32236842105263,
+     1
+    ],
+    [
+     "inHg",
+     "inHg",
+     "inch of mercury",
+     "بوصة زئبق",
+     3386.388640341,
+     0
+    ],
+    [
+     "mH2O",
+     "m H₂O",
+     "metre of water",
+     "متر ماء",
+     9806.65,
+     1
+    ],
+    [
+     "ftH2O",
+     "ft H₂O",
+     "foot of water",
+     "قدم ماء",
+     2989.06692,
+     1
+    ]
+   ],
+   "kind": "pressure"
+  },
+  {
+   "id": "moment",
+   "dim": "M L2 T-2",
+   "base": "Nm",
+   "name": {
+    "en": "Moment and torque",
+    "ar": "العزم"
+   },
+   "units": [
+    [
+     "Nm",
+     "N·m",
+     "newton metre",
+     "نيوتن متر",
+     1,
+     1
+    ],
+    [
+     "kNm",
+     "kN·m",
+     "kilonewton metre",
+     "كيلونيوتن متر",
+     1000,
+     1
+    ],
+    [
+     "MNm",
+     "MN·m",
+     "meganewton metre",
+     "ميجانيوتن متر",
+     1000000.0,
+     1
+    ],
+    [
+     "Nmm",
+     "N·mm",
+     "newton millimetre",
+     "نيوتن ملليمتر",
+     0.001,
+     1
+    ],
+    [
+     "kNmm",
+     "kN·mm",
+     "kilonewton millimetre",
+     "كيلونيوتن ملليمتر",
+     1,
+     1
+    ],
+    [
+     "kgfm",
+     "kgf·m",
+     "kilogram-force metre",
+     "كجم قوة متر",
+     9.80665,
+     1
+    ],
+    [
+     "lbfft",
+     "lbf·ft",
+     "pound-force foot",
+     "باوند قدم",
+     1.3558179483314003,
+     1
+    ],
+    [
+     "lbfin",
+     "lbf·in",
+     "pound-force inch",
+     "باوند بوصة",
+     0.11298482902761668,
+     1
+    ]
+   ],
+   "kind": "moment"
+  },
+  {
+   "id": "density",
+   "dim": "M L-3",
+   "base": "kgm3",
+   "name": {
+    "en": "Density",
+    "ar": "الكثافة"
+   },
+   "units": [
+    [
+     "kgm3",
+     "kg/m³",
+     "kilogram per cubic metre",
+     "كجم/م³",
+     1,
+     1
+    ],
+    [
+     "gcm3",
+     "g/cm³",
+     "gram per cubic centimetre",
+     "جم/سم³",
+     1000,
+     1
+    ],
+    [
+     "tm3",
+     "t/m³",
+     "tonne per cubic metre",
+     "طن/م³",
+     1000,
+     1
+    ],
+    [
+     "kgL",
+     "kg/L",
+     "kilogram per litre",
+     "كجم/لتر",
+     1000,
+     1
+    ],
+    [
+     "lbft3",
+     "lb/ft³",
+     "pound per cubic foot",
+     "باوند/قدم³",
+     16.018463373960138,
+     1
+    ],
+    [
+     "lbin3",
+     "lb/in³",
+     "pound per cubic inch",
+     "باوند/بوصة³",
+     27679.904710203,
+     1
+    ]
+   ],
+   "kind": "density"
+  },
+  {
+   "id": "temperature",
+   "dim": "Th",
+   "base": "K",
+   "name": {
+    "en": "Temperature",
+    "ar": "درجة الحرارة"
+   },
+   "units": [
+    [
+     "K",
+     "K",
+     "kelvin",
+     "كلفن",
+     1,
+     1,
+     0
+    ],
+    [
+     "degC",
+     "°C",
+     "degree Celsius",
+     "درجة مئوية",
+     1,
+     1,
+     273.15
+    ],
+    [
+     "degF",
+     "°F",
+     "degree Fahrenheit",
+     "درجة فهرنهايت",
+     0.5555555555555556,
+     1,
+     255.3722222222222
+    ],
+    [
+     "degR",
+     "°R",
+     "degree Rankine",
+     "درجة رانكين",
+     0.5555555555555556,
+     1,
+     0
+    ]
+   ],
+   "kind": "temperature"
+  },
+  {
+   "id": "energy",
+   "dim": "M L2 T-2",
+   "base": "J",
+   "name": {
+    "en": "Energy",
+    "ar": "الطاقة"
+   },
+   "units": [
+    [
+     "J",
+     "J",
+     "joule",
+     "جول",
+     1,
+     1
+    ],
+    [
+     "kJ",
+     "kJ",
+     "kilojoule",
+     "كيلوجول",
+     1000,
+     1
+    ],
+    [
+     "MJ",
+     "MJ",
+     "megajoule",
+     "ميجاجول",
+     1000000.0,
+     1
+    ],
+    [
+     "cal",
+     "cal",
+     "calorie (thermochemical)",
+     "كالوري",
+     4.184,
+     1
+    ],
+    [
+     "kcal",
+     "kcal",
+     "kilocalorie",
+     "كيلوكالوري",
+     4184,
+     1
+    ],
+    [
+     "Wh",
+     "Wh",
+     "watt hour",
+     "واط ساعة",
+     3600,
+     1
+    ],
+    [
+     "kWh",
+     "kWh",
+     "kilowatt hour",
+     "كيلوواط ساعة",
+     3600000,
+     1
+    ],
+    [
+     "MWh",
+     "MWh",
+     "megawatt hour",
+     "ميجاواط ساعة",
+     3600000000,
+     1
+    ],
+    [
+     "BTU",
+     "BTU",
+     "British thermal unit (IT)",
+     "وحدة حرارية بريطانية",
+     1055.05585262,
+     1
+    ],
+    [
+     "ftlbf",
+     "ft·lbf",
+     "foot pound-force",
+     "قدم باوند",
+     1.3558179483314003,
+     1
+    ],
+    [
+     "eV",
+     "eV",
+     "electronvolt",
+     "إلكترون فولت",
+     1.602176634e-19,
+     1
+    ]
+   ],
+   "kind": "energy"
+  },
+  {
+   "id": "power",
+   "dim": "M L2 T-3",
+   "base": "W",
+   "name": {
+    "en": "Power",
+    "ar": "القدرة"
+   },
+   "units": [
+    [
+     "W",
+     "W",
+     "watt",
+     "واط",
+     1,
+     1
+    ],
+    [
+     "kW",
+     "kW",
+     "kilowatt",
+     "كيلوواط",
+     1000,
+     1
+    ],
+    [
+     "MW",
+     "MW",
+     "megawatt",
+     "ميجاواط",
+     1000000.0,
+     1
+    ],
+    [
+     "GW",
+     "GW",
+     "gigawatt",
+     "جيجاواط",
+     1000000000.0,
+     1
+    ],
+    [
+     "hp",
+     "hp",
+     "horsepower (mechanical)",
+     "حصان ميكانيكي",
+     745.6998715822702,
+     1
+    ],
+    [
+     "hp_metric",
+     "PS",
+     "horsepower (metric)",
+     "حصان متري",
+     735.49875,
+     1
+    ],
+    [
+     "BTUh",
+     "BTU/h",
+     "BTU per hour",
+     "وحدة حرارية/ساعة",
+     0.2930710701722222,
+     1
+    ],
+    [
+     "cals",
+     "cal/s",
+     "calorie per second",
+     "كالوري/ثانية",
+     4.184,
+     1
+    ],
+    [
+     "ftlbfs",
+     "ft·lbf/s",
+     "foot pound-force per second",
+     "قدم باوند/ثانية",
+     1.3558179483314003,
+     1
+    ],
+    [
+     "TR",
+     "TR",
+     "ton of refrigeration",
+     "طن تبريد",
+     3516.8528420667,
+     1
+    ]
+   ],
+   "kind": "power"
+  },
+  {
+   "id": "velocity",
+   "dim": "L T-1",
+   "base": "ms",
+   "name": {
+    "en": "Velocity",
+    "ar": "السرعة"
+   },
+   "units": [
+    [
+     "mps",
+     "m/s",
+     "metre per second",
+     "متر/ثانية",
+     1,
+     1
+    ],
+    [
+     "kmh",
+     "km/h",
+     "kilometre per hour",
+     "كم/ساعة",
+     0.2777777777777778,
+     1
+    ],
+    [
+     "mph",
+     "mph",
+     "mile per hour",
+     "ميل/ساعة",
+     0.44704,
+     1
+    ],
+    [
+     "fts",
+     "ft/s",
+     "foot per second",
+     "قدم/ثانية",
+     0.3048,
+     1
+    ],
+    [
+     "knot",
+     "kn",
+     "knot",
+     "عقدة",
+     0.5144444444444445,
+     1
+    ]
+   ],
+   "kind": "velocity"
+  },
+  {
+   "id": "acceleration",
+   "dim": "L T-2",
+   "base": "ms2",
+   "name": {
+    "en": "Acceleration",
+    "ar": "التسارع"
+   },
+   "units": [
+    [
+     "mps2",
+     "m/s²",
+     "metre per second squared",
+     "متر/ثانية²",
+     1,
+     1
+    ],
+    [
+     "fts2",
+     "ft/s²",
+     "foot per second squared",
+     "قدم/ثانية²",
+     0.3048,
+     1
+    ],
+    [
+     "g0",
+     "g₀",
+     "standard gravity",
+     "الجاذبية القياسية",
+     9.80665,
+     1
+    ],
+    [
+     "Gal",
+     "Gal",
+     "galileo",
+     "جال",
+     0.01,
+     1
+    ]
+   ],
+   "kind": "acceleration"
+  },
+  {
+   "id": "flow",
+   "dim": "L3 T-1",
+   "base": "m3s",
+   "name": {
+    "en": "Volumetric flow rate",
+    "ar": "معدل التدفق"
+   },
+   "units": [
+    [
+     "m3ps",
+     "m³/s",
+     "cubic metre per second",
+     "م³/ثانية",
+     1,
+     1
+    ],
+    [
+     "m3h",
+     "m³/h",
+     "cubic metre per hour",
+     "م³/ساعة",
+     0.0002777777777777778,
+     1
+    ],
+    [
+     "m3min",
+     "m³/min",
+     "cubic metre per minute",
+     "م³/دقيقة",
+     0.016666666666666666,
+     1
+    ],
+    [
+     "Ls",
+     "L/s",
+     "litre per second",
+     "لتر/ثانية",
+     0.001,
+     1
+    ],
+    [
+     "Lmin",
+     "L/min",
+     "litre per minute",
+     "لتر/دقيقة",
+     1.6666666666666667e-05,
+     1
+    ],
+    [
+     "CFM",
+     "CFM",
+     "cubic foot per minute",
+     "قدم³/دقيقة",
+     0.0004719474432,
+     1
+    ],
+    [
+     "GPM",
+     "GPM",
+     "US gallon per minute",
+     "جالون/دقيقة",
+     6.30901964e-05,
+     1
+    ],
+    [
+     "MGD",
+     "MGD",
+     "million US gallons per day",
+     "مليون جالون/يوم",
+     0.04381263638888889,
+     1
+    ]
+   ],
+   "kind": "flow"
+  },
+  {
+   "id": "time",
+   "dim": "T",
+   "base": "s",
+   "name": {
+    "en": "Time",
+    "ar": "الزمن"
+   },
+   "units": [
+    [
+     "s",
+     "s",
+     "second",
+     "ثانية",
+     1,
+     1
+    ],
+    [
+     "ms",
+     "ms",
+     "millisecond",
+     "مللي ثانية",
+     0.001,
+     1
+    ],
+    [
+     "min",
+     "min",
+     "minute",
+     "دقيقة",
+     60,
+     1
+    ],
+    [
+     "h",
+     "h",
+     "hour",
+     "ساعة",
+     3600,
+     1
+    ],
+    [
+     "day",
+     "d",
+     "day",
+     "يوم",
+     86400,
+     1
+    ],
+    [
+     "week",
+     "wk",
+     "week",
+     "أسبوع",
+     604800,
+     1
+    ],
+    [
+     "month",
+     "mo",
+     "month (average)",
+     "شهر (متوسط)",
+     2629800,
+     0
+    ],
+    [
+     "year",
+     "yr",
+     "year (Julian)",
+     "سنة (يوليوسية)",
+     31557600,
+     1
+    ]
+   ],
+   "kind": "time"
+  },
+  {
+   "id": "angle",
+   "dim": "",
+   "base": "rad",
+   "name": {
+    "en": "Angle",
+    "ar": "الزاوية"
+   },
+   "units": [
+    [
+     "rad",
+     "rad",
+     "radian",
+     "راديان",
+     1,
+     1
+    ],
+    [
+     "deg",
+     "°",
+     "degree",
+     "درجة",
+     0.017453292519943295,
+     1
+    ],
+    [
+     "grad",
+     "gon",
+     "gradian",
+     "جراديان",
+     0.015707963267948967,
+     1
+    ],
+    [
+     "arcmin",
+     "′",
+     "arcminute",
+     "دقيقة قوسية",
+     0.0002908882086657216,
+     1
+    ],
+    [
+     "arcsec",
+     "″",
+     "arcsecond",
+     "ثانية قوسية",
+     4.84813681109536e-06,
+     1
+    ],
+    [
+     "rev",
+     "rev",
+     "revolution",
+     "دورة",
+     6.283185307179586,
+     1
+    ]
+   ],
+   "kind": "angle"
+  },
+  {
+   "id": "frequency",
+   "dim": "T-1",
+   "base": "Hz",
+   "name": {
+    "en": "Frequency",
+    "ar": "التردد"
+   },
+   "units": [
+    [
+     "Hz",
+     "Hz",
+     "hertz",
+     "هرتز",
+     1,
+     1
+    ],
+    [
+     "kHz",
+     "kHz",
+     "kilohertz",
+     "كيلوهرتز",
+     1000,
+     1
+    ],
+    [
+     "MHz",
+     "MHz",
+     "megahertz",
+     "ميجاهرتز",
+     1000000.0,
+     1
+    ],
+    [
+     "GHz",
+     "GHz",
+     "gigahertz",
+     "جيجاهرتز",
+     1000000000.0,
+     1
+    ],
+    [
+     "rpm",
+     "rpm",
+     "revolution per minute",
+     "دورة/دقيقة",
+     0.016666666666666666,
+     1
+    ]
+   ],
+   "kind": "frequency"
+  },
+  {
+   "id": "voltage",
+   "dim": "M L2 T-3 I-1",
+   "base": "V",
+   "name": {
+    "en": "Voltage",
+    "ar": "الجهد"
+   },
+   "units": [
+    [
+     "V",
+     "V",
+     "volt",
+     "فولت",
+     1,
+     1
+    ],
+    [
+     "mV",
+     "mV",
+     "millivolt",
+     "مللي فولت",
+     0.001,
+     1
+    ],
+    [
+     "kV",
+     "kV",
+     "kilovolt",
+     "كيلو فولت",
+     1000,
+     1
+    ]
+   ],
+   "kind": "voltage"
+  },
+  {
+   "id": "current",
+   "dim": "I",
+   "base": "A",
+   "name": {
+    "en": "Electric current",
+    "ar": "التيار الكهربائي"
+   },
+   "units": [
+    [
+     "A",
+     "A",
+     "ampere",
+     "أمبير",
+     1,
+     1
+    ],
+    [
+     "mA",
+     "mA",
+     "milliampere",
+     "مللي أمبير",
+     0.001,
+     1
+    ],
+    [
+     "uA",
+     "µA",
+     "microampere",
+     "ميكروأمبير",
+     1e-06,
+     1
+    ]
+   ],
+   "kind": "current"
+  },
+  {
+   "id": "resistance",
+   "dim": "M L2 T-3 I-2",
+   "base": "ohm",
+   "name": {
+    "en": "Electrical resistance",
+    "ar": "المقاومة الكهربائية"
+   },
+   "units": [
+    [
+     "ohm",
+     "Ω",
+     "ohm",
+     "أوم",
+     1,
+     1
+    ],
+    [
+     "kohm",
+     "kΩ",
+     "kiloohm",
+     "كيلو أوم",
+     1000,
+     1
+    ],
+    [
+     "Mohm",
+     "MΩ",
+     "megaohm",
+     "ميجا أوم",
+     1000000.0,
+     1
+    ]
+   ],
+   "kind": "resistance"
+  },
+  {
+   "id": "charge",
+   "dim": "I T",
+   "base": "C",
+   "name": {
+    "en": "Electric charge",
+    "ar": "الشحنة الكهربائية"
+   },
+   "units": [
+    [
+     "C",
+     "C",
+     "coulomb",
+     "كولوم",
+     1,
+     1
+    ],
+    [
+     "Ah",
+     "Ah",
+     "ampere hour",
+     "أمبير ساعة",
+     3600,
+     1
+    ],
+    [
+     "mAh",
+     "mAh",
+     "milliampere hour",
+     "مللي أمبير ساعة",
+     3.6,
+     1
+    ]
+   ],
+   "kind": "charge"
+  },
+  {
+   "id": "capacitance",
+   "dim": "M-1 L-2 T4 I2",
+   "base": "F",
+   "name": {
+    "en": "Capacitance",
+    "ar": "السعة الكهربائية"
+   },
+   "units": [
+    [
+     "F",
+     "F",
+     "farad",
+     "فاراد",
+     1,
+     1
+    ],
+    [
+     "mF",
+     "mF",
+     "millifarad",
+     "مللي فاراد",
+     0.001,
+     1
+    ],
+    [
+     "uF",
+     "µF",
+     "microfarad",
+     "ميكرو فاراد",
+     1e-06,
+     1
+    ],
+    [
+     "nF",
+     "nF",
+     "nanofarad",
+     "نانو فاراد",
+     1e-09,
+     1
+    ],
+    [
+     "pF",
+     "pF",
+     "picofarad",
+     "بيكو فاراد",
+     1e-12,
+     1
+    ]
+   ],
+   "kind": "capacitance"
+  },
+  {
+   "id": "inductance",
+   "dim": "M L2 T-2 I-2",
+   "base": "H",
+   "name": {
+    "en": "Inductance",
+    "ar": "المحاثة"
+   },
+   "units": [
+    [
+     "H",
+     "H",
+     "henry",
+     "هنري",
+     1,
+     1
+    ],
+    [
+     "mH",
+     "mH",
+     "millihenry",
+     "مللي هنري",
+     0.001,
+     1
+    ],
+    [
+     "uH",
+     "µH",
+     "microhenry",
+     "ميكرو هنري",
+     1e-06,
+     1
+    ]
+   ],
+   "kind": "inductance"
+  },
+  {
+   "id": "magnetic_flux",
+   "dim": "M L2 T-2 I-1",
+   "base": "Wb",
+   "name": {
+    "en": "Magnetic flux",
+    "ar": "الفيض المغناطيسي"
+   },
+   "units": [
+    [
+     "Wb",
+     "Wb",
+     "weber",
+     "ويبر",
+     1,
+     1
+    ],
+    [
+     "Mx",
+     "Mx",
+     "maxwell",
+     "ماكسويل",
+     1e-08,
+     1
+    ]
+   ],
+   "kind": "magnetic_flux"
+  },
+  {
+   "id": "magnetic_flux_density",
+   "dim": "M T-2 I-1",
+   "base": "T",
+   "name": {
+    "en": "Magnetic flux density",
+    "ar": "كثافة الفيض المغناطيسي"
+   },
+   "units": [
+    [
+     "T",
+     "T",
+     "tesla",
+     "تسلا",
+     1,
+     1
+    ],
+    [
+     "G",
+     "G",
+     "gauss",
+     "جاوس",
+     0.0001,
+     1
+    ]
+   ],
+   "kind": "magnetic_flux_density"
+  },
+  {
+   "id": "viscosity",
+   "dim": "M L-1 T-1",
+   "base": "Pas",
+   "name": {
+    "en": "Dynamic viscosity",
+    "ar": "اللزوجة الديناميكية"
+   },
+   "units": [
+    [
+     "Pas",
+     "Pa·s",
+     "pascal second",
+     "باسكال ثانية",
+     1,
+     1
+    ],
+    [
+     "P",
+     "P",
+     "poise",
+     "بويز",
+     0.1,
+     1
+    ],
+    [
+     "cP",
+     "cP",
+     "centipoise",
+     "سنتيبويز",
+     0.001,
+     1
+    ],
+    [
+     "mPas",
+     "mPa·s",
+     "millipascal second",
+     "مللي باسكال ثانية",
+     0.001,
+     1
+    ]
+   ],
+   "kind": "dynamic_viscosity"
+  },
+  {
+   "id": "kinematic_viscosity",
+   "dim": "L2 T-1",
+   "base": "m2s",
+   "name": {
+    "en": "Kinematic viscosity",
+    "ar": "اللزوجة الحركية"
+   },
+   "units": [
+    [
+     "m2ps",
+     "m²/s",
+     "square metre per second",
+     "م²/ثانية",
+     1,
+     1
+    ],
+    [
+     "cSt",
+     "cSt",
+     "centistokes",
+     "سنتيستوكس",
+     1e-06,
+     1
+    ],
+    [
+     "St",
+     "St",
+     "stokes",
+     "ستوكس",
+     0.0001,
+     1
+    ]
+   ],
+   "kind": "kinematic_viscosity"
+  },
+  {
+   "id": "thermal_conductivity",
+   "dim": "M L T-3 Th-1",
+   "base": "WmK",
+   "name": {
+    "en": "Thermal conductivity",
+    "ar": "التوصيل الحراري"
+   },
+   "units": [
+    [
+     "WmK",
+     "W/(m·K)",
+     "watt per metre kelvin",
+     "واط/(متر·كلفن)",
+     1,
+     1
+    ],
+    [
+     "BTUhrftF",
+     "BTU/(h·ft·°F)",
+     "BTU per hour foot fahrenheit",
+     "BTU/(ساعة·قدم·°ف)",
+     1.73073466637,
+     0
+    ],
+    [
+     "kcalkg",
+     "kcal/(h·m·°C)",
+     "kilocalorie per hour metre celsius",
+     "كيلوكالوري/(ساعة·م·°م)",
+     1.163,
+     1
+    ]
+   ],
+   "kind": "thermal_conductivity"
+  },
+  {
+   "id": "heat_transfer_coefficient",
+   "dim": "M T-3 Th-1",
+   "base": "Wm2K",
+   "name": {
+    "en": "Heat transfer coefficient",
+    "ar": "معامل انتقال الحرارة"
+   },
+   "units": [
+    [
+     "Wm2K",
+     "W/(m²·K)",
+     "watt per square metre kelvin",
+     "واط/(م²·كلفن)",
+     1,
+     1
+    ],
+    [
+     "BTUhrft2F",
+     "BTU/(h·ft²·°F)",
+     "BTU per hour square foot fahrenheit",
+     "BTU/(ساعة·قدم²·°ف)",
+     5.67826334111,
+     0
+    ],
+    [
+     "kcalkg2",
+     "kcal/(h·m²·°C)",
+     "kilocalorie per hour square metre celsius",
+     "كيلوكالوري/(ساعة·م²·°م)",
+     1.163,
+     1
+    ]
+   ],
+   "kind": "heat_transfer_coefficient"
+  },
+  {
+   "id": "specific_heat",
+   "dim": "L2 T-2 Th-1",
+   "base": "JkgK",
+   "name": {
+    "en": "Specific heat capacity",
+    "ar": "الحرارة النوعية"
+   },
+   "units": [
+    [
+     "JkgK",
+     "J/(kg·K)",
+     "joule per kilogram kelvin",
+     "جول/(كجم·كلفن)",
+     1,
+     1
+    ],
+    [
+     "kJkgK",
+     "kJ/(kg·K)",
+     "kilojoule per kilogram kelvin",
+     "كيلوجول/(كجم·كلفن)",
+     1000,
+     1
+    ],
+    [
+     "calgC",
+     "cal/(g·°C)",
+     "calorie per gram celsius",
+     "كالوري/(جم·°م)",
+     4184,
+     1
+    ],
+    [
+     "BTUlbF",
+     "BTU/(lb·°F)",
+     "BTU per pound fahrenheit",
+     "BTU/(باوند·°ف)",
+     4186.8,
+     1
+    ]
+   ],
+   "kind": "specific_heat"
+  },
+  {
+   "id": "thermal_expansion",
+   "dim": "Th-1",
+   "base": "perK",
+   "name": {
+    "en": "Thermal expansion coefficient",
+    "ar": "معامل التمدد الحراري"
+   },
+   "units": [
+    [
+     "perK",
+     "1/K",
+     "per kelvin",
+     "1/كلفن",
+     1,
+     1
+    ],
+    [
+     "perC",
+     "1/°C",
+     "per degree Celsius",
+     "1/درجة مئوية",
+     1,
+     1
+    ],
+    [
+     "microC",
+     "10⁻⁶/°C",
+     "microstrain per degree Celsius",
+     "10⁻⁶/درجة مئوية",
+     1e-06,
+     1
+    ],
+    [
+     "microF",
+     "µin/(in·°F)",
+     "microinch per inch fahrenheit",
+     "ميكروبوصة/(بوصة·°ف)",
+     1.8e-06,
+     1
+    ]
+   ],
+   "kind": "thermal_expansion"
+  },
+  {
+   "id": "amount",
+   "dim": "N",
+   "base": "mol",
+   "name": {
+    "en": "Amount of substance",
+    "ar": "كمية المادة"
+   },
+   "units": [
+    [
+     "mol",
+     "mol",
+     "mole",
+     "مول",
+     1,
+     1
+    ],
+    [
+     "kmol",
+     "kmol",
+     "kilomole",
+     "كيلومول",
+     1000,
+     1
+    ],
+    [
+     "mmol",
+     "mmol",
+     "millimole",
+     "مليمول",
+     0.001,
+     1
+    ]
+   ],
+   "kind": "amount"
+  },
+  {
+   "id": "radioactivity",
+   "dim": "T-1",
+   "base": "Bq",
+   "name": {
+    "en": "Radioactivity",
+    "ar": "النشاط الإشعاعي"
+   },
+   "units": [
+    [
+     "Bq",
+     "Bq",
+     "becquerel",
+     "بيكريل",
+     1,
+     1
+    ],
+    [
+     "kBq",
+     "kBq",
+     "kilobecquerel",
+     "كيلوبيكريل",
+     1000,
+     1
+    ],
+    [
+     "MBq",
+     "MBq",
+     "megabecquerel",
+     "ميجابيكريل",
+     1000000.0,
+     1
+    ],
+    [
+     "Ci",
+     "Ci",
+     "curie",
+     "كوري",
+     37000000000.0,
+     1
+    ]
+   ],
+   "kind": "activity"
+  },
+  {
+   "id": "radiation_dose",
+   "dim": "L2 T-2",
+   "base": "Gy",
+   "name": {
+    "en": "Absorbed radiation dose",
+    "ar": "جرعة الإشعاع الممتصة"
+   },
+   "units": [
+    [
+     "Gy",
+     "Gy",
+     "gray",
+     "جراي",
+     1,
+     1
+    ],
+    [
+     "mGy",
+     "mGy",
+     "milligray",
+     "مللي جراي",
+     0.001,
+     1
+    ],
+    [
+     "rad_dose",
+     "rad",
+     "rad",
+     "راد",
+     0.01,
+     1
+    ]
+   ],
+   "kind": "dose"
+  },
+  {
+   "id": "data",
+   "dim": "D",
+   "base": "byte",
+   "name": {
+    "en": "Data storage",
+    "ar": "تخزين البيانات"
+   },
+   "units": [
+    [
+     "bit",
+     "bit",
+     "bit",
+     "بت",
+     0.125,
+     1
+    ],
+    [
+     "byte",
+     "B",
+     "byte",
+     "بايت",
+     1,
+     1
+    ],
+    [
+     "kB",
+     "kB",
+     "kilobyte (1000 B)",
+     "كيلوبايت",
+     1000,
+     1
+    ],
+    [
+     "MB",
+     "MB",
+     "megabyte (10⁶ B)",
+     "ميجابايت",
+     1000000.0,
+     1
+    ],
+    [
+     "GB",
+     "GB",
+     "gigabyte (10⁹ B)",
+     "جيجابايت",
+     1000000000.0,
+     1
+    ],
+    [
+     "TB",
+     "TB",
+     "terabyte (10¹² B)",
+     "تيرابايت",
+     1000000000000.0,
+     1
+    ],
+    [
+     "KiB",
+     "KiB",
+     "kibibyte (1024 B)",
+     "كيبي بايت",
+     1024,
+     1
+    ],
+    [
+     "MiB",
+     "MiB",
+     "mebibyte (1024² B)",
+     "ميبي بايت",
+     1048576,
+     1
+    ],
+    [
+     "GiB",
+     "GiB",
+     "gibibyte (1024³ B)",
+     "جيبي بايت",
+     1073741824,
+     1
+    ]
+   ],
+   "kind": "data"
+  }
+ ]
 }

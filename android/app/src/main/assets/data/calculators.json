@@ -574,11 +574,14 @@
     }
    ],
    "outputs": {
-    "A": "Footing area|مساحة الأساس",
+    "A": "Area|المساحة",
+    "ex": "Eccentricity, x|اللامركزية في اتجاه x",
+    "ey": "Eccentricity, y|اللامركزية في اتجاه y",
+    "contact": "Contact length|طول التلامس",
     "qavg": "Average pressure|متوسط الضغط",
     "qmax": "Maximum pressure|أقصى ضغط",
     "qmin": "Minimum pressure|أدنى ضغط",
-    "util": "Utilisation against allowable|نسبة الاستخدام"
+    "util": "Utilisation|نسبة الاستغلال"
    }
   },
   {
@@ -741,10 +744,12 @@
     }
    ],
    "outputs": {
-    "V": "Excavation volume|حجم الحفر",
-    "topL": "Top length|طول القمة",
-    "topW": "Top width|عرض القمة",
-    "A_top": "Top area|مساحة القمة"
+    "V": "Volume|الحجم",
+    "topL": "Top length|الطول العلوي",
+    "topW": "Top width|العرض العلوي",
+    "A_top": "Top area|مساحة السطح العلوي",
+    "A_mid": "Mid-depth area|مساحة منتصف العمق",
+    "similar": "Similar-section value|قيمة الهرم الناقص"
    }
   },
   {
@@ -956,9 +961,51 @@
   {
    "id": "bearing_capacity",
    "cat": "geotech",
-   "name": "Bearing capacity (Terzaghi)|قدرة التحمل (تيرزاجي)",
-   "desc": "Ultimate and allowable bearing capacity of a strip footing with Terzaghi factors.|قدرة التحمل القصوى والمسموحة لأساس شريطي بمعاملات تيرزاجي.",
+   "name": "Bearing capacity (Terzaghi / Meyerhof / Vesic / Hansen)|قدرة التحمل (تيرزاجي / مايرهوف / فيسيتش / هانسن)",
+   "desc": "Ultimate and allowable bearing capacity of a spread footing, with the bearing factors of the method you select and its own shape factors. The method is named in the result.|قدرة التحمل القصوى والمسموحة لأساس منفرد، بمعاملات الطريقة التي تختارها ومعاملات الشكل الخاصة بها. وتُذكر الطريقة في النتيجة.",
    "fields": [
+    {
+     "id": "method",
+     "label": "Method|الطريقة",
+     "type": "select",
+     "unit": "",
+     "default": "vesic",
+     "options": [
+      {
+       "v": "terzaghi",
+       "label": "Terzaghi (1943)|تيرزاجي (1943)"
+      },
+      {
+       "v": "meyerhof",
+       "label": "Meyerhof (1963)|مايرهوف (1963)"
+      },
+      {
+       "v": "vesic",
+       "label": "Vesic (1973)|فيسيتش (1973)"
+      },
+      {
+       "v": "hansen",
+       "label": "Hansen (1970)|هانسن (1970)"
+      }
+     ]
+    },
+    {
+     "id": "shape",
+     "label": "Footing shape|شكل الأساس",
+     "type": "select",
+     "unit": "",
+     "default": "strip",
+     "options": [
+      {
+       "v": "strip",
+       "label": "Strip (B/L = 0)|شريطي (B/L = 0)"
+      },
+      {
+       "v": "square",
+       "label": "Square / circular (B/L = 1)|مربع أو دائري (B/L = 1)"
+      }
+     ]
+    },
     {
      "id": "c",
      "label": "Cohesion|التماسك",
@@ -990,6 +1037,12 @@
      "default": 2
     },
     {
+     "id": "dw",
+     "label": "Water table depth (blank = none)|عمق منسوب الماء (فارغ = لا يوجد)",
+     "unit": "m",
+     "default": ""
+    },
+    {
      "id": "FS",
      "label": "Factor of safety|معامل الأمان",
      "unit": "",
@@ -1000,6 +1053,9 @@
     "Nc": "Nc|Nc",
     "Nq": "Nq|Nq",
     "Ngamma": "Nγ|Nγ",
+    "sc": "s_c|s_c",
+    "sq": "s_q|s_q",
+    "sg": "s_γ|s_γ",
     "qu": "Ultimate capacity|القدرة القصوى",
     "qa": "Allowable capacity|القدرة المسموحة"
    }

@@ -424,6 +424,64 @@
     return { sc: 1 + (f.Nq / f.Nc) * ratio, sq: 1 + ratio * f.sinp, sg: 1 - 0.4 * ratio };
   }
 
+  /* Per-calculator input validation. Each rule names the field and says, in both
+     languages, what is wrong with it - never one generic message for everything. */
+  var RULES = {
+    bearing_capacity: [
+      { f: 'B', test: function (v) { return v > 0; }, en: 'Footing width must be greater than zero.', ar: 'عرض الأساس يجب أن يكون أكبر من صفر.' },
+      { f: 'D', test: function (v) { return v >= 0; }, en: 'Embedment depth cannot be negative.', ar: 'عمق التأسيس لا يمكن أن يكون سالبًا.' },
+      { f: 'phi', test: function (v) { return v >= 0 && v <= Math.PI / 4; }, en: 'Friction angle must be between 0 and 45 degrees for these factors.', ar: 'زاوية الاحتكاك يجب أن تكون بين 0 و45 درجة لهذه المعاملات.' },
+      { f: 'c', test: function (v) { return v >= 0; }, en: 'Cohesion cannot be negative.', ar: 'التماسك لا يمكن أن يكون سالبًا.' },
+      { f: 'gamma', test: function (v) { return v > 0; }, en: 'Unit weight must be greater than zero.', ar: 'الوزن النوعي يجب أن يكون أكبر من صفر.' },
+      { f: 'FS', test: function (v) { return v > 1; }, en: 'Factor of safety must be greater than 1.', ar: 'معامل الأمان يجب أن يكون أكبر من 1.' }
+    ],
+    footing_pressure: [
+      { f: 'P', test: function (v) { return v > 0; }, en: 'The axial load must be greater than zero; a zero load leaves the pressure undefined.', ar: 'الحمل المحوري يجب أن يكون أكبر من صفر؛ فالحمل الصفري يترك الضغط غير معرّف.' },
+      { f: 'B', test: function (v) { return v > 0; }, en: 'Footing width must be greater than zero.', ar: 'عرض الأساس يجب أن يكون أكبر من صفر.' },
+      { f: 'L', test: function (v) { return v > 0; }, en: 'Footing length must be greater than zero.', ar: 'طول الأساس يجب أن يكون أكبر من صفر.' }
+    ],
+    rc_beam_flexure: [
+      { f: 'b', test: function (v) { return v > 0; }, en: 'Section width must be greater than zero.', ar: 'عرض المقطع يجب أن يكون أكبر من صفر.' },
+      { f: 'h', test: function (v) { return v > 0; }, en: 'Section depth must be greater than zero.', ar: 'عمق المقطع يجب أن يكون أكبر من صفر.' },
+      { f: 'cover', test: function (v) { return v >= 0; }, en: 'Cover cannot be negative.', ar: 'الغطاء لا يمكن أن يكون سالبًا.' },
+      { f: 'fc', test: function (v) { return v > 0; }, en: 'Concrete strength must be greater than zero.', ar: 'مقاومة الخرسانة يجب أن تكون أكبر من صفر.' },
+      { f: 'fy', test: function (v) { return v > 0; }, en: 'Steel yield strength must be greater than zero.', ar: 'إجهاد خضوع الحديد يجب أن يكون أكبر من صفر.' }
+    ],
+    pump_power: [
+      { f: 'eta', test: function (v) { return v > 0 && v <= 1; }, en: 'Efficiency must be above 0 and at most 1.', ar: 'الكفاءة يجب أن تكون أكبر من 0 ولا تتجاوز 1.' },
+      { f: 'Q', test: function (v) { return v > 0; }, en: 'Flow must be greater than zero.', ar: 'التصرف يجب أن يكون أكبر من صفر.' }
+    ],
+    pipe_flow: [
+      { f: 'D', test: function (v) { return v > 0; }, en: 'Pipe diameter must be greater than zero.', ar: 'قطر الماسورة يجب أن يكون أكبر من صفر.' }
+    ],
+    three_phase: [
+      { f: 'pf', test: function (v) { return v > 0 && v <= 1; }, en: 'Power factor must be above 0 and at most 1.', ar: 'معامل القدرة يجب أن يكون أكبر من 0 ولا يتجاوز 1.' }
+    ],
+    ohms_law: [
+      { f: 'R', test: function (v) { return v === null || v !== 0; }, en: 'Resistance cannot be zero when it is the known quantity.', ar: 'المقاومة لا يمكن أن تكون صفرًا عندما تكون هي المعلومة.' }
+    ],
+    concrete_mix: [
+      { f: 'V', test: function (v) { return v > 0; }, en: 'Volume must be greater than zero.', ar: 'الحجم يجب أن يكون أكبر من صفر.' },
+      { f: 'wc', test: function (v) { return v > 0 && v < 1; }, en: 'Water/cement ratio must be between 0 and 1.', ar: 'نسبة الماء إلى الأسمنت يجب أن تكون بين 0 و1.' }
+    ],
+    open_channel: [
+      { f: 'b', test: function (v) { return v > 0; }, en: 'Channel width must be greater than zero.', ar: 'عرض القناة يجب أن يكون أكبر من صفر.' },
+      { f: 'n', test: function (v) { return v > 0; }, en: 'Manning roughness must be greater than zero.', ar: 'خشونة مانينغ يجب أن تكون أكبر من صفر.' }
+    ]
+  };
+
+  function validate(id, inputs) {
+    var list = RULES[id] || [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var v = inputs[r.f];
+      if (v === undefined || v === null || v === '') continue;
+      if (typeof v !== 'number' || !isFinite(v)) continue;   // parsing errors are reported earlier
+      if (!r.test(v)) return { field: r.f, en: r.en, ar: r.ar };
+    }
+    return null;
+  }
+
   C.bearing_capacity = function (i) {
     var phi = i.phi, method = i.method || 'vesic';
     var f = bearingFactors(method, phi);
@@ -688,6 +746,6 @@
   };
 
   root.EC = root.EC || {};
-  root.EC.calc = { compute: C, colebrook: colebrook };
+  root.EC.calc = { compute: C, colebrook: colebrook, validate: validate, rules: RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.EC.calc;
 })(typeof window !== 'undefined' ? window : globalThis);

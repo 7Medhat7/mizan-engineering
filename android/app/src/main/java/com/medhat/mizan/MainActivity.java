@@ -49,15 +49,19 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        // The app is one local page over packaged assets. Nothing in it fetches a file URL
+        // or reaches another origin, so the permissive file-URL switches stay off: with
+        // universal access on, any injected script could read local files and post them out.
         if (Build.VERSION.SDK_INT >= 16) {
-            s.setAllowFileAccessFromFileURLs(true);
-            s.setAllowUniversalAccessFromFileURLs(true);
+            s.setAllowFileAccessFromFileURLs(false);
+            s.setAllowUniversalAccessFromFileURLs(false);
         }
         if (Build.VERSION.SDK_INT >= 21) {
             s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         }
         if (Build.VERSION.SDK_INT >= 26) {
-            s.setSafeBrowsingEnabled(false);
+            // keep the platform's safe-browsing checks on; it costs nothing offline
+            s.setSafeBrowsingEnabled(true);
         }
 
         web.setWebViewClient(new WebViewClient());

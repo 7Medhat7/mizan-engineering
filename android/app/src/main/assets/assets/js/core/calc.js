@@ -175,18 +175,65 @@
 
   C.footing_pressure = function (i) {
     var A = i.B * i.L;
+    // ex is the eccentricity along L (caused by My), ey along B (caused by Mx)
+    var ex = i.My / i.P, ey = i.Mx / i.P;
     var qavg = i.P / A;
-    var qx = 6 * i.Mx / (i.B * i.L * i.L);
-    var qy = 6 * i.My / (i.L * i.B * i.B);
-    var qmax = qavg + qx + qy, qmin = qavg - qx - qy;
+    var warnList = [];
+    var qmax, qmin, contact = i.L, note = '';
+
+    var kernX = i.L / 6, kernY = i.B / 6;
+    if (Math.abs(ex) <= kernX + 1e-12 && Math.abs(ey) <= kernY + 1e-12) {
+      // within the kern: the whole base is in compression and the elastic formula holds
+      var qx = 6 * i.Mx / (i.L * i.B * i.B);      // varies across B
+      var qy = 6 * i.My / (i.B * i.L * i.L);      // varies across L
+      qmax = qavg + qx + qy;
+      qmin = qavg - qx - qy;
+    } else if (Math.abs(ey) <= 1e-12) {
+      // uniaxial eccentricity along L outside the kern: contact length shortens, no tension
+      var e = Math.abs(ex);
+      contact = 3 * (i.L / 2 - e);
+      if (contact <= 0) {
+        qmax = Infinity; qmin = 0;
+        warnList.push(warn('danger', 'The eccentricity exceeds half the footing length: the footing would overturn. No valid soil pressure exists.',
+          'اللامركزية تتجاوز نصف طول الأساس: الأساس سينقلب. ولا يوجد ضغط تربة صالح.'));
+      } else {
+        qmax = 2 * i.P / (i.B * contact);
+        qmin = 0;
+        warnList.push(warn('warn', 'The load is outside the middle third: contact is lost over part of the base and the soil takes no tension. The peak pressure is computed on the reduced contact length ' + contact.toFixed(3) + ' m, not on the full length.',
+          'الحمل خارج الثلث الأوسط: يُفقد التلامس على جزء من القاعدة ولا تتحمل التربة شدًا. تُحسب ذروة الضغط على طول التلامس المنخفض ' + contact.toFixed(3) + ' م، لا على الطول الكامل.'));
+      }
+    } else {
+      // biaxial outside the kern: no closed-form exact solution in general
+      var qx2 = 6 * i.Mx / (i.L * i.B * i.B);
+      var qy2 = 6 * i.My / (i.B * i.L * i.L);
+      qmax = qavg + qx2 + qy2;
+      qmin = qavg - qx2 - qy2;
+      contact = i.L;
+      warnList.push(warn('warn', 'Biaxial eccentricity outside the middle third: the values shown are the elastic full-contact formula and therefore overstate the compressed area. A reduced-area analysis or a soil-structure model is required for design.',
+        'لامركزية في الاتجاهين خارج الثلث الأوسط: القيم المعروضة من صيغة المرونة بكامل القاعدة، وهي تبالغ في مساحة التلامس. يلزم تحليل بمساحة منخفضة أو نموذج تربة-منشأ للتصميم.'));
+    }
+
+    if (qmin < -1e-9 && contact === i.L) {
+      warnList.push(warn('warn', 'The minimum pressure is negative: part of the footing would lift off the soil.',
+        'أدنى ضغط سالب: جزء من الأساس سينفصل عن التربة.'));
+    }
+    if (i.qall && qmax > i.qall) {
+      warnList.push(warn('warn', 'The maximum pressure exceeds the allowable bearing pressure.',
+        'أقصى ضغط يتجاوز ضغط التحمل المسموح.'));
+    }
+
     return {
-      results: { A: r(A, 'm^2'), qavg: r(qavg, 'kPa'), qmax: r(qmax, 'kPa'), qmin: r(qmin, 'kPa'), util: r(i.qall ? qmax / i.qall : NaN, '') },
+      results: {
+        A: r(A, 'm^2'), ex: r(ex, 'm'), ey: r(ey, 'm'), contact: r(contact, 'm'),
+        qavg: r(qavg, 'kPa'), qmax: r(qmax, 'kPa'), qmin: r(qmin, 'kPa'),
+        util: r(i.qall ? qmax / i.qall : NaN, '')
+      },
       steps: [
-        { en: 'q = P/A ± 6Mx/(B L²) ± 6My/(L B²)', ar: 'q = P/A ± 6Mx/(B L²) ± 6My/(L B²)' }
+        { en: 'e = M/P about each axis; the middle third is L/6 and B/6', ar: 'e = M/P حول كل محور؛ والثلث الأوسط هو L/6 و B/6' },
+        { en: 'Inside the kern: q = P/A ± 6Mx/(B L²) ± 6My/(L B²)', ar: 'داخل القلب: q = P/A ± 6Mx/(B L²) ± 6My/(L B²)' },
+        { en: 'Outside the kern (uniaxial): contact length = 3(L/2 − e), qmax = 2P/(B · contact), qmin = 0', ar: 'خارج القلب (أحادي المحور): طول التلامس = 3(L/2 − e)، و qmax = 2P/(B × طول التلامس)، و qmin = 0' }
       ],
-      warnings: (qmin < 0 ? [warn('warn', 'The minimum pressure is negative: part of the footing would lift off the soil. Increase the footing size.',
-        'أدنى ضغط سالب: جزء من الأساس سينفصل عن التربة. زد أبعاد الأساس.')] : [])
-        .concat(i.qall && qmax > i.qall ? [warn('warn', 'The maximum pressure exceeds the allowable bearing pressure.', 'أقصى ضغط يتجاوز ضغط التحمل المسموح.')] : [])
+      warnings: warnList
     };
   };
 
@@ -235,12 +282,22 @@
   C.excavation = function (i) {
     var topL = i.L + 2 * i.slope * i.D, topW = i.W + 2 * i.slope * i.D;
     var A1 = i.L * i.W, A2 = topL * topW;
-    var V = i.D / 3 * (A1 + A2 + Math.sqrt(A1 * A2));
+    // The top and bottom rectangles are not similar when L and W differ, so the
+    // similar-section formula D/3(A1+A2+sqrt(A1A2)) is not exact here. The prismoidal
+    // rule D/6(A1 + A2 + 4Am) is exact for a linear batter, which is what a uniform
+    // slope produces, and Am is the section at mid-depth.
+    var midL = i.L + i.slope * i.D, midW = i.W + i.slope * i.D;
+    var Am = midL * midW;
+    var V = i.D / 6 * (A1 + A2 + 4 * Am);
+    var similar = i.D / 3 * (A1 + A2 + Math.sqrt(A1 * A2));
     return {
-      results: { V: r(V, 'm^3'), topL: r(topL, 'm'), topW: r(topW, 'm'), A_top: r(A2, 'm^2') },
-      steps: [{ en: 'Frustum volume: V = D/3 (A₁ + A₂ + √(A₁A₂))', ar: 'حجم الهرم الناقص: V = D/3 (A₁ + A₂ + √(A₁A₂))' }],
-      warnings: [warn('info', 'The frustum formula assumes the sides batter uniformly and the top and bottom rectangles stay similar.',
-        'صيغة الهرم الناقص تفترض ميلاً منتظماً وتشابهاً بين المستطيلين.')]
+      results: { V: r(V, 'm^3'), topL: r(topL, 'm'), topW: r(topW, 'm'), A_top: r(A2, 'm^2'), A_mid: r(Am, 'm^2'), similar: r(similar, 'm^3') },
+      steps: [
+        { en: 'Am = (L + sD)(W + sD) at mid-depth', ar: 'Am = (L + sD)(W + sD) عند منتصف العمق' },
+        { en: 'Prismoidal volume: V = D/6 (A1 + A2 + 4Am)', ar: 'حجم المنشور: V = D/6 (A1 + A2 + 4Am)' }
+      ],
+      warnings: [warn('info', 'Prismoidal volume for a level top, flat bottom and a uniform batter on all four sides. It is exact for that shape. The similar-section frustum value is shown beside it for comparison, and differs whenever the base is not square.',
+        'حجم المنشور لسطح مستوٍ وقاع مستوٍ وميل منتظم من الجهات الأربع، وهو دقيق لهذا الشكل. وتُعرض قيمة الهرم الناقص للمقارنة، وتختلف كلما كانت القاعدة غير مربعة.')]
     };
   };
 
@@ -312,21 +369,175 @@
   };
 
   /* ---------------- geotechnical ---------------- */
+  /* Bearing capacity: four named methods, each with its own factors. The method the
+     engineer selects is the method that is reported - never one labelled as another. */
+  var BEARING_METHODS = {
+    terzaghi: {
+      name: { en: 'Terzaghi (1943)', ar: 'تيرزاجي (1943)' },
+      note: { en: 'Terzaghi closed-form factors; his original N-gamma was graphical, the 1.8(Nq-1)tan(phi) form is used here.',
+              ar: 'معاملات تيرزاجي بالصيغة المغلقة؛ معامله N-gamma الأصلي بياني، وتُستخدم هنا الصيغة 1.8(Nq-1)tan(phi).' }
+    },
+    meyerhof: {
+      name: { en: 'Meyerhof (1963)', ar: 'مايرهوف (1963)' },
+      note: { en: 'N-gamma = (Nq-1) tan(1.4 phi).', ar: 'N-gamma = (Nq-1) tan(1.4 phi).' }
+    },
+    vesic: {
+      name: { en: 'Vesic (1973)', ar: 'فيسيتش (1973)' },
+      note: { en: 'N-gamma = 2 (Nq + 1) tan(phi).', ar: 'N-gamma = 2 (Nq + 1) tan(phi).' }
+    },
+    hansen: {
+      name: { en: 'Hansen (1970)', ar: 'هانسن (1970)' },
+      note: { en: 'N-gamma = 1.5 (Nq - 1) tan(phi).', ar: 'N-gamma = 1.5 (Nq - 1) tan(phi).' }
+    }
+  };
+
+  function bearingFactors(method, phi) {
+    var tanp = Math.tan(phi), sinp = Math.sin(phi);
+    var Nq, Nc, Ng;
+    if (method === 'terzaghi') {
+      var a = Math.exp((0.75 * Math.PI - phi / 2) * tanp);
+      Nq = a * a / (2 * Math.pow(Math.cos(Math.PI / 4 + phi / 2), 2));
+      Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
+      Ng = Math.abs(tanp) < 1e-9 ? 0 : 1.8 * (Nq - 1) * tanp;
+    } else {
+      Nq = Math.exp(Math.PI * tanp) * Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
+      Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
+      if (method === 'meyerhof') Ng = Math.abs(tanp) < 1e-9 ? 0 : (Nq - 1) * Math.tan(1.4 * phi);
+      else if (method === 'vesic') Ng = Math.abs(tanp) < 1e-9 ? 0 : 2 * (Nq + 1) * tanp;
+      else Ng = Math.abs(tanp) < 1e-9 ? 0 : 1.5 * (Nq - 1) * tanp;
+    }
+    return { Nq: Nq, Nc: Nc, Ng: Ng, sinp: sinp, tanp: tanp };
+  }
+
+  /* Shape factors as published for each method; strip footing returns 1 for all three. */
+  function bearingShape(method, phi, ratio) {
+    var f = bearingFactors(method, phi);
+    if (ratio <= 0) return { sc: 1, sq: 1, sg: 1 };
+    if (method === 'terzaghi') return { sc: 1, sq: 1, sg: 1 }; // Terzaghi uses 1.3 / 0.4 form factors instead
+    if (method === 'meyerhof') {
+      var k = Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
+      return { sc: 1 + 0.2 * ratio * k, sq: 1 + 0.1 * ratio * k, sg: 1 + 0.1 * ratio * k };
+    }
+    if (method === 'vesic') {
+      return { sc: 1 + (f.Nq / f.Nc) * ratio, sq: 1 + ratio * f.tanp, sg: 1 - 0.4 * ratio };
+    }
+    return { sc: 1 + (f.Nq / f.Nc) * ratio, sq: 1 + ratio * f.sinp, sg: 1 - 0.4 * ratio };
+  }
+
+  /* Per-calculator input validation. Each rule names the field and says, in both
+     languages, what is wrong with it - never one generic message for everything. */
+  var RULES = {
+    bearing_capacity: [
+      { f: 'B', test: function (v) { return v > 0; }, en: 'Footing width must be greater than zero.', ar: 'عرض الأساس يجب أن يكون أكبر من صفر.' },
+      { f: 'D', test: function (v) { return v >= 0; }, en: 'Embedment depth cannot be negative.', ar: 'عمق التأسيس لا يمكن أن يكون سالبًا.' },
+      { f: 'phi', test: function (v) { return v >= 0 && v <= Math.PI / 4; }, en: 'Friction angle must be between 0 and 45 degrees for these factors.', ar: 'زاوية الاحتكاك يجب أن تكون بين 0 و45 درجة لهذه المعاملات.' },
+      { f: 'c', test: function (v) { return v >= 0; }, en: 'Cohesion cannot be negative.', ar: 'التماسك لا يمكن أن يكون سالبًا.' },
+      { f: 'gamma', test: function (v) { return v > 0; }, en: 'Unit weight must be greater than zero.', ar: 'الوزن النوعي يجب أن يكون أكبر من صفر.' },
+      { f: 'FS', test: function (v) { return v > 1; }, en: 'Factor of safety must be greater than 1.', ar: 'معامل الأمان يجب أن يكون أكبر من 1.' }
+    ],
+    footing_pressure: [
+      { f: 'P', test: function (v) { return v > 0; }, en: 'The axial load must be greater than zero; a zero load leaves the pressure undefined.', ar: 'الحمل المحوري يجب أن يكون أكبر من صفر؛ فالحمل الصفري يترك الضغط غير معرّف.' },
+      { f: 'B', test: function (v) { return v > 0; }, en: 'Footing width must be greater than zero.', ar: 'عرض الأساس يجب أن يكون أكبر من صفر.' },
+      { f: 'L', test: function (v) { return v > 0; }, en: 'Footing length must be greater than zero.', ar: 'طول الأساس يجب أن يكون أكبر من صفر.' }
+    ],
+    rc_beam_flexure: [
+      { f: 'b', test: function (v) { return v > 0; }, en: 'Section width must be greater than zero.', ar: 'عرض المقطع يجب أن يكون أكبر من صفر.' },
+      { f: 'h', test: function (v) { return v > 0; }, en: 'Section depth must be greater than zero.', ar: 'عمق المقطع يجب أن يكون أكبر من صفر.' },
+      { f: 'cover', test: function (v) { return v >= 0; }, en: 'Cover cannot be negative.', ar: 'الغطاء لا يمكن أن يكون سالبًا.' },
+      { f: 'fc', test: function (v) { return v > 0; }, en: 'Concrete strength must be greater than zero.', ar: 'مقاومة الخرسانة يجب أن تكون أكبر من صفر.' },
+      { f: 'fy', test: function (v) { return v > 0; }, en: 'Steel yield strength must be greater than zero.', ar: 'إجهاد خضوع الحديد يجب أن يكون أكبر من صفر.' }
+    ],
+    pump_power: [
+      { f: 'eta', test: function (v) { return v > 0 && v <= 1; }, en: 'Efficiency must be above 0 and at most 1.', ar: 'الكفاءة يجب أن تكون أكبر من 0 ولا تتجاوز 1.' },
+      { f: 'Q', test: function (v) { return v > 0; }, en: 'Flow must be greater than zero.', ar: 'التصرف يجب أن يكون أكبر من صفر.' }
+    ],
+    pipe_flow: [
+      { f: 'D', test: function (v) { return v > 0; }, en: 'Pipe diameter must be greater than zero.', ar: 'قطر الماسورة يجب أن يكون أكبر من صفر.' }
+    ],
+    three_phase: [
+      { f: 'pf', test: function (v) { return v > 0 && v <= 1; }, en: 'Power factor must be above 0 and at most 1.', ar: 'معامل القدرة يجب أن يكون أكبر من 0 ولا يتجاوز 1.' }
+    ],
+    ohms_law: [
+      { f: 'R', test: function (v) { return v === null || v !== 0; }, en: 'Resistance cannot be zero when it is the known quantity.', ar: 'المقاومة لا يمكن أن تكون صفرًا عندما تكون هي المعلومة.' }
+    ],
+    concrete_mix: [
+      { f: 'V', test: function (v) { return v > 0; }, en: 'Volume must be greater than zero.', ar: 'الحجم يجب أن يكون أكبر من صفر.' },
+      { f: 'wc', test: function (v) { return v > 0 && v < 1; }, en: 'Water/cement ratio must be between 0 and 1.', ar: 'نسبة الماء إلى الأسمنت يجب أن تكون بين 0 و1.' }
+    ],
+    open_channel: [
+      { f: 'b', test: function (v) { return v > 0; }, en: 'Channel width must be greater than zero.', ar: 'عرض القناة يجب أن يكون أكبر من صفر.' },
+      { f: 'n', test: function (v) { return v > 0; }, en: 'Manning roughness must be greater than zero.', ar: 'خشونة مانينغ يجب أن تكون أكبر من صفر.' }
+    ]
+  };
+
+  function validate(id, inputs) {
+    var list = RULES[id] || [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      var v = inputs[r.f];
+      if (v === undefined || v === null || v === '') continue;
+      if (typeof v !== 'number' || !isFinite(v)) continue;   // parsing errors are reported earlier
+      if (!r.test(v)) return { field: r.f, en: r.en, ar: r.ar };
+    }
+    return null;
+  }
+
   C.bearing_capacity = function (i) {
-    var phi = i.phi, tanp = Math.tan(phi);
-    var Nq = Math.exp(Math.PI * tanp) * Math.pow(Math.tan(Math.PI / 4 + phi / 2), 2);
-    var Nc = Math.abs(tanp) < 1e-9 ? 5.7 : (Nq - 1) / tanp;
-    var Ng = 2 * (Nq + 1) * tanp;
-    var qu = i.c * Nc + i.gamma * i.D * Nq + 0.5 * i.gamma * i.B * Ng;
+    var phi = i.phi, method = i.method || 'vesic';
+    var f = bearingFactors(method, phi);
+    var shape = i.shape || 'strip';
+    var ratio = shape === 'strip' ? 0 : 1;              // B/L = 1 for square and circle
+    var sf = bearingShape(method, phi, ratio);
+    var gw = 9810;                                       // unit weight of water, N/m3 (the engine works in SI)
+    var dw = (i.dw === undefined || i.dw === null || i.dw === '') ? 1e9 : i.dw;
+
+    // effective unit weights with the water table at depth dw
+    var gammaAbove = i.gamma, gammaBase = i.gamma;
+    if (dw <= 0) { gammaAbove = i.gamma - gw; }
+    else if (dw < i.D) { gammaAbove = (i.gamma * dw + (i.gamma - gw) * (i.D - dw)) / i.D; }
+    if (dw <= i.D) gammaBase = i.gamma - gw;
+    else if (dw < i.D + i.B) gammaBase = (i.gamma - gw) + (dw - i.D) / i.B * gw;
+    else gammaBase = i.gamma;
+
+    var q = gammaAbove * i.D;
+    var qu;
+    if (method === 'terzaghi' && shape !== 'strip') {
+      // Terzaghi's original form factors: 1.3 c Nc and 0.4 gamma B N-gamma for square and circle
+      qu = 1.3 * i.c * f.Nc + q * f.Nq + 0.4 * gammaBase * i.B * f.Ng;
+    } else {
+      qu = i.c * f.Nc * sf.sc + q * f.Nq * sf.sq + 0.5 * gammaBase * i.B * f.Ng * sf.sg;
+    }
+
+    var mname = BEARING_METHODS[method] || BEARING_METHODS.vesic;
+    var warnList = [
+      warn('info', 'Method: ' + mname.name.en + '. ' + mname.note.en + ' Factors belong to that method only; do not mix them with another method or with a code-specific partial-factor format.',
+        'الطريقة: ' + mname.name.ar + '. ' + mname.note.ar + ' هذه المعاملات خاصة بهذه الطريقة، ولا تُخلط مع طريقة أخرى أو مع صيغة المعاملات الجزئية في الكود.'),
+      warn('info', 'Shape factors are applied for square and circular footings; depth and inclination factors are not applied, so D enters only through the surcharge q = gamma D. Groundwater is handled with effective unit weights.',
+        'تُطبق معاملات الشكل للأساسات المربعة والدائرية، ولا تُطبق معاملات العمق والميل، لذا يدخل العمق عبر الحمل المسلط q = gamma D فقط. ويُعالج الماء الأرضي بالأوزان النوعية الفعالة.')
+    ];
+    if (method === 'terzaghi' && shape !== 'strip') {
+      warnList.push(warn('info', 'Terzaghi gives shape through the 1.3 and 0.4 form factors rather than s-factors, which is what is applied here.',
+        'يعبّر تيرزاجي عن الشكل بمعاملي الشكل 1.3 و0.4 بدل معاملات s، وهو ما يُطبق هنا.'));
+    }
+    if (phi > Math.PI / 4) {
+      warnList.push(warn('warn', 'Friction angle above 45 degrees is outside the range these factors are tabulated for.',
+        'زاوية احتكاك أكبر من 45 درجة خارج المدى الذي جُدولت له هذه المعاملات.'));
+    }
+
     return {
-      results: { Nc: r(Nc, ''), Nq: r(Nq, ''), Ngamma: r(Ng, ''), qu: r(qu, 'kPa'), qa: r(qu / i.FS, 'kPa') },
+      results: {
+        Nc: r(f.Nc, ''), Nq: r(f.Nq, ''), Ngamma: r(f.Ng, ''),
+        sc: r(sf.sc, ''), sq: r(sf.sq, ''), sg: r(sf.sg, ''),
+        qu: r(qu, 'kPa'), qa: r(qu / i.FS, 'kPa')
+      },
       steps: [
-        { en: 'Nq = e^(π tanφ) tan²(45° + φ/2)', ar: 'Nq = e^(π tanφ) tan²(45° + φ/2)' },
-        { en: 'qu = cNc + γDNq + 0.5γBNγ', ar: 'qu = cNc + γDNq + 0.5γBNγ' },
+        { en: 'Method: ' + mname.name.en, ar: 'الطريقة: ' + mname.name.ar },
+        { en: 'Nq and Nc per the selected method; N-gamma = ' + (method === 'terzaghi' ? '1.8(Nq-1)tan(phi)' : method === 'meyerhof' ? '(Nq-1)tan(1.4 phi)' : method === 'vesic' ? '2(Nq+1)tan(phi)' : '1.5(Nq-1)tan(phi)'),
+          ar: 'Nq و Nc حسب الطريقة المختارة؛ و N-gamma = ' + (method === 'terzaghi' ? '1.8(Nq-1)tan(phi)' : method === 'meyerhof' ? '(Nq-1)tan(1.4 phi)' : method === 'vesic' ? '2(Nq+1)tan(phi)' : '1.5(Nq-1)tan(phi)') },
+        { en: 'qu = c Nc sc + q Nq sq + 0.5 gamma B N-gamma s-gamma, q = gamma D', ar: 'qu = c Nc sc + q Nq sq + 0.5 gamma B N-gamma s-gamma، و q = gamma D' },
         { en: 'qa = qu / FS', ar: 'qa = qu / FS' }
       ],
-      warnings: [warn('info', 'Terzaghi factors for a strip footing with general shear failure. Eurocode 7 uses partial factors instead of a global factor of safety.',
-        'معاملات تيرزاجي لأساس شريطي بانهيار قص عام. يوروكود 7 يستخدم معاملات جزئية بدل معامل أمان شامل.')]
+      warnings: warnList
     };
   };
 
@@ -535,6 +746,6 @@
   };
 
   root.EC = root.EC || {};
-  root.EC.calc = { compute: C, colebrook: colebrook };
+  root.EC.calc = { compute: C, colebrook: colebrook, validate: validate, rules: RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.EC.calc;
 })(typeof window !== 'undefined' ? window : globalThis);

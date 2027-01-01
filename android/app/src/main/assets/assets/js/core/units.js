@@ -121,7 +121,8 @@
           offset: u.length > 6 ? u[6] : null,
           dim: c.dim,
           dimKey: dimKey(c.dim),
-          category: cat.id
+          category: cat.id,
+          kind: c.kind || cat.id
         };
         if (self.byId[unit.id]) throw new Error('Duplicate unit id: ' + unit.id);
         self.byId[unit.id] = unit;
@@ -137,8 +138,10 @@
   Registry.prototype.rebuildSymbols = function () {
     var list = [], seen = {}, composite = {};
     var push = function (s, unit) {
-      if (!s || seen[s]) return;
-      seen[s] = true;
+      // dedupe by symbol *and* quantity kind: "rad" names two different quantities
+      var key = s + '|' + (unit.kind || '');
+      if (!s || seen[key]) return;
+      seen[key] = true;
       if (OPCHARS.test(s)) {
         // A unit whose own symbol contains operators ("kN·m", "m/s²") can only
         // be recognised when it is the entire expression; otherwise "kg*m/s^2"
@@ -155,6 +158,20 @@
     }
     list.sort(function (a, b) { return b.s.length - a.s.length; });
     this.symbols = list;
+    // A symbol shared by units of different kinds is ambiguous ("rad" = radian or
+    // radiation absorbed dose). Keep the alternatives so a lookup can be resolved by
+    // context instead of silently taking whichever unit was loaded first.
+    this.ambiguous = {};
+    var amb = this.ambiguous, bySym = {};
+    list.forEach(function (e) {
+      (bySym[e.s] = bySym[e.s] || []);
+      if (bySym[e.s].indexOf(e.unit) === -1) bySym[e.s].push(e.unit);
+    });
+    Object.keys(bySym).forEach(function (sym) {
+      var kinds = {};
+      bySym[sym].forEach(function (u) { kinds[u.kind] = true; });
+      if (Object.keys(kinds).length > 1) amb[sym] = bySym[sym];
+    });
     this.compositeSymbols = composite;
   };
 
@@ -165,7 +182,7 @@
       name: { en: def.name || def.id, ar: def.name || def.id },
       factor: def.factor, exact: !!def.exact, offset: null,
       dim: parseDim(def.dim), dimKey: dimKey(parseDim(def.dim)),
-      category: def.category || 'custom', custom: true
+      category: def.category || 'custom', custom: true, kind: def.kind || def.category || 'custom'
     };
     if (this.byId[unit.id]) throw new Error('Unit id already exists: ' + unit.id);
     this.byId[unit.id] = unit;
@@ -183,10 +200,20 @@
   Registry.prototype.get = function (id) {
     return this.byId[id] || null;
   };
-  Registry.prototype.unitBySymbol = function (sym) {
-    for (var i = 0; i < this.symbols.length; i++) if (this.symbols[i].s === sym) return this.symbols[i].unit;
-    return null;
+  /* sym -> unit. With a context ({kind} or {unit}) an ambiguous symbol resolves to the
+     alternative of that kind; without one it returns the first and the caller is told. */
+  Registry.prototype.unitBySymbol = function (sym, context) {
+    var hits = this.symbols.filter(function (x) { return x.s === sym; }).map(function (x) { return x.unit; });
+    if (!hits.length) return null;
+    if (hits.length === 1) return hits[0];
+    var kind = context && (context.kind || (context.unit && context.unit.kind));
+    if (kind) {
+      var match = hits.filter(function (u) { return u.kind === kind; })[0];
+      if (match) return match;
+    }
+    return hits[0];
   };
+  Registry.prototype.isAmbiguous = function (sym) { return !!(this.ambiguous && this.ambiguous[sym]); };
 
   /* ---------- compound expression parsing ---------- */
   var SUP = { '²': '^2', '³': '^3', '⁻': '-', '¹': '^1', '⁰': '^0', '⁴': '^4', '⁵': '^5' };
@@ -223,7 +250,13 @@
         continue;
       }
       if (ch === '(' || ch === ')' || ch === '*' || ch === '/' || ch === '^') {
-        out.push({ t: ch }); i++; continue;
+        out.push({ t: ch }); i++;
+        // an exponent may be signed and fractional: m^-1, s^-2, W m^-2 K^-1, m^0.5
+        if (ch === '^') {
+          var exp = /^[-+]?\d+(?:\.\d+)?/.exec(s.slice(i));
+          if (exp) { out.push({ t: 'num', v: parseFloat(exp[0]) }); i += exp[0].length; }
+        }
+        continue;
       }
       for (var k = 0; k < symbols.length; k++) {
         var sym = symbols[k].s;
@@ -289,6 +322,16 @@
       while (true) {
         var tk = peek();
         if (!tk) break;
+        // implicit multiplication: Wm^-2K^-1, kgm^-3, N m
+        if (tk.t === 'unit' || tk.t === '(') {
+          var implied = power();
+          left = {
+            dim: dimAdd(left.dim, implied.dim, 1),
+            factor: left.factor * implied.factor,
+            offset: null, count: left.count + implied.count, single: null
+          };
+          continue;
+        }
         if (tk.t === '*') {
           pos++;
           var right = power();
@@ -324,11 +367,20 @@
       dimKey(a.dim) === 'Th^1';
   }
 
-  Registry.prototype.convert = function (value, fromExpr, toExpr, lang) {
+  Registry.prototype.convert = function (value, fromExpr, toExpr, lang, opts) {
     var v = typeof value === 'number' ? value : parseFloat(String(value).replace(/,/g, ''));
     if (!isFinite(v)) throw new Error(lang === 'ar' ? 'القيمة ليست رقمًا' : 'Value is not a number');
     var a = this.parseExpr(fromExpr);
     var b = this.parseExpr(toExpr);
+    // same symbol, different quantity: resolve each side against the other before judging
+    if (a.single && b.single && this.isAmbiguous(a.single.symbol)) {
+      var alt = (this.ambiguous[a.single.symbol] || []).filter(function (u) { return u.kind === b.single.kind; })[0];
+      if (alt) a = this.parseExpr(alt.id);
+    }
+    if (a.single && b.single && this.isAmbiguous(b.single.symbol)) {
+      var alt2 = (this.ambiguous[b.single.symbol] || []).filter(function (u) { return u.kind === a.single.kind; })[0];
+      if (alt2) b = this.parseExpr(alt2.id);
+    }
     if (dimKey(a.dim) !== dimKey(b.dim)) {
       var err = new Error(lang === 'ar'
         ? 'أبعاد غير متوافقة: ' + dimLabelIn(a.dim, 'ar') + ' لا يمكن تحويلها إلى ' + dimLabelIn(b.dim, 'ar')
@@ -337,7 +389,19 @@
       err.fromDim = dimKey(a.dim); err.toDim = dimKey(b.dim);
       throw err;
     }
-    var affine = isAffine(a, b);
+    var allowCrossKind = !!(opts && opts.allowCrossKind);
+    if (a.single && b.single && a.single.kind !== b.single.kind && !allowCrossKind) {
+      var errK = new Error(lang === 'ar'
+        ? 'أبعاد متطابقة وكمية فيزيائية مختلفة: ' + dimLabelIn(a.dim, 'ar') + ' ليس نفس ' + dimLabelIn(b.dim, 'ar') + ' (' + a.single.kind + ' مقابل ' + b.single.kind + ')'
+        : 'Same dimensions, different physical quantity: ' + a.single.kind + ' is not ' + b.single.kind);
+      errK.code = 'KIND_MISMATCH';
+      errK.fromKind = a.single.kind; errK.toKind = b.single.kind;
+      throw errK;
+    }
+    // A temperature difference has no origin, so the offsets must not be applied to it:
+    // 10 degC of difference is 18 degF of difference, not 50.
+    var difference = !!(opts && opts.difference);
+    var affine = isAffine(a, b) && !difference;
     var out;
     if (affine) {
       var si = v * a.factor + a.offset;
@@ -350,6 +414,7 @@
       from: fromExpr, to: toExpr,
       factor: a.factor / b.factor,
       affine: affine,
+      difference: difference,
       dim: dimKey(a.dim),
       dimLabel: dimLabel(a.dim),
       exact: !!(a.isSingle && b.isSingle && a.single.exact && b.single.exact && !a.single.custom && !b.single.custom),
@@ -388,17 +453,23 @@
 
   /* All units compatible with a given expression (same dimension), useful for
      the "equivalent values" table and for the swap control. */
-  Registry.prototype.compatible = function (expr) {
+  Registry.prototype.compatible = function (expr, opts) {
     var p = this.parseExpr(expr);
     var key = dimKey(p.dim);
+    var kind = p.single ? p.single.kind : null;
+    var crossKind = !!(opts && opts.crossKind);
     var out = [];
     this.categories.forEach(function (c) {
-      if (dimKey(c.dim) === key) out = out.concat(c.units);
+      if (dimKey(c.dim) !== key) return;
+      if (!crossKind && kind && (c.kind || c.id) !== kind) return;
+      out = out.concat(c.units);
     });
     // also include any unit whose dimension matches but sits in another category
     for (var id in this.byId) {
       var u = this.byId[id];
-      if (u.dimKey === key && out.indexOf(u) === -1) out.push(u);
+      if (u.dimKey !== key) continue;
+      if (!crossKind && kind && u.kind !== kind) continue;
+      if (out.indexOf(u) === -1) out.push(u);
     }
     return out;
   };

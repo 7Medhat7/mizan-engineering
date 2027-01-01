@@ -416,6 +416,15 @@
             UI.warnBox(t('invalidField') + ' ' + (badField ? loc(badField.label) : g.bad) + '. ' + t('staleCleared'), 'danger');
           return;
         }
+        var invalid = root.EC.calc.validate ? root.EC.calc.validate(c.id, g.si) : null;
+        if (invalid) {
+          lastResult = null; lastValid = false; lastInputs = null;
+          var badEl = $('[data-field="' + invalid.field + '"]');
+          if (badEl) badEl.setAttribute('aria-invalid', 'true');
+          $('#kResult').innerHTML = '<div class="card-head"><h3>' + esc(t('outputs')) + '</h3></div>' +
+            UI.warnBox(loc(invalid), 'danger');
+          return;
+        }
         var out = root.EC.calc.compute[c.id](g.si, app.registry);
         lastInputs = g.display;
         if (out.error) {
